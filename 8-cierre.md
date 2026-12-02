@@ -100,7 +100,7 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Proyecto | Automatización de inventario, facturación y rentabilidad multicanal |
 | Cliente | Comercializadora (tienda en línea + marketplace) |
 | Consultora | Flujo Claro Consultores |
-| Consultor | Jose |
+| Consultor | Jesus Medellin |
 | Fecha de la prueba | 7 de diciembre de 2026 |
 | Entregables | Repositorio `gestion-proyecto-3`: documentos 1 a 8, flujo en `/flujo`, tablero y video |
 
@@ -119,4 +119,4 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Firma | Nombre | Fecha |
 |---|---|---|
 | Cliente (dueño) | | |
-| Consultor | Jose | |
+| Consultor | Jesus Medellin | |

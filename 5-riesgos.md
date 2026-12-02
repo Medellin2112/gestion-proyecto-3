@@ -1,6 +1,6 @@
 # 5. Registro de riesgos
 
-Escala: probabilidad (P) e impacto (I) de 1 a 5. Exposición = P × I. Responsable: Jose (consultor único).
+Escala: probabilidad (P) e impacto (I) de 1 a 5. Exposición = P × I. Responsable: Jesus Medellin (consultor único).
 
 | ID | Riesgo (causa → efecto) | Categoría | P | I | Exp. | Disparador (señal) |
 |---|---|---|---:|---:|---:|---|

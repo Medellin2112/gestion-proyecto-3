@@ -1,6 +1,6 @@
 # gestion-proyecto-3
 
-**Consultora:** Flujo Claro Consultores · **Consultor:** Jose
+**Consultora:** Flujo Claro Consultores · **Consultor:** Jesus Medellin
 **Cliente:** Comercializadora que vende en su tienda en línea y en un marketplace
 
 Automatización en la nube (GitHub Actions + Python) de tres procesos encadenados que corren solos:

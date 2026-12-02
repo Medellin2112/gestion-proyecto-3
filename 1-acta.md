@@ -5,7 +5,7 @@
 | Proyecto | Automatización de inventario, facturación y rentabilidad multicanal |
 | Cliente | Comercializadora (tienda en línea propia + marketplace) |
 | Consultora | Flujo Claro Consultores |
-| Consultor responsable | Jose |
+| Consultor responsable | Jesus Medellin |
 | Fecha de inicio | 30 de noviembre de 2026 |
 | Fecha límite | 7 de diciembre de 2026, 7:00 a.m. |
 
