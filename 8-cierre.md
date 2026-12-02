@@ -47,7 +47,8 @@ El flujo redondea solo al final (sobre el valor exacto), por eso da 41.06; la di
 
 | Corrida | Fecha y hora | Archivos | Resultado | Liga a la corrida |
 |---|---|---|---|---|
-| Revisión 1 | 2 dic | lote 1 | [ ] | [ ] |
+| Revisión 1 | 2 dic, 08:59 | lote 1 | Cadena completa en verde; 4 avisos creados | [proceso 1](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/46909194248) |
+| Demostración | 2 dic, 09:17 | lote 2 (devoluciones, pagos, reabasto) | Cadena completa en 38 s; 2 notas de crédito | [proceso 1](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/46912802106) |
 | Aceptación | 7 dic | datos del docente | [ ] | [ ] |
 
 ## Indicadores

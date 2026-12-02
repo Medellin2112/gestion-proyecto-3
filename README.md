@@ -28,5 +28,5 @@ Automatización en la nube (GitHub Actions + Python) de tres procesos encadenado
 | 8. Calidad y cierre | [8-cierre.md](8-cierre.md) |
 | Paquete comercial | [comercial/](comercial/): identidad, propuesta, contrato, carta y estrategia de venta |
 
-**Video:** [pendiente]
+**Video:** [flujo/video/video-proyecto3.mp4](flujo/video/video-proyecto3.mp4) · [guion](flujo/video/README.md)
 **Tablero:** [liga al GitHub Project]
