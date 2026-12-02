@@ -1,0 +1,11 @@
+sku,nombre,existencia,publicado_tienda,publicado_marketplace,alta_rotacion,estado,actualizado
+AUD-001,Audífonos inalámbricos,37,37,37,no,disponible,2026-12-02T09:00:01
+BOC-002,Bocina bluetooth portátil,17,17,17,no,disponible,2026-12-02T09:00:01
+CAB-004,Cable USB-C 1 m,117,117,117,no,disponible,2026-12-02T09:00:01
+CAR-003,Cargador rápido USB-C 25W,58,58,58,no,disponible,2026-12-02T09:00:01
+FUN-005,Funda para celular,76,76,76,no,disponible,2026-12-02T09:00:01
+LAM-007,Lámpara LED de escritorio,9,9,9,no,disponible,2026-12-02T09:00:01
+MIC-006,Micrófono de solapa,10,10,10,no,disponible,2026-12-02T09:00:01
+MOU-009,Mouse inalámbrico,30,30,30,no,disponible,2026-12-02T09:00:01
+SOP-010,Soporte para laptop,1,1,1,no,stock_bajo,2026-12-02T09:00:01
+TEC-008,Teclado inalámbrico,15,15,15,no,disponible,2026-12-02T09:00:01

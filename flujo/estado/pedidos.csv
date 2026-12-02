@@ -1,0 +1,8 @@
+canal,id_pedido,fecha,cliente,envio_cobrado,costo_envio,requiere_factura,rfc,razon_social,cp_fiscal,regimen_fiscal,uso_cfdi,email,forma_pago,archivo
+tienda,T-1001,2026-11-30T10:15:00,Luisa Gómez,99.00,85.00,si,GOML850312H47,LUISA GOMEZ MARTINEZ,44100,612,G03,luisa.gomez@ejemplo.mx,tarjeta,pedidos_2026-11-30.json
+tienda,T-1002,2026-11-30T12:40:00,Pedro Ruiz,0.00,110.00,no,,,,,,,tarjeta,pedidos_2026-11-30.json
+tienda,T-1003,2026-12-01T09:05:00,Ana Torres,99.00,95.00,si,ABC123,ANA TORRES LEON,64000,605,G03,,transferencia,pedidos_2026-11-30.json
+marketplace,M-5001,2026-11-30T11:00:00,,0.00,70.00,si,TEC190215QX5,TECNOLOGIA EDUCATIVA DEL CENTRO,06700,601,G03,compras@tecedu.mx,,ventas_2026-11-30.csv
+marketplace,M-5002,2026-11-30T16:20:00,,0.00,60.00,no,,,,,,,,ventas_2026-11-30.csv
+marketplace,M-5003,2026-12-01T08:30:00,,0.00,90.00,no,,,,,,,,ventas_2026-11-30.csv
+marketplace,M-5004,2026-12-01T08:45:00,,0.00,50.00,no,,,,,,,,ventas_2026-11-30.csv

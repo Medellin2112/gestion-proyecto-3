@@ -1,0 +1,10 @@
+id_movimiento,fecha,tipo,canal,referencia,sku,cantidad,existencia_resultante,archivo
+M000001,2026-11-30T10:15:00,venta,tienda,T-1001,AUD-001,-2,38,pedidos_2026-11-30.json
+M000002,2026-11-30T10:15:00,venta,tienda,T-1001,CAB-004,-3,117,pedidos_2026-11-30.json
+M000003,2026-11-30T11:00:00,venta,marketplace,M-5001,AUD-001,-1,37,ventas_2026-11-30.csv
+M000004,2026-11-30T11:00:00,venta,marketplace,M-5001,CAR-003,-2,58,ventas_2026-11-30.csv
+M000005,2026-11-30T12:40:00,venta,tienda,T-1002,BOC-002,-1,17,pedidos_2026-11-30.json
+M000006,2026-11-30T16:20:00,venta,marketplace,M-5002,FUN-005,-4,76,ventas_2026-11-30.csv
+M000007,2026-12-01T08:30:00,venta,marketplace,M-5003,SOP-010,-7,1,ventas_2026-11-30.csv
+M000008,2026-12-01T09:05:00,venta,tienda,T-1003,MIC-006,-2,10,pedidos_2026-11-30.json
+M000009,2026-12-01T09:05:00,venta,tienda,T-1003,LAM-007,-1,9,pedidos_2026-11-30.json
