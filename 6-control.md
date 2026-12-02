@@ -48,6 +48,22 @@ Paquetes terminados: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, y además adelantados de
 | AC | [ ] |
 | SPI / CPI | [ ] / [ ] |
 
+## Respuestas preparadas para los cambios más probables
+
+Para que el 4 de diciembre la solicitud de cambio se responda en minutos. Cuando el cliente pida el cambio, copia la fila que corresponda a la solicitud SC-01 de abajo.
+
+| Cambio probable | Qué se hace | Archivo | Horas | Costo | Ya probado |
+|---|---|---|---:|---:|---|
+| **Vender en un tercer canal** | Agregar una fila en `canales.csv` (comisión, cuota, si usa colchón) y crear la carpeta `flujo/entrada/<canal>/`. El inventario, la conciliación y la rentabilidad lo toman solos. | `flujo/config/canales.csv` | 1.0 | $250 | Sí: `test_tercer_canal_solo_con_configuracion` |
+| **Cambia la comisión de un canal** | Editar `comision_pct` o `cuota_fija_pedido` | `flujo/config/canales.csv` | 0.5 | $125 | Sí: comisiones solo se leen de configuración |
+| **Colchón de stock distinto o umbral de alta rotación** | Editar `colchon_marketplace_piezas` o `umbral_alta_rotacion_ventas_dia` | `flujo/config/parametros.json` | 0.5 | $125 | Sí: `test_colchon_solo_en_alta_rotacion...` |
+| **Alerta de stock bajo con otro mínimo por producto** | Editar `punto_reorden` del producto | `flujo/config/productos.csv` | 0.5 | $125 | Sí: aviso `stock` |
+| **Reporte de rentabilidad diario en vez de semanal** | Cambiar el cron del proceso 3 a `0 14 * * *` y en `proceso3_rentabilidad.py` usar el día anterior en modo programado | `.github/workflows/proceso3-rentabilidad.yml` | 2.0 | $500 | Por probar |
+| **Conciliación a otra hora** | Cambiar el cron del proceso 2 (hora CDMX + 6 = UTC) | `.github/workflows/proceso2-pagos-cfdi.yml` | 0.5 | $125 | — |
+| **Avisos por correo a una dirección fija** | Suscribir esa cuenta de GitHub al repositorio (Watch → All activity) o agregarla como colaboradora | Configuración del repo | 0.5 | $125 | — |
+
+Todos caben en la reserva de contingencia ($2,175 = 8.7 h). Ninguno cambia el costo de operación ($0).
+
 ## Solicitud de cambio
 
 > Se llena el 4 de diciembre con el cambio que pida el cliente. Abajo va el formato, ya ejemplificado con el cambio más probable (tercer canal) para mostrar cómo se evalúa.
