@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Flujo Claro Consultores">
+  <rect width="640" height="200" rx="16" fill="#ffffff"/>
+  <g transform="translate(40,40)">
+    <rect width="120" height="120" rx="28" fill="#0f766e"/>
+    <path d="M22 38 C48 38, 52 60, 78 60 L98 60" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M22 60 L98 60" stroke="#99f6e4" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M22 82 C48 82, 52 60, 78 60" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M88 48 L102 60 L88 72" stroke="#ffffff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="190" y="100" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#0f172a">Flujo Claro</text>
+  <text x="192" y="138" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#0f766e">CONSULTORES</text>
+  <text x="192" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">Automatización de procesos en la nube</text>
+</svg>

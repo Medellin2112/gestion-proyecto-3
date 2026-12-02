@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-label="Comercializadora Tres Mercados">
+  <rect width="640" height="200" rx="16" fill="#ffffff"/>
+  <g transform="translate(40,40)">
+    <rect width="120" height="120" rx="60" fill="#f59e0b"/>
+    <path d="M30 50 L90 50 L84 88 L36 88 Z" fill="#ffffff"/>
+    <path d="M44 50 C44 30, 76 30, 76 50" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="48" cy="68" r="6" fill="#1e3a8a"/>
+    <circle cx="60" cy="68" r="6" fill="#f59e0b"/>
+    <circle cx="72" cy="68" r="6" fill="#1e3a8a"/>
+  </g>
+  <text x="190" y="88" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="20" letter-spacing="5" fill="#b45309">COMERCIALIZADORA</text>
+  <text x="188" y="138" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="54" font-weight="800" fill="#1e3a8a">Tres Mercados</text>
+  <text x="190" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#475569">Tecnología para todos · tienda en línea y marketplace</text>
+</svg>
