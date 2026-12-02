@@ -1,0 +1,23 @@
+# Pruebas automáticas: corren cuando cambia el código del flujo.
+name: "Pruebas"
+
+on:
+  push:
+    branches: [main]
+    paths: ["flujo/src/**", "flujo/pruebas/**", "flujo/ejemplos/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s flujo/pruebas -v

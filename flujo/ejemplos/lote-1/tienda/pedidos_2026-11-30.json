@@ -1,0 +1,44 @@
+{
+  "pedidos": [
+    {
+      "id_pedido": "T-1001",
+      "fecha": "2026-11-30T10:15:00",
+      "cliente": "Luisa Gómez",
+      "envio_cobrado": 99.00,
+      "costo_envio": 85.00,
+      "forma_pago": "tarjeta",
+      "factura": {"requiere": "si", "rfc": "GOML850312H47", "razon_social": "LUISA GOMEZ MARTINEZ",
+                  "cp_fiscal": "44100", "regimen_fiscal": "612", "uso_cfdi": "G03",
+                  "email": "luisa.gomez@ejemplo.mx"},
+      "lineas": [
+        {"sku": "AUD-001", "cantidad": 2, "precio_unitario": 599.00},
+        {"sku": "CAB-004", "cantidad": 3, "precio_unitario": 89.00}
+      ]
+    },
+    {
+      "id_pedido": "T-1002",
+      "fecha": "2026-11-30T12:40:00",
+      "cliente": "Pedro Ruiz",
+      "envio_cobrado": 0,
+      "costo_envio": 110.00,
+      "forma_pago": "tarjeta",
+      "lineas": [
+        {"sku": "BOC-002", "cantidad": 1, "precio_unitario": 899.00}
+      ]
+    },
+    {
+      "id_pedido": "T-1003",
+      "fecha": "2026-12-01T09:05:00",
+      "cliente": "Ana Torres",
+      "envio_cobrado": 99.00,
+      "costo_envio": 95.00,
+      "forma_pago": "transferencia",
+      "factura": {"requiere": "si", "rfc": "ABC123", "razon_social": "ANA TORRES LEON",
+                  "cp_fiscal": "64000", "regimen_fiscal": "605", "uso_cfdi": "G03"},
+      "lineas": [
+        {"sku": "MIC-006", "cantidad": 2, "precio_unitario": 499.00},
+        {"sku": "LAM-007", "cantidad": 1, "precio_unitario": 649.00}
+      ]
+    }
+  ]
+}

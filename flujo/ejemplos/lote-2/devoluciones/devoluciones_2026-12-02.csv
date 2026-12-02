@@ -1,0 +1,3 @@
+id_devolucion,canal,id_pedido,sku,cantidad,fecha,motivo
+DEV-001,tienda,T-1001,AUD-001,1,2026-12-02 13:00,Producto defectuoso
+DEV-002,marketplace,M-5001,CAR-003,1,2026-12-02 15:30,No lo quiso
