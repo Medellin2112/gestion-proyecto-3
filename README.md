@@ -1,5 +1,7 @@
 # gestion-proyecto-3
 
+![Flujo Claro Consultores](comercial/imagen/logo-flujo-claro.png)
+
 **Consultora:** Flujo Claro Consultores · **Consultor:** Jesus Medellin
 **Cliente:** Comercializadora que vende en su tienda en línea y en un marketplace
 
@@ -24,6 +26,7 @@ Automatización en la nube (GitHub Actions + Python) de tres procesos encadenado
 | 6. Control y cambios | [6-control.md](6-control.md) |
 | 7. Producto | [flujo/](flujo/) · [versiones](flujo/VERSIONES.md) |
 | 8. Calidad y cierre | [8-cierre.md](8-cierre.md) |
+| Paquete comercial | [comercial/](comercial/): identidad, propuesta, contrato, carta y estrategia de venta |
 
 **Video:** [pendiente]
 **Tablero:** [liga al GitHub Project]
