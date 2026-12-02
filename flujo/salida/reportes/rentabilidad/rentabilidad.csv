@@ -1,0 +1,10 @@
+semana,canal,sku,producto,unidades,devueltas,ingreso,comision,envio_neto,costo,ganancia,margen_pct
+2026-W49,marketplace,AUD-001,Audífonos inalámbricos,1,0,559.48,111.50,-39.61,210.00,198.38,35.50
+2026-W49,tienda,AUD-001,Audífonos inalámbricos,2,0,1032.76,45.58,0.28,420.00,567.46,54.90
+2026-W49,tienda,BOC-002,Bocina bluetooth portátil,1,0,775.00,35.36,-110.00,340.00,289.64,37.40
+2026-W49,tienda,CAB-004,Cable USB-C 1 m,3,0,230.17,10.16,0.06,84.00,136.08,59.10
+2026-W49,marketplace,CAR-003,Cargador rápido USB-C 25W,2,0,429.31,85.55,-30.39,190.00,123.36,28.70
+2026-W49,marketplace,FUN-005,Funda para celular,4,0,513.79,114.40,-60.00,140.00,199.39,38.80
+2026-W49,tienda,LAM-007,Lámpara LED de escritorio,1,0,559.48,24.55,-3.80,260.00,271.13,48.50
+2026-W49,tienda,MIC-006,Micrófono de solapa,2,0,860.34,37.75,-5.85,360.00,456.75,53.10
+2026-W49,marketplace,SOP-010,Soporte para laptop,7,0,2769.83,506.95,-90.00,1330.00,842.88,30.40
