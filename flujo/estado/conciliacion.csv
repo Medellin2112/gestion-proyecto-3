@@ -1,0 +1,7 @@
+canal,id_pedido,fecha,importe_productos,envio_cobrado,total_cobrado,comision,esperado,pagado,diferencia,estado,pagos
+tienda,T-1001,2026-11-30T10:15:00,1465.00,99.00,1564.00,55.74,1508.26,1508.26,0.00,conciliado,PAS-0001
+tienda,T-1002,2026-11-30T12:40:00,899.00,0.00,899.00,35.36,863.64,860.00,-3.64,diferencia,PAS-0002
+tienda,T-1003,2026-12-01T09:05:00,1647.00,99.00,1746.00,62.29,1683.71,1683.71,0.00,conciliado,PAS-0003
+marketplace,M-5001,2026-11-30T11:00:00,1147.00,0.00,1147.00,197.05,949.95,949.95,0.00,conciliado,LIQ-0001
+marketplace,M-5002,2026-11-30T16:20:00,596.00,0.00,596.00,114.40,481.60,0.00,-481.60,pendiente_pago,
+marketplace,M-5003,2026-12-01T08:30:00,3213.00,0.00,3213.00,506.95,2706.05,0.00,-2706.05,pendiente_pago,

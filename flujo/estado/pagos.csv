@@ -1,0 +1,6 @@
+id_pago,fecha,canal,id_pedido,monto,metodo,archivo
+PAS-0001,2026-11-30T10:16:00,tienda,T-1001,1508.26,tarjeta,pagos_2026-12-01.csv
+PAS-0002,2026-11-30T12:41:00,tienda,T-1002,860.00,tarjeta,pagos_2026-12-01.csv
+PAS-0003,2026-12-01T11:00:00,tienda,T-1003,1683.71,transferencia,pagos_2026-12-01.csv
+LIQ-0001,2026-12-01T06:00:00,marketplace,M-5001,949.95,liquidacion,pagos_2026-12-01.csv
+PAS-0099,2026-12-01T07:30:00,tienda,T-9999,250.00,tarjeta,pagos_2026-12-01.csv
