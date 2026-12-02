@@ -1,0 +1,44 @@
+# Proceso 2. Conciliación de pagos y solicitudes de CFDI.
+# Disparadores: todos los días a las 07:00 de CDMX (13:00 UTC) y en cadena
+# cuando el proceso 1 terminó con datos nuevos. Al final dispara el proceso 3.
+name: "Proceso 2 · Pagos y CFDI"
+
+on:
+  schedule:
+    - cron: "0 13 * * *"     # 07:00 America/Mexico_City (UTC-6)
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: "Quién lo disparó"
+        required: false
+        default: manual
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: proceso2
+  cancel-in-progress: false
+
+jobs:
+  pagos-cfdi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conciliar pagos y generar solicitudes de CFDI
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python flujo/src/proceso2_pagos_cfdi.py
+      - name: Guardar conciliación y solicitudes
+        run: >-
+          .github/scripts/guardar_cambios.sh "proceso2: conciliación y CFDI (${{ inputs.origen || github.event_name }})"
+      - name: Encadenar proceso 3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run proceso3-rentabilidad.yml --ref "${GITHUB_REF_NAME}" -f origen=proceso2
