@@ -1,0 +1,3 @@
+canal,nombre,comision_pct,cuota_fija_pedido,liquida_neto,reembolsa_comision_devolucion,dias_para_pago,usa_colchon
+tienda,Tienda en línea (pasarela de pago),0.036,3.00,si,no,2,no
+marketplace,Marketplace,0.15,25.00,si,si,14,si

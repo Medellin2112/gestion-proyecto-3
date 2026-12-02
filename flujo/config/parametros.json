@@ -1,0 +1,14 @@
+{
+  "colchon_marketplace_piezas": 2,
+  "umbral_alta_rotacion_ventas_dia": 3,
+  "dias_ventana_rotacion": 7,
+  "tolerancia_conciliacion": "1.00",
+  "tasa_iva": "0.16",
+  "margen_minimo_pct": 10,
+  "emisor": {
+    "rfc": "CTM200115KJ3",
+    "nombre": "COMERCIALIZADORA TRES MERCADOS",
+    "regimen_fiscal": "601",
+    "lugar_expedicion": "06600"
+  }
+}

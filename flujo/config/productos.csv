@@ -1,0 +1,11 @@
+sku,nombre,costo_unitario,punto_reorden,alta_rotacion_forzada,clave_prod_serv,clave_unidad
+AUD-001,Audífonos inalámbricos,210.00,5,no,52161514,H87
+BOC-002,Bocina bluetooth portátil,340.00,4,no,52161512,H87
+CAR-003,Cargador rápido USB-C 25W,95.00,8,no,26111704,H87
+CAB-004,Cable USB-C 1 m,28.00,15,no,26121609,H87
+FUN-005,Funda para celular,35.00,10,no,43191609,H87
+MIC-006,Micrófono de solapa,180.00,4,no,52161520,H87
+LAM-007,Lámpara LED de escritorio,260.00,3,no,39111500,H87
+TEC-008,Teclado inalámbrico,310.00,4,no,43211706,H87
+MOU-009,Mouse inalámbrico,120.00,6,no,43211708,H87
+SOP-010,Soporte para laptop,190.00,3,no,56101700,H87
