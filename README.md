@@ -24,7 +24,7 @@ Automatización en la nube (GitHub Actions + Python) de tres procesos encadenado
 | 4. Herramientas y arquitectura | [4-herramientas.md](4-herramientas.md) |
 | 5. Riesgos | [5-riesgos.md](5-riesgos.md) |
 | 6. Control y cambios | [6-control.md](6-control.md) |
-| 7. Producto | [flujo/](flujo/) · [versiones](flujo/VERSIONES.md) |
+| 7. Producto | [7-producto.md](7-producto.md) · [flujo/](flujo/) · [video](flujo/video/video-proyecto3.mp4) |
 | 8. Calidad y cierre | [8-cierre.md](8-cierre.md) |
 | Paquete comercial | [comercial/](comercial/): identidad, propuesta, contrato, carta y estrategia de venta |
 
