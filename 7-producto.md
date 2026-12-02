@@ -9,7 +9,7 @@
 | Ejecuciones | [pestaña Actions](../../actions) |
 | Video de 3 minutos | [`flujo/video/video-proyecto3.mp4`](flujo/video/video-proyecto3.mp4) · [guion](flujo/video/README.md) |
 | Versiones del flujo | [`flujo/VERSIONES.md`](flujo/VERSIONES.md) |
-| Pruebas automáticas | [`flujo/pruebas/`](flujo/pruebas/) (12 pruebas) |
+| Pruebas automáticas | [`flujo/pruebas/`](flujo/pruebas/) (13 pruebas) |
 
 ## Los 3 procesos
 

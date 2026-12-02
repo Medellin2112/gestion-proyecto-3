@@ -20,6 +20,7 @@ Corren en el workflow **Pruebas** cada vez que cambia el código (`python -m uni
 | 10 | `test_cierre_de_mes_avisa_al_contador` | RF-11 | el 30 de noviembre se manda la lista al contador | ✅ |
 | 11 | `test_muestra_calculada_a_mano` | RF-12, RNF-05 | 0 diferencias contra la muestra de abajo | ✅ |
 | 12 | `test_marca_productos_no_rentables_en_marketplace` | RF-13 | CAB-004 vendido a $49 con guía de $80 aparece en la alerta | ✅ |
+| 13 | `test_tercer_canal_solo_con_configuracion` | RF-14 | un canal nuevo en `canales.csv` descuenta inventario, se concilia con su comisión (12 % + $15) y aparece en rentabilidad | ✅ |
 
 ### Muestra calculada a mano (rentabilidad)
 
@@ -50,6 +51,24 @@ El flujo redondea solo al final (sobre el valor exacto), por eso da 41.06; la di
 | Revisión 1 | 2 dic, 08:59 | lote 1 | Cadena completa en verde; 4 avisos creados | [proceso 1](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/46909194248) |
 | Demostración | 2 dic, 09:17 | lote 2 (devoluciones, pagos, reabasto) | Cadena completa en 38 s; 2 notas de crédito | [proceso 1](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/46912802106) |
 | Aceptación | 7 dic | datos del docente | [ ] | [ ] |
+
+### Lista para la prueba de aceptación (lunes 7, 7:00 a.m.)
+
+**Un día antes:**
+- [ ] Actions en verde en los 4 workflows y última corrida programada sin error.
+- [ ] `flujo/entrada/` sin archivos pendientes (solo `.gitkeep`).
+- [ ] El docente es colaborador del repo.
+- [ ] Opcional: reiniciar el estado para que la prueba empiece limpia (ver `flujo/README.md`, “Reiniciar los datos”).
+
+**Durante la prueba:**
+- [ ] El docente sube sus archivos a `flujo/entrada/<canal>/`, `pagos/` o `devoluciones/`. Nadie toca nada más.
+- [ ] Anotar la hora del commit del docente y la hora en que termina el Proceso 3 (latencia).
+- [ ] Revisar `flujo/salida/canales/`: existencias de cada canal, agotados en 0.
+- [ ] Revisar `flujo/salida/reportes/conciliacion/`: pagos conciliados con la comisión de cada canal.
+- [ ] Revisar `flujo/salida/cfdi/`: solicitudes de CFDI y notas de crédito por devoluciones parciales.
+- [ ] Revisar `flujo/salida/reportes/rentabilidad/ultimo.md`: ganancia por producto y canal.
+- [ ] Revisar Issues: avisos de almacén, contador y dueño.
+- [ ] Copiar las ligas en la tabla de corridas de arriba y llenar el acta de aceptación.
 
 ## Indicadores
 
@@ -92,7 +111,9 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Las pruebas automáticas usan valores calculados a mano | Detectan cualquier cambio que rompa una regla de negocio antes de subirlo | Igual; agregaría una prueba por cada riesgo activado |
 | Cada proceso escribe sus propios archivos | Evita choques de commits entre workflows | Igual |
 | El cron de GitHub puede retrasarse | Usar push como disparador principal y cron solo de respaldo | Igual |
-| [lección de la Revisión 2 y del riesgo activado por el docente] | [ ] | [ ] |
+| Los canales quedaron 100 % en configuración antes de la Revisión 2 | El cambio más probable del cliente (tercer canal) se resolvió sin tocar código y con una prueba que ya existía | Igual: anticipar el cambio probable y dejarlo probado |
+| [lección del cambio real que pidió el cliente el 4 dic] | [ ] | [ ] |
+| [lección del riesgo que activó el docente] | [ ] | [ ] |
 
 ## Acta de aceptación
 
