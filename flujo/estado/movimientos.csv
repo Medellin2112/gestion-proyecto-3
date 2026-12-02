@@ -8,3 +8,7 @@ M000006,2026-11-30T16:20:00,venta,marketplace,M-5002,FUN-005,-4,76,ventas_2026-1
 M000007,2026-12-01T08:30:00,venta,marketplace,M-5003,SOP-010,-7,1,ventas_2026-11-30.csv
 M000008,2026-12-01T09:05:00,venta,tienda,T-1003,MIC-006,-2,10,pedidos_2026-11-30.json
 M000009,2026-12-01T09:05:00,venta,tienda,T-1003,LAM-007,-1,9,pedidos_2026-11-30.json
+M000010,2026-12-02T09:00:00,ajuste,almacen,Reabasto proveedor,SOP-010,10,11,reabasto_2026-12-02.csv
+M000011,2026-12-02T09:00:00,ajuste,almacen,Reabasto proveedor,MIC-006,6,16,reabasto_2026-12-02.csv
+M000012,2026-12-02T13:00:00,devolucion,tienda,T-1001,AUD-001,1,38,devoluciones_2026-12-02.csv
+M000013,2026-12-02T15:30:00,devolucion,marketplace,M-5001,CAR-003,1,59,devoluciones_2026-12-02.csv

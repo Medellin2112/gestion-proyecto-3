@@ -1,3 +1,5 @@
 archivo,sha256,tipo,procesado_en,resultado,detalle
 tienda/pedidos_2026-11-30.json,61e07ec47f2ed35e7bad2739c73048278505a3d28fadc48c775149baba56a509,tienda,2026-12-02T09:00:01,procesado,5 líneas
 marketplace/ventas_2026-11-30.csv,6e86eb0d7874c49ac3fef5104382536a49c27c3cdfcd7145ba2da04c8187b7a3,marketplace,2026-12-02T09:00:01,procesado,6 líneas
+devoluciones/devoluciones_2026-12-02.csv,ed934b50ba7bd7e6601543386b5958c8a6d1f8474da176d89ea252b8354c9f20,devoluciones,2026-12-02T09:17:45,procesado,2 devoluciones
+ajustes/reabasto_2026-12-02.csv,c73bcf078be0d8b6fe9ff7f938c994e5e750b5a9f56b2a4b323dca95470e9d30,ajustes,2026-12-02T09:17:45,procesado,2 ajustes
