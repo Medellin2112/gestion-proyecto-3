@@ -1,0 +1,51 @@
+# Proceso 1. Inventario único multicanal.
+# Disparadores: llega un archivo a flujo/entrada/ (push), cada 30 min como
+# respaldo, o a mano desde la pestaña Actions. Si hubo cambios, dispara el
+# proceso 2, que a su vez dispara el proceso 3 (cadena completa sin intervención).
+name: "Proceso 1 · Inventario"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "flujo/entrada/tienda/**"
+      - "flujo/entrada/marketplace/**"
+      - "flujo/entrada/devoluciones/**"
+      - "flujo/entrada/ajustes/**"
+      - "flujo/entrada/pagos/**"
+      - "flujo/config/**"
+  schedule:
+    - cron: "7,37 * * * *"   # cada 30 min (UTC); respaldo por si un push no dispara
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: proceso1
+  cancel-in-progress: false
+
+jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sincronizar inventario de los dos canales
+        id: p1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python flujo/src/proceso1_inventario.py
+      - name: Guardar inventario, bitácora y existencias por canal
+        run: >-
+          .github/scripts/guardar_cambios.sh "proceso1: inventario sincronizado (${{ github.event_name }})"
+      - name: Encadenar proceso 2
+        if: steps.p1.outputs.hubo_cambios == 'true' || hashFiles('flujo/entrada/pagos/*') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run proceso2-pagos-cfdi.yml --ref "${GITHUB_REF_NAME}" -f origen=proceso1
