@@ -1,0 +1,75 @@
+# 6. Control: valor ganado y cambios
+
+## Línea base
+
+- **BAC** (presupuesto al terminar): 87.0 h × $250 = **$21,750 MXN** (ver `3-cronograma.md`).
+- Valor planeado acumulado por día (PV), según el Gantt:
+
+| Corte | Paquetes planeados terminados | PV (h) | PV (MXN) |
+|---|---|---:|---:|
+| 30 nov | 1.1, 1.2 | 6.4 | $1,600 |
+| 1 dic | + 1.3, 2.1, 2.2, 3.1, 3.2 | 30.6 | $7,650 |
+| 2 dic (Rev 1) | + 1.4, 3.3, 3.4 | 41.1 | $10,275 |
+| 3 dic | + 4.1, 4.2 | 54.6 | $13,650 |
+| 4 dic (Rev 2) | + 4.3, 5.1, 1.5 | 67.2 | $16,800 |
+| 5 dic | + 5.2, 6.1 | 76.6 | $19,150 |
+| 6 dic | + 6.2, 6.3, 1.6 | 87.0 | $21,750 |
+
+## Cómo se calcula
+
+- **EV** (valor ganado) = suma de las horas TE de los paquetes **terminados** (issue en “Hecho”) × $250.
+- **AC** (costo real) = suma del campo **Horas reales** de los issues × $250.
+- **SPI** = EV / PV (≥ 1: adelantado). **CPI** = EV / AC (≥ 1: bajo presupuesto).
+- **EAC** = BAC / CPI. **ETC** = EAC − AC. **VAC** = BAC − EAC.
+
+## Corte 1: martes 1 de diciembre, fin del día
+
+Paquetes terminados: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, y además adelantados del plan 3.3, 3.4, 1.4, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1 y 6.2 (los tres procesos y sus pruebas quedaron listos el mismo día).
+
+| Indicador | Valor |
+|---|---:|
+| PV | 30.6 h = $7,650 |
+| EV | 76.4 h = $19,100 |
+| AC | **[suma de horas reales del tablero]** h |
+| SPI = EV / PV | **2.50** (muy adelantado) |
+| CPI = EV / AC | **[EV ÷ AC]** |
+| EAC = BAC / CPI | **[ ]** |
+
+> Para llenar AC: en el tablero suma la columna **Horas reales** de todos los issues al cierre del día. Con ese número completa CPI y EAC. Ejemplo: si AC = 20 h, CPI = 76.4 / 20 = 3.82 y EAC = 87 / 3.82 = 22.8 h.
+
+**Interpretación:** el proyecto va adelantado porque se priorizó el producto (ruta crítica) antes que los documentos con holgura. Lo que queda (1.5, 1.6, 6.3) no está en riesgo; la reserva de contingencia se guarda para el cambio del cliente de la Revisión 2 y el riesgo que active el docente.
+
+## Corte 2: viernes 4 de diciembre (Revisión 2)
+
+| Indicador | Valor |
+|---|---:|
+| PV | 67.2 h = $16,800 |
+| EV | [ ] |
+| AC | [ ] |
+| SPI / CPI | [ ] / [ ] |
+
+## Solicitud de cambio
+
+> Se llena el 4 de diciembre con el cambio que pida el cliente. Abajo va el formato, ya ejemplificado con el cambio más probable (tercer canal) para mostrar cómo se evalúa.
+
+| Campo | Contenido |
+|---|---|
+| Folio | SC-01 |
+| Fecha | 2026-12-04 |
+| Solicitante | Dueño de la comercializadora |
+| Descripción | [cambio pedido por el cliente; ejemplo: vender también en un segundo marketplace con comisión de 12 % + $15 por pedido] |
+| Justificación | [ejemplo: el dueño quiere probar un canal con menor comisión] |
+| Impacto en alcance | [ejemplo: nueva fila en `config/canales.csv` y carpeta `flujo/entrada/marketplace2/`; RF-14 pasa de Could a Must] |
+| Impacto en tiempo | [ejemplo: +2 h (configuración, 1 prueba nueva, documentación)] |
+| Impacto en costo | [ejemplo: +2 h × $250 = $500, se cubre con la reserva de contingencia de $2,175] |
+| Impacto en riesgos | [ejemplo: R2 sube porque llega un formato nuevo] |
+| Impacto en operación | [ejemplo: $0, el volumen sigue en el plan gratuito] |
+| Decisión | [Aprobada / Rechazada / Diferida] |
+| Aprobó | [Dueño] · Fecha: [ ] |
+| Registro | issue `SC-01` en el tablero y versión nueva en `flujo/VERSIONES.md` |
+
+## Registro de cambios
+
+| Folio | Fecha | Cambio | Decisión | Horas | Versión del flujo |
+|---|---|---|---|---:|---|
+| SC-01 | 2026-12-04 | [ ] | [ ] | [ ] | [ ] |
