@@ -36,6 +36,22 @@ Escala: probabilidad (P) e impacto (I) de 1 a 5. Exposición = P × I. Responsab
 | **R4 Devolución doble** (15) | Evitar | Huella SHA-256 por archivo, id de devolución único, y rechazo si se devuelven más piezas que las vendidas. La nota de crédito se genera una sola vez por devolución. | Corregir `estado/devoluciones.csv` con un commit y dejar que la cadena recalcule. | P 1 · I 5 |
 | **R11 Cambio en la Revisión 2** (15) | Aceptar activamente | Comisiones, colchón, margen y canales están en `flujo/config/`: un tercer canal es una fila en `canales.csv` y una carpeta. Se usa la reserva de contingencia (10 %) y el formato de solicitud de cambio de `6-control.md`. | Si el cambio no cabe antes del 7 dic, se negocia como fase 2 (MoSCoW: Could). | P 5 · I 2 |
 
+## Plan si el docente activa un riesgo (entre el 4 y el 7 de diciembre)
+
+Qué hacer en cada caso, para responder rápido y dejar evidencia. Cuando ocurra, anota la fila en la tabla de **Seguimiento**.
+
+| Si pasa esto | Cómo te enteras | Qué haces | Evidencia que guardas |
+|---|---|---|---|
+| **Cambia el formato del archivo** (columnas con otro nombre, `;` en vez de `,`, acentos) | Issue `datos-rechazados`; el archivo queda en `flujo/entrada/rechazados/` | 1) Abre el archivo y mira el nombre nuevo de la columna. 2) Agrégalo a `ALIAS` en `flujo/src/proceso1_inventario.py`. 3) Vuelve a subir el archivo a `flujo/entrada/<canal>/`. | Commit del alias, corrida en verde |
+| **Archivo duplicado o reenviado** | Reporte de inventario: "duplicado (se ignoró)" | Nada: el flujo ya lo ignora. Solo anótalo. | `estado/archivos.csv` |
+| **SKU que no existe** | Issue `datos-rechazados` | Si es un producto nuevo, agrégalo a `flujo/config/productos.csv` y vuelve a subir el archivo. Si es un error, avisa al cliente. | Commit del catálogo |
+| **Venta mayor a la existencia (sobreventa)** | Issue `sobreventa` | Registrar reabasto en `flujo/entrada/ajustes/` o cancelar con el cliente. Considerar subir el colchón en `parametros.json`. | Issue cerrado con la decisión |
+| **Devolución mayor a lo vendido o sin venta** | Rechazo en el reporte de inventario | Pedir al cliente el dato correcto y subir un archivo corregido. | `estado/rechazos.csv` |
+| **Datos fiscales incompletos o RFC inválido** | Lista de pendientes en el Issue del contador | Pedir los datos al cliente y subir el pedido corregido; el proceso 2 genera la solicitud en la siguiente corrida. | `estado/cfdi_pendientes.csv` |
+| **Pago sin pedido o con monto distinto** | Reporte de conciliación del día | Revisar si la comisión del canal cambió (actualizar `canales.csv`) o si es un error del banco. | Reporte de conciliación |
+| **El cron no corrió o GitHub tardó** | No aparece la corrida programada en Actions | Correrlo a mano: Actions → el proceso → **Run workflow**. El push sigue funcionando como disparador principal. | Liga a la corrida manual |
+| **Falla un workflow** (rojo en Actions) | Correo de GitHub y ✗ en Actions | Abrir el log del paso que falló, corregir y presionar **Re-run jobs**. Los procesos son idempotentes: correr de nuevo no duplica nada. | Liga a la corrida corregida |
+
 ## Seguimiento
 
 | Fecha | Riesgo | Qué pasó | Acción |
