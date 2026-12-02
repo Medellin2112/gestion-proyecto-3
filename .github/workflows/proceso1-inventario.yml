@@ -8,11 +8,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "flujo/entrada/tienda/**"
-      - "flujo/entrada/marketplace/**"
-      - "flujo/entrada/devoluciones/**"
-      - "flujo/entrada/ajustes/**"
-      - "flujo/entrada/pagos/**"
+      - "flujo/entrada/**"        # cualquier canal de config/canales.csv, pagos, devoluciones, ajustes
+      - "!flujo/entrada/procesados/**"
+      - "!flujo/entrada/rechazados/**"
       - "flujo/config/**"
   schedule:
     - cron: "7,37 * * * *"   # cada 30 min (UTC); respaldo por si un push no dispara

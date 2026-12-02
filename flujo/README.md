@@ -85,7 +85,7 @@ flowchart LR
 | Carpeta | Formato | Columnas obligatorias |
 |---|---|---|
 | `tienda/` | JSON (`{"pedidos": [...]}` con `lineas` y `factura`) o CSV como el del marketplace | id_pedido, fecha, sku, cantidad, precio_unitario |
-| `marketplace/` | CSV, una fila por línea de pedido | id_orden, fecha_venta, sku, cantidad, precio_unitario. Opcionales: envio_cobrado, costo_envio, requiere_factura, rfc, razon_social, cp_fiscal, regimen_fiscal, uso_cfdi, email |
+| `marketplace/` (y la carpeta de cualquier canal nuevo) | CSV, una fila por línea de pedido | id_orden, fecha_venta, sku, cantidad, precio_unitario. Opcionales: envio_cobrado, costo_envio, requiere_factura, rfc, razon_social, cp_fiscal, regimen_fiscal, uso_cfdi, email |
 | `devoluciones/` | CSV | canal, id_pedido, sku, cantidad, fecha. Opcionales: id_devolucion, motivo |
 | `pagos/` | CSV | id_pago, id_pedido, monto. Opcionales: fecha, canal, metodo |
 | `ajustes/` | CSV (reabasto o merma, cantidad con signo) | fecha, sku, cantidad |
@@ -109,7 +109,7 @@ Agregar un tercer canal = una fila en `canales.csv` y una carpeta de entrada.
 python -m unittest discover -s flujo/pruebas -v
 ```
 
-12 pruebas cubren los tres procesos, incluidos los valores calculados a mano (ver `8-cierre.md`). Corren solas en Actions cada vez que cambia el código.
+13 pruebas cubren los tres procesos y el cambio de tercer canal, incluidos los valores calculados a mano (ver `8-cierre.md`). Corren solas en Actions cada vez que cambia el código.
 
 ## Reiniciar los datos para una demostración
 

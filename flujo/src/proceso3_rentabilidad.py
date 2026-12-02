@@ -120,14 +120,14 @@ def reporte_semana(semana, filas, productos, parametros, conciliacion) -> tuple[
         l.append(f"| {canal} | {int(t['unidades'])} | {fmt(t['ingreso'])} | {fmt(t['comision'])} | "
                  f"{fmt(t['envio_neto'])} | {fmt(t['costo'])} | **{fmt(t['ganancia'])}** | {margen:.1f} % |")
     alertas = [(c, s, n, r) for c, s, n, r in tabla
-               if c == "marketplace" and (r["ganancia"] < 0 or r["margen_pct"] < margen_min)]
-    l += ["", f"## Productos que dejan de ser rentables en el marketplace (margen < {margen_min} %)", ""]
+               if c != "tienda" and (r["ganancia"] < 0 or r["margen_pct"] < margen_min)]
+    l += ["", f"## Productos que dejan de ser rentables en el marketplace u otros canales externos (margen < {margen_min} %)", ""]
     if alertas:
-        l += ["| SKU | Producto | Ganancia | Margen | Mismo producto en tienda |", "|---|---|---:|---:|---|"]
+        l += ["| SKU | Producto | Canal | Ganancia | Margen | Mismo producto en tienda |", "|---|---|---|---:|---:|---|"]
         for c, s, n, r in alertas:
             tienda = next((rt for ct, st, _, rt in tabla if ct == "tienda" and st == s), None)
             comp = f"{fmt(tienda['ganancia'])} ({tienda['margen_pct']} %)" if tienda else "sin ventas"
-            l.append(f"| {s} | {n} | {fmt(r['ganancia'])} | {r['margen_pct']} % | {comp} |")
+            l.append(f"| {s} | {n} | {c} | {fmt(r['ganancia'])} | {r['margen_pct']} % | {comp} |")
     else:
         l.append("Ninguno esta semana.")
     l += ["", "## Detalle por producto y canal", "",

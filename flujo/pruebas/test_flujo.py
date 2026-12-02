@@ -202,5 +202,27 @@ class Proceso3Rentabilidad(Base):
         self.assertIn("CAB-004", seccion)
 
 
+class CambioTercerCanal(Base):
+    """Solicitud de cambio más probable: vender en un tercer canal solo con configuración."""
+
+    def test_tercer_canal_solo_con_configuracion(self):
+        with open(self.dir / "config" / "canales.csv", "a", encoding="utf-8") as f:
+            f.write("marketplace2,Segundo marketplace,0.12,15.00,si,si,10,si\n")
+        (self.dir / "entrada" / "marketplace2").mkdir()
+        self.archivo("marketplace2", "v.csv",
+                     "id_orden,fecha_venta,sku,cantidad,precio_unitario,envio_cobrado,costo_envio\n"
+                     "Z-1,2026-12-01 10:00,AUD-001,2,600,0,50\n")
+        self.archivo("pagos", "p.csv", "id_pago,canal,id_pedido,monto\nL2-1,marketplace2,Z-1,1041.00\n")
+        self.correr("2026-12-01T12:00:00")
+        inv = self.inventario()
+        self.assertEqual(inv["AUD-001"]["existencia"], "38")
+        self.assertEqual(inv["AUD-001"]["publicado_marketplace2"], "38")
+        self.assertTrue((self.dir / "salida" / "canales" / "existencias_marketplace2.csv").exists())
+        c = self.conciliacion()["Z-1"]
+        self.assertEqual(c["esperado"], "1041.00")   # 1200 - (1200*12% + 15)
+        self.assertEqual(c["estado"], "conciliado")
+        self.assertIn(("marketplace2", "AUD-001"), self.rentabilidad())
+
+
 if __name__ == "__main__":
     unittest.main()

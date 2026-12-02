@@ -3,13 +3,13 @@
 Se dispara cuando llega un archivo nuevo a `flujo/entrada/` (push) y además
 cada 30 minutos como respaldo. En cada corrida:
 
-1. Lee los archivos nuevos de la tienda en línea (JSON o CSV), del
-   marketplace (CSV), de devoluciones y de ajustes de almacén.
+1. Lee los archivos nuevos de cada canal de `config/canales.csv` (carpeta
+   `entrada/<canal>/`, JSON o CSV), de devoluciones y de ajustes de almacén.
 2. Descarta archivos ya procesados (huella SHA-256) y líneas de pedido
    duplicadas (canal + pedido + SKU).
 3. Aplica los movimientos en orden de fecha al inventario único y escribe
    cada uno en la bitácora `estado/movimientos.csv`.
-4. Calcula lo que se publica en cada canal (el marketplace con colchón para
+4. Calcula lo que se publica en cada canal (los que usan colchón lo restan en
    productos de alta rotación) y genera los archivos de existencias para
    cada canal en `salida/canales/`.
 5. Avisa al almacén de stock bajo, agotados, sobreventas y archivos
@@ -35,8 +35,12 @@ from comun import (ENTRADA, ESTADO, SALIDA, ahora, cargar_canales, cargar_parame
                    leer_texto, normalizar_columna, parse_fecha_hora, sha256, si_no,
                    CONFIG)
 
-COL_INVENTARIO = ["sku", "nombre", "existencia", "publicado_tienda", "publicado_marketplace",
-                  "alta_rotacion", "estado", "actualizado"]
+COL_BASE = ["sku", "nombre", "existencia"]
+COL_FIN = ["alta_rotacion", "estado", "actualizado"]
+
+
+def columnas_inventario(canales: dict) -> list[str]:
+    return COL_BASE + [f"publicado_{c}" for c in canales] + COL_FIN
 COL_MOVIMIENTOS = ["id_movimiento", "fecha", "tipo", "canal", "referencia", "sku",
                    "cantidad", "existencia_resultante", "archivo"]
 COL_PEDIDOS = ["canal", "id_pedido", "fecha", "cliente", "envio_cobrado", "costo_envio",
@@ -189,11 +193,12 @@ def cargar_inventario(productos: dict) -> dict[str, int]:
     return inv
 
 
-def archivos_nuevos(registro: dict) -> list[tuple[str, Path]]:
-    tipos = {"tienda": "tienda", "marketplace": "marketplace",
-             "devoluciones": "devoluciones", "ajustes": "ajustes"}
+def archivos_nuevos(canales: dict) -> list[tuple[str, Path]]:
+    """Cada canal de config/canales.csv tiene su carpeta de ventas en entrada/<canal>/."""
+    carpetas = list(canales) + ["devoluciones", "ajustes"]
     nuevos = []
-    for carpeta, tipo in tipos.items():
+    for carpeta in carpetas:
+        tipo = carpeta
         d = ENTRADA / carpeta
         if not d.exists():
             continue
@@ -215,7 +220,7 @@ def mover(ruta: Path, destino: str) -> None:
 
 # ------------------------------------------------------------------ cálculo
 def calcular_publicacion(inv: dict, movimientos: list[dict], productos: dict,
-                         parametros: dict) -> list[dict]:
+                         parametros: dict, canales: dict) -> list[dict]:
     """Existencias que se publican en cada canal."""
     colchon = parametros["colchon_marketplace_piezas"]
     umbral = Decimal(str(parametros["umbral_alta_rotacion_ventas_dia"]))
@@ -235,8 +240,8 @@ def calcular_publicacion(inv: dict, movimientos: list[dict], productos: dict,
         existencia = inv[sku]
         prod = productos.get(sku, {"nombre": "(SKU sin catálogo)", "punto_reorden": 0})
         alta = sku in forzados or Decimal(vendidas[sku]) / Decimal(dias) > umbral
-        tienda = max(0, existencia)
-        market = max(0, existencia - (colchon if alta else 0))
+        publicado = {f"publicado_{c}": max(0, existencia - (colchon if alta and cfg["usa_colchon"] else 0))
+                     for c, cfg in canales.items()}
         if existencia <= 0:
             estado = "agotado"
         elif existencia <= prod["punto_reorden"]:
@@ -244,8 +249,7 @@ def calcular_publicacion(inv: dict, movimientos: list[dict], productos: dict,
         else:
             estado = "disponible"
         filas.append({"sku": sku, "nombre": prod["nombre"], "existencia": existencia,
-                      "publicado_tienda": tienda, "publicado_marketplace": market,
-                      "alta_rotacion": alta, "estado": estado, "actualizado": iso(ahora())})
+                      **publicado, "alta_rotacion": alta, "estado": estado, "actualizado": iso(ahora())})
     return filas
 
 
@@ -274,7 +278,7 @@ def ejecutar() -> dict:
                "ajustes": 0, "duplicados": 0, "rechazos": [], "sobreventas": []}
     eventos = []  # (fecha, orden, tipo, datos)
 
-    for tipo, ruta in archivos_nuevos(registro_lista):
+    for tipo, ruta in archivos_nuevos(canales):
         huella = sha256(ruta)
         rel = f"{tipo}/{ruta.name}"
         if huella in huellas:
@@ -285,8 +289,8 @@ def ejecutar() -> dict:
             mover(ruta, "procesados")
             continue
         try:
-            if tipo in ("tienda", "marketplace"):
-                canal = "tienda" if tipo == "tienda" else "marketplace"
+            if tipo in canales:
+                canal = tipo
                 nuevos_p, nuevas_l = leer_ventas(ruta, canal)
                 for p in nuevos_p:
                     if (p["canal"], p["id_pedido"]) not in claves_pedido:
@@ -390,10 +394,10 @@ def ejecutar() -> dict:
         rechazos.append({"fecha_corrida": corrida, "archivo": archivo, "referencia": ref,
                          "motivo": motivo})
 
-    publicacion = calcular_publicacion(inv, movimientos, productos, parametros)
+    publicacion = calcular_publicacion(inv, movimientos, productos, parametros, canales)
 
     # ---------------------------------------------------------- guardar
-    escribir_csv(ESTADO / "inventario.csv", publicacion, COL_INVENTARIO)
+    escribir_csv(ESTADO / "inventario.csv", publicacion, columnas_inventario(canales))
     escribir_csv(ESTADO / "movimientos.csv", movimientos, COL_MOVIMIENTOS)
     escribir_csv(ESTADO / "pedidos.csv", pedidos, COL_PEDIDOS)
     escribir_csv(ESTADO / "lineas.csv", lineas, COL_LINEAS)
@@ -401,7 +405,7 @@ def ejecutar() -> dict:
     escribir_csv(ESTADO / "archivos.csv", registro_lista, COL_ARCHIVOS)
     escribir_csv(ESTADO / "rechazos.csv", rechazos, COL_RECHAZOS)
     for canal in canales:
-        col = "publicado_marketplace" if canal == "marketplace" else "publicado_tienda"
+        col = f"publicado_{canal}"
         filas = [{"sku": f["sku"], "existencia_publicada": f[col],
                   "estado": "agotado" if f[col] <= 0 else "activo", "actualizado": f["actualizado"]}
                  for f in publicacion]
@@ -410,12 +414,12 @@ def ejecutar() -> dict:
 
     hubo_cambios = bool(resumen["archivos"])
     if hubo_cambios:
-        escribir_reporte(corrida, resumen, publicacion)
-        enviar_avisos(resumen, publicacion, estado_previo)
+        escribir_reporte(corrida, resumen, publicacion, canales)
+        enviar_avisos(resumen, publicacion, estado_previo, canales)
     return {"hubo_cambios": hubo_cambios, **resumen}
 
 
-def escribir_reporte(corrida: str, resumen: dict, publicacion: list[dict]) -> None:
+def escribir_reporte(corrida: str, resumen: dict, publicacion: list[dict], canales: dict) -> None:
     r = [f"# Proceso 1: corrida {corrida}", "",
          f"- Líneas de venta nuevas: **{resumen['ventas']}** ({resumen['piezas_vendidas']} piezas)",
          f"- Devoluciones: **{resumen['devoluciones']}**",
@@ -426,10 +430,12 @@ def escribir_reporte(corrida: str, resumen: dict, publicacion: list[dict]) -> No
          "## Archivos", "", "| Archivo | Resultado |", "|---|---|"]
     r += [f"| {a} | {d} |" for a, d in resumen["archivos"]]
     r += ["", "## Inventario único y lo publicado en cada canal", "",
-          "| SKU | Producto | Existencia | Tienda | Marketplace | Alta rotación | Estado |",
-          "|---|---|---:|---:|---:|---|---|"]
-    r += [f"| {f['sku']} | {f['nombre']} | {f['existencia']} | {f['publicado_tienda']} | "
-          f"{f['publicado_marketplace']} | {'sí' if f['alta_rotacion'] else 'no'} | {f['estado']} |"
+          "| SKU | Producto | Existencia | " + " | ".join(c.capitalize() for c in canales)
+          + " | Alta rotación | Estado |",
+          "|---|---|---:|" + "---:|" * len(canales) + "---|---|"]
+    r += [f"| {f['sku']} | {f['nombre']} | {f['existencia']} | "
+          + " | ".join(str(f[f'publicado_{c}']) for c in canales)
+          + f" | {'sí' if f['alta_rotacion'] else 'no'} | {f['estado']} |"
           for f in publicacion]
     if resumen["rechazos"]:
         r += ["", "## Rechazos", "", "| Archivo | Referencia | Motivo |", "|---|---|---|"]
@@ -441,7 +447,8 @@ def escribir_reporte(corrida: str, resumen: dict, publicacion: list[dict]) -> No
     (carpeta / f"corrida_{corrida.replace(':', '')}.md").write_text(texto, encoding="utf-8")
 
 
-def enviar_avisos(resumen: dict, publicacion: list[dict], estado_previo: dict) -> None:
+def enviar_avisos(resumen: dict, publicacion: list[dict], estado_previo: dict,
+                  canales: dict) -> None:
     for s in resumen["sobreventas"]:
         avisar("almacen", "sobreventa",
                f"Sobreventa {s['sku']} pedido {s['canal']} {s['pedido']}",
@@ -455,8 +462,7 @@ def enviar_avisos(resumen: dict, publicacion: list[dict], estado_previo: dict) -
             avisar("almacen", "stock",
                    f"Stock {'agotado' if f['estado'] == 'agotado' else 'bajo'}: {f['sku']}",
                    f"**{f['sku']} {f['nombre']}** quedó en {f['existencia']} piezas.\n\n"
-                   f"Publicado en tienda: {f['publicado_tienda']} · en marketplace: "
-                   f"{f['publicado_marketplace']}.")
+                   "Publicado: " + " · ".join(f"{c}: {f[f'publicado_{c}']}" for c in canales) + ".")
     if resumen["rechazos"]:
         filas = "\n".join(f"| {a} | {ref} | {m} |" for a, ref, m in resumen["rechazos"])
         avisar("almacen", "datos-rechazados", f"Datos rechazados en la corrida {iso(ahora())[:16]}",
