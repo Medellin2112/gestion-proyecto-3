@@ -1,3 +1,5 @@
 folio,tipo,canal,id_pedido,id_devolucion,fecha_solicitud,subtotal,iva,total,folio_relacionado,archivo
 SOL-I-000001,I,tienda,T-1001,,2026-12-02T09:00:19,1348.27,215.73,1564.00,,salida/cfdi/solicitudes/SOL-I-000001.json
 SOL-I-000002,I,marketplace,M-5001,,2026-12-02T09:00:19,988.79,158.21,1147.00,,salida/cfdi/solicitudes/SOL-I-000002.json
+SOL-E-000001,E,tienda,T-1001,DEV-001,2026-12-02T09:17:55,516.38,82.62,599.00,SOL-I-000001,salida/cfdi/notas_credito/SOL-E-000001.json
+SOL-E-000002,E,marketplace,M-5001,DEV-002,2026-12-02T09:17:55,214.66,34.34,249.00,SOL-I-000002,salida/cfdi/notas_credito/SOL-E-000002.json

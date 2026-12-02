@@ -1,0 +1,61 @@
+{
+  "folio_solicitud": "SOL-E-000002",
+  "tipo_comprobante": "E",
+  "fecha_solicitud": "2026-12-02T09:17:55",
+  "nota": "Solicitud para timbrar por el contador. Este flujo no timbra ante el SAT.",
+  "emisor": {
+    "rfc": "CTM200115KJ3",
+    "nombre": "COMERCIALIZADORA TRES MERCADOS",
+    "regimen_fiscal": "601",
+    "lugar_expedicion": "06600"
+  },
+  "receptor": {
+    "rfc": "TEC190215QX5",
+    "nombre": "TECNOLOGIA EDUCATIVA DEL CENTRO",
+    "domicilio_fiscal": "06700",
+    "regimen_fiscal": "601",
+    "uso_cfdi": "G02",
+    "email": "compras@tecedu.mx"
+  },
+  "pedido": {
+    "canal": "marketplace",
+    "id_pedido": "M-5001",
+    "fecha": "2026-11-30T11:00:00"
+  },
+  "forma_pago": "99",
+  "metodo_pago": "PUE",
+  "moneda": "MXN",
+  "conceptos": [
+    {
+      "no_identificacion": "CAR-003",
+      "descripcion": "Devolución Cargador rápido USB-C 25W",
+      "clave_prod_serv": "26111704",
+      "clave_unidad": "H87",
+      "cantidad": 1,
+      "valor_unitario": "214.66",
+      "importe": "214.66",
+      "objeto_imp": "02",
+      "traslados": [
+        {
+          "impuesto": "002",
+          "tipo_factor": "Tasa",
+          "tasa_o_cuota": "0.160000",
+          "base": "214.66",
+          "importe": "34.34"
+        }
+      ]
+    }
+  ],
+  "subtotal": "214.66",
+  "total_impuestos_trasladados": "34.34",
+  "total": "249.00",
+  "cfdi_relacionado": {
+    "tipo_relacion": "01",
+    "folio_solicitud": "SOL-I-000002"
+  },
+  "devolucion": {
+    "id": "DEV-002",
+    "fecha": "2026-12-02T15:30:00",
+    "motivo": "No lo quiso"
+  }
+}

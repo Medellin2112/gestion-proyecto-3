@@ -1,2 +1,3 @@
 archivo,sha256,tipo,procesado_en,resultado,detalle
 pagos/pagos_2026-12-01.csv,35788e40ba6d6705950d7a441068093618e9b5554a8b2737426986669d686edf,pagos,2026-12-02T09:00:19,procesado,5 pagos
+pagos/pagos_2026-12-02.csv,6d8e8b2ed855767b9c3aff5bd10a494bfceb62ea34c79180d9a4d302a582824a,pagos,2026-12-02T09:17:55,procesado,2 pagos

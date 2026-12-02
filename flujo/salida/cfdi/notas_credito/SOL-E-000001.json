@@ -1,0 +1,61 @@
+{
+  "folio_solicitud": "SOL-E-000001",
+  "tipo_comprobante": "E",
+  "fecha_solicitud": "2026-12-02T09:17:55",
+  "nota": "Solicitud para timbrar por el contador. Este flujo no timbra ante el SAT.",
+  "emisor": {
+    "rfc": "CTM200115KJ3",
+    "nombre": "COMERCIALIZADORA TRES MERCADOS",
+    "regimen_fiscal": "601",
+    "lugar_expedicion": "06600"
+  },
+  "receptor": {
+    "rfc": "GOML850312H47",
+    "nombre": "LUISA GOMEZ MARTINEZ",
+    "domicilio_fiscal": "44100",
+    "regimen_fiscal": "612",
+    "uso_cfdi": "G02",
+    "email": "luisa.gomez@ejemplo.mx"
+  },
+  "pedido": {
+    "canal": "tienda",
+    "id_pedido": "T-1001",
+    "fecha": "2026-11-30T10:15:00"
+  },
+  "forma_pago": "04",
+  "metodo_pago": "PUE",
+  "moneda": "MXN",
+  "conceptos": [
+    {
+      "no_identificacion": "AUD-001",
+      "descripcion": "Devolución Audífonos inalámbricos",
+      "clave_prod_serv": "52161514",
+      "clave_unidad": "H87",
+      "cantidad": 1,
+      "valor_unitario": "516.38",
+      "importe": "516.38",
+      "objeto_imp": "02",
+      "traslados": [
+        {
+          "impuesto": "002",
+          "tipo_factor": "Tasa",
+          "tasa_o_cuota": "0.160000",
+          "base": "516.38",
+          "importe": "82.62"
+        }
+      ]
+    }
+  ],
+  "subtotal": "516.38",
+  "total_impuestos_trasladados": "82.62",
+  "total": "599.00",
+  "cfdi_relacionado": {
+    "tipo_relacion": "01",
+    "folio_solicitud": "SOL-I-000001"
+  },
+  "devolucion": {
+    "id": "DEV-001",
+    "fecha": "2026-12-02T13:00:00",
+    "motivo": "Producto defectuoso"
+  }
+}
