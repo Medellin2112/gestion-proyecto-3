@@ -1,0 +1,40 @@
+# Proceso 3. Rentabilidad real por producto y canal.
+# Disparadores: cada lunes a las 08:00 de CDMX (14:00 UTC) con la semana
+# anterior completa, y en cadena después del proceso 2 con la semana más reciente.
+name: "Proceso 3 · Rentabilidad"
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"     # lunes 08:00 America/Mexico_City (UTC-6)
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: "Quién lo disparó"
+        required: false
+        default: manual
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: proceso3
+  cancel-in-progress: false
+
+jobs:
+  rentabilidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular ganancia real por producto y canal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FLUJO_MODO: ${{ github.event_name == 'schedule' && 'programado' || 'cadena' }}
+        run: python flujo/src/proceso3_rentabilidad.py
+      - name: Guardar reportes
+        run: >-
+          .github/scripts/guardar_cambios.sh "proceso3: reporte de rentabilidad (${{ inputs.origen || github.event_name }})"
