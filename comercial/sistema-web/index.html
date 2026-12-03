@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Tres Mercados</title>
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--bd:#e2e8f0;--pri:#0f766e;--pri2:#99f6e4;--amb:#f59e0b;--nav:#1e3a8a;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#111a2e;--txt:#e2e8f0;--mut:#94a3b8;--bd:#1e293b;--pri:#2dd4bf;--pri2:#134e4a;--nav:#93c5fd;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#111a2e;--txt:#e2e8f0;--mut:#94a3b8;--bd:#1e293b;--pri:#2dd4bf;--pri2:#134e4a;--nav:#93c5fd;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:50%;background:#f59e0b;display:grid;place-items:center;color:#fff;font-weight:800}
+header h1{font-size:18px;margin:0}header small{color:var(--mut)}
+.right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--txt);border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;text-decoration:none}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+nav{display:flex;gap:4px;padding:8px 20px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--bd)}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav button.on{background:var(--pri2);color:var(--pri);font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:20px 16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi,.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:26px}.kpi span{color:var(--mut);font-size:13px}
+.card{margin-bottom:16px}.card h2{font-size:16px;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;display:inline-block}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.t-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.t-warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.t-bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}select,input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--txt)}
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--pri)}
+.muted{color:var(--mut)}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+#estado{font-size:13px}
+ol li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TM</div>
+  <div><h1>Sistema Tres Mercados</h1><small>Inventario, pagos, facturas y ganancias · por Flujo Claro Consultores</small></div>
+  <div class="right"><span id="estado" class="muted">Cargando…</span><button id="recargar">Actualizar</button><a class="btn pri" id="subir" target="_blank" rel="noopener">Subir archivo</a></div>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const REPO = 'Medellin2112/gestion-proyecto-3';
+const RAW = `https://raw.githubusercontent.com/${REPO}/main/flujo/`;
+const GH = `https://github.com/${REPO}`;
+const archivos = {
+  inventario:'estado/inventario.csv', movimientos:'estado/movimientos.csv', pedidos:'estado/pedidos.csv',
+  lineas:'estado/lineas.csv', conciliacion:'estado/conciliacion.csv', pagos:'estado/pagos.csv',
+  cfdi:'estado/cfdi.csv', pendientes:'estado/cfdi_pendientes.csv', devoluciones:'estado/devoluciones.csv',
+  rechazos:'estado/rechazos.csv', rentabilidad:'salida/reportes/rentabilidad/rentabilidad.csv',
+  av_almacen:'salida/avisos/bitacora_almacen.csv', av_contador:'salida/avisos/bitacora_contador.csv', av_dueno:'salida/avisos/bitacora_dueno.csv',
+  canales:'config/canales.csv'
+};
+let D = {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = v => parseFloat(v || 0);
+const mx = v => (num(v) < 0 ? '-' : '') + '$' + Math.abs(num(v)).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fecha = v => v ? v.replace('T',' ').slice(0,16) : '';
+
+function parseCSV(t){
+  const filas=[];let f=[''],q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f[f.length-1]+='"';i++}else q=false}else f[f.length-1]+=c}
+    else if(c=='"')q=true;else if(c==','){f.push('')}else if(c=='\n'){filas.push(f);f=['']}else if(c!='\r')f[f.length-1]+=c}
+  if(f.length>1||f[0])filas.push(f);
+  const [h,...r]=filas;return h?r.filter(x=>x.length>1||x[0]).map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]??'']))):[];
+}
+async function cargar(){
+  $('#estado').textContent='Cargando…';
+  const res = await Promise.all(Object.entries(archivos).map(async([k,p])=>{
+    try{const r=await fetch(RAW+p+'?t='+Date.now(),{cache:'no-store'});return [k,r.ok?parseCSV(await r.text()):[]]}catch(e){return [k,[]]}}));
+  D=Object.fromEntries(res);
+  const ult=[...D.movimientos].map(m=>m.fecha).sort().pop();
+  $('#estado').textContent='Datos del repo · último movimiento '+fecha(ult);
+  pintar();
+}
+const tabs={resumen:'Resumen',inventario:'Inventario',pedidos:'Pedidos y pagos',facturas:'Facturas',ganancias:'Ganancias',avisos:'Avisos',subir:'Cómo cargar datos'};
+let tab=(()=>{try{return localStorage.getItem('tm_tab')||'resumen'}catch(e){return 'resumen'}})();
+function nav(){ $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-t="${k}" class="${k==tab?'on':''}">${v}</button>`).join(''); }
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;tab=t;try{localStorage.setItem('tm_tab',t)}catch(e){};pintar()};
+$('#recargar').onclick=cargar;
+$('#subir').href=`${GH}/upload/main/flujo/entrada/marketplace`;
+
+const tag=(t,c)=>`<span class="tag t-${c}">${esc(t)}</span>`;
+const estTag=e=>({disponible:tag('Disponible','ok'),stock_bajo:tag('Stock bajo','warn'),agotado:tag('Agotado','bad'),
+  conciliado:tag('Conciliado','ok'),diferencia:tag('Diferencia','bad'),sin_pago:tag('Sin pago','bad'),pendiente_pago:tag('Pago en plazo','warn')}[e]||tag(e,'warn'));
+function tabla(cols,filas){
+  return `<div class="scroll"><table><thead><tr>${cols.map(c=>`<th class="${c.n?'n':''}">${c.t}</th>`).join('')}</tr></thead><tbody>${
+    filas.length?filas.map(f=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}">${c.f?c.f(f):esc(f[c.k])}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${cols.length}" class="muted">Sin registros</td></tr>`}</tbody></table></div>`;
+}
+const canales=()=>D.canales.map(c=>c.canal);
+
+function resumen(){
+  const inv=D.inventario, con=D.conciliacion, r=D.rentabilidad;
+  const sem=[...new Set(r.map(x=>x.semana))].sort().pop();
+  const rs=r.filter(x=>x.semana==sem);
+  const gan=rs.reduce((a,x)=>a+num(x.ganancia),0), ing=rs.reduce((a,x)=>a+num(x.ingreso),0);
+  const conc=con.filter(c=>c.estado=='conciliado').length;
+  const alertas=inv.filter(i=>i.estado!='disponible');
+  return `<div class="kpis">
+    <div class="kpi"><span>Piezas en inventario único</span><b>${inv.reduce((a,i)=>a+num(i.existencia),0)}</b><span>${inv.length} productos</span></div>
+    <div class="kpi"><span>Productos en alerta</span><b class="${alertas.length?'warn':'ok'}">${alertas.length}</b><span>stock bajo o agotado</span></div>
+    <div class="kpi"><span>Pedidos conciliados</span><b>${conc} / ${con.length}</b><span>${con.length?Math.round(conc*100/con.length):100} %</span></div>
+    <div class="kpi"><span>Solicitudes para timbrar</span><b>${D.cfdi.length}</b><span>pendientes por datos o pago: ${D.pendientes.length}</span></div>
+    <div class="kpi"><span>Ganancia real ${esc(sem||'')}</span><b>${mx(gan)}</b><span>margen ${ing?(gan*100/ing).toFixed(1):0} %</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Alertas de inventario</h2>${tabla([{t:'SKU',k:'sku'},{t:'Producto',k:'nombre'},{t:'Existencia',k:'existencia',n:1},{t:'Estado',f:f=>estTag(f.estado)}],alertas)}</div>
+    <div class="card"><h2>Pagos por revisar</h2>${tabla([{t:'Pedido',f:f=>esc(f.canal+' '+f.id_pedido)},{t:'Esperado',n:1,f:f=>mx(f.esperado)},{t:'Pagado',n:1,f:f=>mx(f.pagado)},{t:'Estado',f:f=>estTag(f.estado)}],con.filter(c=>c.estado!='conciliado'))}</div>
+  </div>
+  <div class="card"><h2>Últimos movimientos</h2>${tabla([{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Tipo',k:'tipo'},{t:'Canal',k:'canal'},{t:'Referencia',k:'referencia'},{t:'SKU',k:'sku'},{t:'Cantidad',k:'cantidad',n:1},{t:'Queda',k:'existencia_resultante',n:1}],[...D.movimientos].reverse().slice(0,8))}</div>`;
+}
+function inventario(){
+  const cs=canales(), max=Math.max(1,...D.inventario.map(i=>num(i.existencia)));
+  return `<div class="card"><h2>Inventario único y lo publicado en cada canal</h2>
+  <div class="filters"><input id="fsku" placeholder="Buscar SKU o producto"></div><div id="tinv"></div>
+  <p class="muted">El marketplace publica 2 piezas menos en productos de alta rotación para no sobrevender.</p></div>
+  <div class="card"><h2>Bitácora de movimientos</h2>${tabla([{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Tipo',k:'tipo'},{t:'Canal',k:'canal'},{t:'Referencia',k:'referencia'},{t:'SKU',k:'sku'},{t:'Cantidad',k:'cantidad',n:1},{t:'Queda',k:'existencia_resultante',n:1},{t:'Archivo',k:'archivo'}],[...D.movimientos].reverse())}</div>`
+;
+}
+function pintarInv(){
+  const q=($('#fsku')?.value||'').toLowerCase(), cs=canales(), max=Math.max(1,...D.inventario.map(i=>num(i.existencia)));
+  $('#tinv').innerHTML=tabla([{t:'SKU',k:'sku'},{t:'Producto',k:'nombre'},{t:'Existencia',n:1,k:'existencia'},{t:'',f:f=>`<div class="bar"><i style="width:${Math.max(0,num(f.existencia))*100/max}%"></i></div>`},
+    ...cs.map(c=>({t:c,n:1,f:f=>esc(f['publicado_'+c])})),{t:'Alta rotación',f:f=>f.alta_rotacion=='si'?'Sí':'No'},{t:'Estado',f:f=>estTag(f.estado)}],
+    D.inventario.filter(i=>(i.sku+i.nombre).toLowerCase().includes(q)));
+}
+function pedidos(){
+  const L={};D.lineas.forEach(l=>{(L[l.canal+'|'+l.id_pedido]??=[]).push(l)});
+  const C=Object.fromEntries(D.conciliacion.map(c=>[c.canal+'|'+c.id_pedido,c]));
+  const filas=D.pedidos.filter(p=>L[p.canal+'|'+p.id_pedido]).map(p=>({...p,...(C[p.canal+'|'+p.id_pedido]||{}),items:L[p.canal+'|'+p.id_pedido]}));
+  return `<div class="card"><h2>Pedidos y conciliación</h2><div class="filters"><select id="fcan"><option value="">Todos los canales</option>${canales().map(c=>`<option>${c}</option>`).join('')}</select>
+  <select id="fest"><option value="">Todos los estados</option><option value="conciliado">Conciliado</option><option value="diferencia">Diferencia</option><option value="pendiente_pago">Pago en plazo</option><option value="sin_pago">Sin pago</option></select></div><div id="tped"></div>
+  <p class="muted">Esperado = total cobrado − comisión del canal, porque la pasarela y el marketplace depositan el neto.</p></div>
+  <div class="card"><h2>Pagos recibidos</h2>${tabla([{t:'Pago',k:'id_pago'},{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Monto',n:1,f:f=>mx(f.monto)},{t:'Método',k:'metodo'}],D.pagos)}</div>
+  <div class="card"><h2>Devoluciones parciales</h2>${tabla([{t:'Folio',k:'id_devolucion'},{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'SKU',k:'sku'},{t:'Piezas',k:'cantidad',n:1},{t:'Motivo',k:'motivo'}],D.devoluciones)}</div>`
+  + ((window._ped=filas),'');
+}
+function pintarPed(){
+  const c=$('#fcan').value,e=$('#fest').value;
+  $('#tped').innerHTML=tabla([{t:'Pedido',k:'id_pedido'},{t:'Canal',k:'canal'},{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Cliente',k:'cliente'},{t:'Productos',f:f=>esc(f.items.map(i=>i.cantidad+'× '+i.sku).join(', '))},
+    {t:'Total',n:1,f:f=>mx(f.total_cobrado)},{t:'Comisión',n:1,f:f=>mx(f.comision)},{t:'Esperado',n:1,f:f=>mx(f.esperado)},{t:'Pagado',n:1,f:f=>mx(f.pagado)},{t:'Estado',f:f=>estTag(f.estado||'sin_pago')},{t:'Factura',f:f=>f.requiere_factura=='si'?'Sí':'No'}],
+    window._ped.filter(p=>(!c||p.canal==c)&&(!e||p.estado==e)));
+}
+function facturas(){
+  const ing=D.cfdi.filter(c=>c.tipo=='I'), nc=D.cfdi.filter(c=>c.tipo=='E');
+  const link=f=>`<a href="${GH}/blob/main/flujo/${esc(f.archivo)}" target="_blank" rel="noopener">${esc(f.folio)}</a>`;
+  return `<div class="kpis"><div class="kpi"><span>Solicitudes de CFDI</span><b>${ing.length}</b><span>${mx(ing.reduce((a,x)=>a+num(x.total),0))}</span></div>
+   <div class="kpi"><span>Notas de crédito</span><b>${nc.length}</b><span>${mx(nc.reduce((a,x)=>a+num(x.total),0))}</span></div>
+   <div class="kpi"><span>Facturables pendientes</span><b class="${D.pendientes.length?'warn':'ok'}">${D.pendientes.length}</b><span>deben salir en 0 al cierre</span></div></div>
+  <div class="card"><h2>Solicitudes de CFDI de ingreso</h2>${tabla([{t:'Folio',f:link},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Fecha',f:f=>fecha(f.fecha_solicitud)},{t:'Subtotal',n:1,f:f=>mx(f.subtotal)},{t:'IVA',n:1,f:f=>mx(f.iva)},{t:'Total',n:1,f:f=>mx(f.total)}],ing)}</div>
+  <div class="card"><h2>Solicitudes de nota de crédito</h2>${tabla([{t:'Folio',f:link},{t:'Relacionada con',k:'folio_relacionado'},{t:'Pedido',f:f=>esc(f.canal+' '+f.id_pedido)},{t:'Devolución',k:'id_devolucion'},{t:'Total',n:1,f:f=>mx(f.total)}],nc)}</div>
+  <div class="card"><h2>Ventas que pidieron factura y siguen pendientes</h2>${tabla([{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Motivo',k:'motivo'}],D.pendientes)}</div>`;
+}
+function ganancias(){
+  const sems=[...new Set(D.rentabilidad.map(x=>x.semana))].sort().reverse();
+  return `<div class="card"><h2>Ganancia real por producto y canal</h2><div class="filters"><select id="fsem">${sems.map(s=>`<option>${s}</option>`).join('')}</select></div><div id="tgan"></div>
+  <p class="muted">Cifras sin IVA. Ganancia = ingreso − comisión del canal + envío neto − costo. Las devoluciones se restan en la semana en que ocurren.</p></div>`;
+}
+function pintarGan(){
+  const s=$('#fsem').value, rs=D.rentabilidad.filter(x=>x.semana==s), T={};
+  rs.forEach(x=>{const t=T[x.canal]??={pz:0,ing:0,com:0,env:0,cos:0,gan:0};t.pz+=num(x.unidades);t.ing+=num(x.ingreso);t.com+=num(x.comision);t.env+=num(x.envio_neto);t.cos+=num(x.costo);t.gan+=num(x.ganancia)});
+  const tot=Object.entries(T).map(([c,t])=>({canal:c,...t}));
+  const mg=f=>{const m=num(f.margen_pct);return `<span class="${m<10?'bad':m<25?'warn':'ok'}">${m.toFixed(1)} %</span>`};
+  $('#tgan').innerHTML=`<h2 style="margin-top:6px">Por canal</h2>`+tabla([{t:'Canal',k:'canal'},{t:'Piezas',n:1,k:'pz'},{t:'Ingreso',n:1,f:f=>mx(f.ing)},{t:'Comisión',n:1,f:f=>mx(f.com)},{t:'Envío neto',n:1,f:f=>mx(f.env)},{t:'Costo',n:1,f:f=>mx(f.cos)},{t:'Ganancia',n:1,f:f=>`<b>${mx(f.gan)}</b>`},{t:'Margen',n:1,f:f=>mg({margen_pct:f.ing?f.gan*100/f.ing:0})}],tot)
+   +`<h2 style="margin-top:16px">Por producto</h2>`+tabla([{t:'SKU',k:'sku'},{t:'Producto',k:'producto'},{t:'Canal',k:'canal'},{t:'Vendidas',n:1,k:'unidades'},{t:'Devueltas',n:1,k:'devueltas'},{t:'Ingreso',n:1,f:f=>mx(f.ingreso)},{t:'Comisión',n:1,f:f=>mx(f.comision)},{t:'Ganancia',n:1,f:f=>`<b>${mx(f.ganancia)}</b>`},{t:'Margen',n:1,f:mg}],rs.sort((a,b)=>num(a.margen_pct)-num(b.margen_pct)));
+}
+function avisos(){
+  const todos=[...D.av_almacen,...D.av_contador,...D.av_dueno].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const quien={almacen:tag('Almacén','warn'),contador:tag('Contador','ok'),dueno:tag('Dueño','ok')};
+  return `<div class="card"><h2>Avisos enviados</h2>${tabla([{t:'Fecha',f:f=>fecha(f.fecha)},{t:'Para',f:f=>quien[f.interesado]||esc(f.interesado)},{t:'Tipo',k:'tipo'},{t:'Aviso',f:f=>f.publicado_en.startsWith('http')?`<a href="${esc(f.publicado_en)}" target="_blank" rel="noopener">${esc(f.titulo)}</a>`:esc(f.titulo)}],todos)}</div>
+  <div class="card"><h2>Registros rechazados</h2>${tabla([{t:'Fecha',f:f=>fecha(f.fecha_corrida)},{t:'Archivo',k:'archivo'},{t:'Referencia',k:'referencia'},{t:'Motivo',k:'motivo'}],D.rechazos)}</div>`;
+}
+function subir(){
+  const c=canales();
+  return `<div class="card"><h2>Cómo cargar datos al sistema</h2><ol>
+  <li>Elige qué vas a cargar y abre su carpeta: ${[...c,'pagos','devoluciones','ajustes'].map(x=>`<a class="btn" target="_blank" rel="noopener" href="${GH}/upload/main/flujo/entrada/${x}">${x}</a>`).join(' ')}</li>
+  <li>Arrastra el archivo CSV (o JSON de la tienda) y presiona <b>Commit changes</b>.</li>
+  <li>Espera 1 minuto: el sistema actualiza inventario, pagos, facturas y ganancias solo. Presiona <b>Actualizar</b> aquí.</li></ol>
+  <p class="muted">Formatos y ejemplos: <a href="${GH}/tree/main/flujo/ejemplos" target="_blank" rel="noopener">flujo/ejemplos</a> · Ejecuciones: <a href="${GH}/actions" target="_blank" rel="noopener">Actions</a></p></div>`;
+}
+const vistas={resumen,inventario,pedidos,facturas,ganancias,avisos,subir};
+function pintar(){
+  nav();
+  if(!D.inventario){return}
+  $('#main').innerHTML=vistas[tab]();
+  if(tab=='inventario'){pintarInv();$('#fsku').oninput=pintarInv}
+  if(tab=='pedidos'){pintarPed();$('#fcan').onchange=pintarPed;$('#fest').onchange=pintarPed}
+  if(tab=='ganancias'&&$('#fsem')){pintarGan();$('#fsem').onchange=pintarGan}
+}
+nav();cargar();setInterval(cargar,120000);
+</script>
+</body>
+</html>
