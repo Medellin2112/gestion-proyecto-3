@@ -8,7 +8,7 @@ Del 2026-11-30 al 2026-12-06. Cifras sin IVA, en MXN.
 | marketplace | 14 | $4,057.76 | $781.05 | -$220.00 | $1,775.00 | **$1,281.71** | 31.6 % |
 | tienda | 9 | $2,941.37 | $153.40 | -$119.31 | $1,254.00 | **$1,414.68** | 48.1 % |
 
-## Productos que dejan de ser rentables en el marketplace (margen < 10 %)
+## Productos que dejan de ser rentables en el marketplace u otros canales externos (margen < 10 %)
 
 Ninguno esta semana.
 
