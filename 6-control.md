@@ -88,4 +88,5 @@ Todos caben en la reserva de contingencia ($2,175 = 8.7 h). Ninguno cambia el co
 
 | Folio | Fecha | Cambio | Decisión | Horas | Versión del flujo |
 |---|---|---|---|---:|---|
+| CI-01 | 2026-12-03 | Mejora interna: correcciones desde `flujo/entrada/correcciones/` (datos fiscales, facturar después, reasignar o descartar pagos, aceptar diferencias, cancelar y regenerar solicitudes). Nuevo RF-15 y 5 pruebas. | Aprobado por el equipo; no cambia costo para el cliente ni la fecha de entrega | [anota tus horas reales] | 1.4 |
 | SC-01 | 2026-12-04 | [ ] | [ ] | [ ] | [ ] |

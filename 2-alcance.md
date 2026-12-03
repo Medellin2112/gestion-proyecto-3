@@ -18,6 +18,7 @@
 | RF-12 | Cada lunes a las 08:00, calcular la **ganancia real por producto y canal** con comisiones, envíos y devoluciones parciales en la semana en que ocurren. | 3 | **Must** | `test_muestra_calculada_a_mano` |
 | RF-13 | Señalar al dueño los productos que dejan de ser rentables en el marketplace (margen < 10 %) comparados con la tienda. | 3 | **Should** | `test_marca_productos_no_rentables...` |
 | RF-14 | Agregar un canal nuevo solo con configuración (`config/canales.csv`), sin cambiar código. | Todos | **Could** | revisión de código |
+| RF-15 | **Corregir sin tocar el estado a mano:** desde un archivo en `flujo/entrada/correcciones/`, corregir datos fiscales, facturar un pedido después de la venta, reasignar o descartar pagos, aceptar diferencias y cancelar y regenerar solicitudes de CFDI, dejando cada corrección registrada. Agregado el 3 dic (cambio CI-01). | 2 | **Should** | pruebas 14 a 18 (`test_reasigna_y_descarta_pagos...`, `test_corrige_rfc...`, `test_cancela_y_vuelve...`) |
 | — | Timbrar el CFDI ante el SAT, conectarse a cuentas reales, panel web. | — | **Won't** (esta versión) | fuera del alcance del acta |
 
 ## Requisitos no funcionales

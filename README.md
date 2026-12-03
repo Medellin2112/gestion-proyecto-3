@@ -11,7 +11,7 @@ Automatización en la nube (GitHub Actions + Python) de tres procesos encadenado
 2. **Pagos y facturas:** cada día a las 07:00 concilia pagos contra pedidos (con la comisión de cada canal) y genera las solicitudes de CFDI y de nota de crédito.
 3. **Rentabilidad:** cada lunes a las 08:00 el dueño recibe la ganancia real por producto y canal, con comisiones, envíos y devoluciones parciales.
 
-**Probarlo:** sube un archivo a `flujo/entrada/marketplace/` (o `tienda/`, `pagos/`, `devoluciones/`) desde la web de GitHub y mira la pestaña **Actions** y los **Issues**. Instrucciones en [flujo/README.md](flujo/README.md).
+**Probarlo:** sube un archivo a `flujo/entrada/marketplace/` (o `tienda/`, `pagos/`, `devoluciones/`, `correcciones/`) desde la web de GitHub y mira la pestaña **Actions** y los **Issues**. Instrucciones en [flujo/README.md](flujo/README.md).
 
 [![Proceso 1](../../actions/workflows/proceso1-inventario.yml/badge.svg)](../../actions/workflows/proceso1-inventario.yml) [![Proceso 2](../../actions/workflows/proceso2-pagos-cfdi.yml/badge.svg)](../../actions/workflows/proceso2-pagos-cfdi.yml) [![Proceso 3](../../actions/workflows/proceso3-rentabilidad.yml/badge.svg)](../../actions/workflows/proceso3-rentabilidad.yml) [![Pruebas](../../actions/workflows/pruebas.yml/badge.svg)](../../actions/workflows/pruebas.yml)
 

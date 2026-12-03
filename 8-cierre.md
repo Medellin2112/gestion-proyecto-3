@@ -21,6 +21,11 @@ Corren en el workflow **Pruebas** cada vez que cambia el código (`python -m uni
 | 11 | `test_muestra_calculada_a_mano` | RF-12, RNF-05 | 0 diferencias contra la muestra de abajo | ✅ |
 | 12 | `test_marca_productos_no_rentables_en_marketplace` | RF-13 | CAB-004 vendido a $49 con guía de $80 aparece en la alerta | ✅ |
 | 13 | `test_tercer_canal_solo_con_configuracion` | RF-14 | un canal nuevo en `canales.csv` descuenta inventario, se concilia con su comisión (12 % + $15) y aparece en rentabilidad | ✅ |
+| 14 | `test_reasigna_y_descarta_pagos_y_acepta_diferencia` | RF-15 | T-1002 queda conciliado con su motivo; PAS-0099 descartado; reasignar a un pedido inexistente se rechaza sin tocar nada | ✅ |
+| 15 | `test_corrige_rfc_y_crea_la_factura_pendiente` | RF-15, RF-09 | con el RFC corregido sale la solicitud de T-1003 y no quedan pendientes | ✅ |
+| 16 | `test_factura_de_un_pedido_que_no_la_pidio` | RF-15 | T-1002 obtiene su solicitud; M-5002 espera su pago; un RFC inválido se rechaza | ✅ |
+| 17 | `test_cancela_y_vuelve_a_generar_con_otro_rfc` | RF-15, RF-10 | la solicitud vieja queda cancelada y la nueva la sustituye (relación 04) | ✅ |
+| 18 | `test_cancelar_sola_espera_los_datos_nuevos` | RF-15 | cancelar sin datos nuevos deja el pedido pendiente hasta que llegan | ✅ |
 
 ### Muestra calculada a mano (rentabilidad)
 

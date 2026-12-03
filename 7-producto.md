@@ -42,5 +42,6 @@ flowchart LR
 1. Sube un archivo de [`flujo/ejemplos/`](flujo/ejemplos/) a la carpeta del mismo nombre dentro de `flujo/entrada/` (**Add file → Upload files → Commit changes**).
 2. No toques nada más. En **Actions** corren los procesos 1, 2 y 3 uno tras otro, en menos de un minuto.
 3. Revisa `flujo/salida/` y la pestaña **Issues**.
+4. Para corregir algo (un RFC mal escrito, un pago sin pedido, una diferencia), sube [`flujo/ejemplos/correcciones/`](flujo/ejemplos/correcciones/) a `flujo/entrada/correcciones/`. El resultado de cada corrección queda en `flujo/estado/correcciones.csv`.
 
 Las reglas de negocio, los formatos de entrada y la configuración están en [`flujo/README.md`](flujo/README.md).
