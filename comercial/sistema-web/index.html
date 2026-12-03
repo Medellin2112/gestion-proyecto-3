@@ -104,6 +104,21 @@ dialog::backdrop{background:rgba(15,23,42,.5);backdrop-filter:blur(3px)}
 .sim label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;font-size:14px}
 .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
 ol li{margin-bottom:8px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.fl small{font-weight:400;color:var(--mut);font-size:12px}.fl select,.fl input{width:100%}
+.pend{display:flex;flex-direction:column;gap:10px}.pi{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--bd);border-left:4px solid var(--warn);border-radius:12px;background:var(--soft)}
+.pi p{margin:2px 0 0;color:var(--mut);font-size:14px}.pb,.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.acc button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--soft);font-weight:400}
+.acc button:hover{transform:translateY(-2px);border-color:var(--pri);background:var(--card)}
+.acc i{font-style:normal;font-size:20px}.acc b{font-size:14.5px}.acc span{font-size:12.5px;color:var(--mut);line-height:1.35}
+.btn.pri,button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.nueva{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,var(--pri2),var(--card))}.nueva p{margin:4px 0 0}
+.pasos li{margin-bottom:8px}pre.csv{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;overflow:auto;font-size:12.5px}
+.fac .fh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-size:13px;color:var(--mut)}.fac .fe{font-size:17px;color:var(--txt)}.fac .fr{text-align:right}.fac .fr b{color:var(--pri);font-size:15px}
+.fac .tot{margin:12px 0 0 auto;max-width:300px;display:grid;gap:4px;font-variant-numeric:tabular-nums}.fac .tot div{display:flex;justify-content:space-between}.fac .tot span{color:var(--mut)}.fac .tot .gt{font-size:18px;font-weight:800;border-top:2px solid var(--bd);padding-top:6px}
+.fac .sello{border:2px solid currentColor;border-radius:10px;padding:6px 12px;font-weight:800;text-align:center;margin-bottom:12px}
+@media print{body.imp-dlg>*:not(dialog){display:none!important}body.imp-dlg dialog{position:static;border:0;box-shadow:none;max-width:none;width:100%}body.imp-dlg .dh button,body.imp-dlg .noimp{display:none!important}body.imp-dlg .db{max-height:none;overflow:visible}}
 footer{max-width:1240px;margin:0 auto;padding:6px 18px 28px;color:var(--mut);font-size:12.5px;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:640px){header{padding:14px 16px}.right{margin-left:0;width:100%}#estado{width:100%}.ph h2{font-size:20px}.kpi b{font-size:24px}.card{padding:16px}input[type=search]{min-width:0;width:100%}}
 @media print{.top .right,nav,footer,.ch button,.ch input,.ch select{display:none!important}.top{background:#1e3a8a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}main{padding:0}.card,.kpi{break-inside:avoid;box-shadow:none}}
@@ -131,7 +146,7 @@ const IVA=1.16;
 const archivos={inventario:'estado/inventario.csv',movimientos:'estado/movimientos.csv',pedidos:'estado/pedidos.csv',lineas:'estado/lineas.csv',
  conciliacion:'estado/conciliacion.csv',pagos:'estado/pagos.csv',cfdi:'estado/cfdi.csv',pendientes:'estado/cfdi_pendientes.csv',devoluciones:'estado/devoluciones.csv',
  rechazos:'estado/rechazos.csv',rentabilidad:'salida/reportes/rentabilidad/rentabilidad.csv',av_almacen:'salida/avisos/bitacora_almacen.csv',
- av_contador:'salida/avisos/bitacora_contador.csv',av_dueno:'salida/avisos/bitacora_dueno.csv',canales:'config/canales.csv',productos:'config/productos.csv'};
+ av_contador:'salida/avisos/bitacora_contador.csv',av_dueno:'salida/avisos/bitacora_dueno.csv',canales:'config/canales.csv',productos:'config/productos.csv',correcciones:'estado/correcciones.csv'};
 let D={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -172,7 +187,7 @@ function derivar(){
  D.C=Object.fromEntries(D.conciliacion.map(c=>[k(c.canal,c.id_pedido),c]));
  D.ped=D.pedidos.filter(p=>D.L[k(p.canal,p.id_pedido)]).map(p=>({...p,...(D.C[k(p.canal,p.id_pedido)]||{estado:'sin_pago'}),items:D.L[k(p.canal,p.id_pedido)],key:k(p.canal,p.id_pedido)}));
  const usados=new Set(D.conciliacion.flatMap(c=>(c.pagos||'').split(' ').filter(Boolean)));
- D.huerfanos=D.pagos.filter(p=>!usados.has(p.id_pago));
+ D.huerfanos=D.pagos.filter(p=>!usados.has(p.id_pago)&&p.estado!='descartado');
  D.alertas=D.inventario.filter(i=>i.estado!='disponible');
  D.porRevisar=D.conciliacion.filter(c=>c.estado=='diferencia'||c.estado=='sin_pago').length+D.huerfanos.length;}
 
@@ -216,11 +231,11 @@ function barras(items,fmt=mx){ // items: {l, v, c}
 const leyenda=()=>`<div class="legend">${D.canalesL.map(c=>`<span><i style="background:${colCanal(c)}"></i>${esc(c)}</span>`).join('')}</div>`;
 
 /* ---------- navegación ---------- */
-const desc={resumen:'Cómo va el negocio hoy, de un vistazo.',inventario:'Existencias del inventario único y lo publicado en cada canal.',pedidos:'Pedidos de ambos canales, su pago y su conciliación.',facturas:'Solicitudes de CFDI, notas de crédito y ventas por facturar.',ganancias:'Ganancia real por producto y canal, ya con comisiones, envíos y devoluciones.',simulador:'Prueba precios y comisiones antes de cambiarlos en la tienda o el marketplace.',avisos:'Avisos enviados al almacén, al contador y al dueño.',subir:'Sube archivos de ventas, pagos o devoluciones y el flujo hace lo demás.'};
-const tabs={resumen:'Resumen',inventario:'Inventario',pedidos:'Pedidos y pagos',facturas:'Facturas',ganancias:'Ganancias',simulador:'Simulador de precios',avisos:'Avisos',subir:'Cargar datos'};
+const desc={resumen:'Cómo va el negocio hoy, de un vistazo.',inventario:'Existencias del inventario único y lo publicado en cada canal.',pedidos:'Pedidos de ambos canales, su pago y su conciliación.',facturas:'Solicitudes de CFDI, notas de crédito y ventas por facturar.',ganancias:'Ganancia real por producto y canal, ya con comisiones, envíos y devoluciones.',correcciones:'Arregla pagos, facturas, devoluciones e inventario sin tocar los archivos a mano.',simulador:'Prueba precios y comisiones antes de cambiarlos en la tienda o el marketplace.',avisos:'Avisos enviados al almacén, al contador y al dueño.',subir:'Sube archivos de ventas, pagos o devoluciones y el flujo hace lo demás.'};
+const tabs={resumen:'Resumen',inventario:'Inventario',pedidos:'Pedidos y pagos',facturas:'Facturas',ganancias:'Ganancias',simulador:'Simulador de precios',correcciones:'Correcciones',avisos:'Avisos',subir:'Cargar datos'};
 let tab=store.get('tm_tab','resumen');if(!tabs[tab])tab='resumen';
 function nav(){
- const b={inventario:D.alertas?.length,pedidos:D.porRevisar,facturas:D.pendientes?.length};
+ const b={inventario:D.alertas?.length,pedidos:D.porRevisar,facturas:D.pendientes?.length,correcciones:D.inventario?porResolver().length:0};
  $('#nav').innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-t="${k}" class="${k==tab?'on':''}">${v}${b[k]?`<span class="badge">${b[k]}</span>`:''}</button>`).join('');}
 $('#nav').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(t)ir(t)};
 function ir(t){tab=t;store.set('tm_tab',t);pintar();scrollTo(0,0)}
@@ -282,21 +297,22 @@ function vPedidos(){
   {t:'Total',n:1,k:'total_cobrado',f:f=>mx(f.total_cobrado),sum:1,fmt:mx},{t:'Comisión',n:1,k:'comision',f:f=>mx(f.comision),sum:1,fmt:mx},{t:'Esperado',n:1,k:'esperado',f:f=>mx(f.esperado),sum:1,fmt:mx},{t:'Pagado',n:1,k:'pagado',f:f=>mx(f.pagado),sum:1,fmt:mx},{t:'Estado',k:'estado',f:f=>estTag(f.estado)},{t:'Factura',v:f=>f.requiere_factura=='si'?'Sí':'No'}],fs,{total:1,click:detallePedido,sort:[2,-1]})}
  <p class="muted">Clic en un pedido para ver su detalle. Esperado = total cobrado − comisión del canal, porque la pasarela y el marketplace depositan el neto.</p></div>
  <div class="grid2">
- <div class="card"><div class="ch"><h2>Pagos sin pedido</h2></div>${tabla('hue',[{t:'Pago',k:'id_pago'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Canal',k:'canal'},{t:'Referencia',k:'id_pedido'},{t:'Monto',n:1,k:'monto',f:f=>mx(f.monto)}],D.huerfanos)}</div>
+ <div class="card"><div class="ch"><h2>Pagos sin pedido</h2></div>${tabla('hue',[{t:'Pago',k:'id_pago'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Canal',k:'canal'},{t:'Referencia',k:'id_pedido'},{t:'Monto',n:1,k:'monto',f:f=>mx(f.monto)},{t:'',v:f=>'',f:f=>btnAcc('reasignar_pago','Asignar',{id_pago:f.id_pago})+' '+btnAcc('descartar_pago','Descartar',{id_pago:f.id_pago})}],D.huerfanos)}</div>
  <div class="card"><div class="ch"><h2>Devoluciones parciales</h2></div>${tabla('dev',[{t:'Folio',k:'id_devolucion'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Pedido',v:f=>f.canal+' '+f.id_pedido},{t:'SKU',k:'sku'},{t:'Piezas',k:'cantidad',n:1},{t:'Motivo',k:'motivo'}],D.devoluciones)}</div>
  </div>
- <div class="card"><div class="ch"><h2>Pagos recibidos</h2><span class="sp"></span>${herramientas('pag','pagos')}</div>${tabla('pag',[{t:'Pago',k:'id_pago'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Monto',n:1,k:'monto',f:f=>mx(f.monto),sum:1,fmt:mx},{t:'Método',k:'metodo'}],D.pagos,{total:1})}</div>`;}
+ <div class="card"><div class="ch"><h2>Pagos recibidos</h2><span class="sp"></span>${herramientas('pag','pagos')}</div>${tabla('pag',[{t:'Pago',k:'id_pago'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Monto',n:1,k:'monto',f:f=>mx(f.monto),sum:1,fmt:mx},{t:'Método',k:'metodo'},{t:'Nota',v:f=>(f.estado=='descartado'?'Descartado: ':'')+(f.nota||'')}],D.pagos,{total:1})}</div>`;}
 
 function vFacturas(){
- const ing=D.cfdi.filter(c=>c.tipo=='I'),nc=D.cfdi.filter(c=>c.tipo=='E');
- const link=f=>`<a href="${GH}/blob/main/flujo/${esc(f.archivo)}" target="_blank" rel="noopener">${esc(f.folio)}</a>`;
+ const todas=D.cfdi.filter(c=>c.tipo=='I'),ing=todas.filter(c=>c.estado!='cancelada'),nc=D.cfdi.filter(c=>c.tipo=='E');
+ const link=f=>`<b>${esc(f.folio)}</b>`;
  return `<div class="kpis"><div class="kpi"><span>Solicitudes de CFDI</span><b>${ing.length}</b><span>${mx(ing.reduce((a,x)=>a+num(x.total),0))}</span></div>
   <div class="kpi"><span>Notas de crédito</span><b>${nc.length}</b><span>${mx(nc.reduce((a,x)=>a+num(x.total),0))}</span></div>
   <div class="kpi"><span>Facturación neta</span><b>${mx(ing.reduce((a,x)=>a+num(x.total),0)-nc.reduce((a,x)=>a+num(x.total),0))}</b><span>ingresos − notas de crédito</span></div>
   <div class="kpi"><span>Facturables pendientes</span><b class="${D.pendientes.length?'warn':'ok'}">${D.pendientes.length}</b><span>deben salir en 0 al cierre</span></div></div>
- <div class="card"><div class="ch"><h2>Solicitudes de CFDI de ingreso</h2><span class="sp"></span>${herramientas('cfi','cfdi_ingreso',false)}</div>${tabla('cfi',[{t:'Folio',k:'folio',f:link},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Fecha',k:'fecha_solicitud',f:f=>fecha(f.fecha_solicitud)},{t:'Subtotal',n:1,k:'subtotal',f:f=>mx(f.subtotal),sum:1,fmt:mx},{t:'IVA',n:1,k:'iva',f:f=>mx(f.iva),sum:1,fmt:mx},{t:'Total',n:1,k:'total',f:f=>mx(f.total),sum:1,fmt:mx}],ing,{total:1})}</div>
- <div class="card"><div class="ch"><h2>Solicitudes de nota de crédito</h2><span class="sp"></span>${herramientas('cfe','notas_credito',false)}</div>${tabla('cfe',[{t:'Folio',k:'folio',f:link},{t:'Relacionada con',k:'folio_relacionado'},{t:'Pedido',v:f=>f.canal+' '+f.id_pedido},{t:'Devolución',k:'id_devolucion'},{t:'Total',n:1,k:'total',f:f=>mx(f.total),sum:1,fmt:mx}],nc,{total:1})}</div>
- <div class="card"><div class="ch"><h2>Ventas que pidieron factura y siguen pendientes</h2></div>${tabla('cfp',[{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Motivo',k:'motivo'}],D.pendientes,{click:f=>detallePedido(D.ped.find(p=>p.canal==f.canal&&p.id_pedido==f.id_pedido))})}</div>`;}
+ <div class="card nueva"><div><h2>Crear una factura</h2><p class="muted">Elige el pedido y escribe los datos fiscales del cliente. Sirve también si el cliente no la pidió al comprar o si sus datos venían mal.</p></div>${btnAcc('datos_fiscales','🧾 Crear factura',{},'btn pri')}</div>
+ <div class="card"><div class="ch"><h2>Solicitudes de CFDI de ingreso</h2><span class="sp"></span>${herramientas('cfi','cfdi_ingreso',false)}</div>${tabla('cfi',[{t:'Folio',k:'folio',f:link},{t:'Estado',k:'estado',f:f=>f.estado=='cancelada'?tag('Cancelada','bad'):tag('Lista para timbrar','ok')},{t:'Sustituye a',k:'folio_relacionado'},{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Fecha',k:'fecha_solicitud',f:f=>fecha(f.fecha_solicitud)},{t:'Subtotal',n:1,k:'subtotal',f:f=>mx(f.subtotal),sum:1,fmt:mx},{t:'IVA',n:1,k:'iva',f:f=>mx(f.iva),sum:1,fmt:mx},{t:'Total',n:1,k:'total',f:f=>mx(f.total),sum:1,fmt:mx}],todas,{total:1,click:f=>verFactura(f.folio)})}<p class="muted">Clic en una solicitud para verla como factura, imprimirla o cancelarla.</p></div>
+ <div class="card"><div class="ch"><h2>Solicitudes de nota de crédito</h2><span class="sp"></span>${herramientas('cfe','notas_credito',false)}</div>${tabla('cfe',[{t:'Folio',k:'folio',f:link},{t:'Relacionada con',k:'folio_relacionado'},{t:'Pedido',v:f=>f.canal+' '+f.id_pedido},{t:'Devolución',k:'id_devolucion'},{t:'Total',n:1,k:'total',f:f=>mx(f.total),sum:1,fmt:mx}],nc,{total:1,click:f=>verFactura(f.folio)})}</div>
+ <div class="card"><div class="ch"><h2>Ventas que pidieron factura y siguen pendientes</h2></div>${tabla('cfp',[{t:'Canal',k:'canal'},{t:'Pedido',k:'id_pedido'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Motivo',k:'motivo'},{t:'',v:f=>'',f:f=>f.motivo.startsWith('datos')?'<span class="tag t-warn">Corrígelo en Correcciones</span>':''}],D.pendientes,{click:f=>detallePedido(D.ped.find(p=>p.canal==f.canal&&p.id_pedido==f.id_pedido))})}</div>`;}
 
 function vGanancias(){
  const sems=[...new Set(D.rentabilidad.map(x=>x.semana))].sort().reverse();
@@ -354,7 +370,7 @@ function vAvisos(){
 
 function vSubir(){
  return `<div class="card"><div class="ch"><h2>Cómo cargar datos al sistema</h2></div><ol>
- <li>Elige qué vas a cargar y abre su carpeta: ${[...D.canalesL,'pagos','devoluciones','ajustes'].map(x=>`<a class="btn sm" target="_blank" rel="noopener" href="${GH}/upload/main/flujo/entrada/${x}">${x}</a>`).join(' ')}</li>
+ <li>Elige qué vas a cargar y abre su carpeta: ${[...D.canalesL,'pagos','devoluciones','ajustes','correcciones'].map(x=>`<a class="btn sm" target="_blank" rel="noopener" href="${GH}/upload/main/flujo/entrada/${x}">${x}</a>`).join(' ')}</li>
  <li>Arrastra el archivo CSV (o JSON de la tienda) y presiona <b>Commit changes</b>. Necesitas permiso de escritura en el repositorio.</li>
  <li>Espera 1 minuto: el flujo actualiza inventario, pagos, facturas y ganancias solo. Presiona <b>Actualizar</b> aquí (también se actualiza solo cada 2 minutos).</li></ol>
  <p class="muted">Archivos de ejemplo: <a href="${GH}/tree/main/flujo/ejemplos" target="_blank" rel="noopener">flujo/ejemplos</a> · Ejecuciones: <a href="${GH}/actions" target="_blank" rel="noopener">Actions</a> · Formatos: <a href="${GH}/blob/main/flujo/README.md" target="_blank" rel="noopener">flujo/README.md</a></p></div>
@@ -370,13 +386,17 @@ function detallePedido(p){
  const pend=D.pendientes.find(x=>x.canal==p.canal&&x.id_pedido==p.id_pedido);
  abrir(`Pedido ${p.id_pedido} · ${p.canal}`,`<div class="dl">
   <div><span>Fecha</span>${fecha(p.fecha)}</div><div><span>Cliente</span>${esc(p.cliente||'—')}</div><div><span>Estado del pago</span>${estTag(p.estado)}</div><div><span>Forma de pago</span>${esc(p.forma_pago||'—')}</div>
-  <div><span>Total cobrado</span>${mx(p.total_cobrado)}</div><div><span>Comisión del canal</span>${mx(p.comision)}</div><div><span>Esperado</span>${mx(p.esperado)}</div><div><span>Pagado</span>${mx(p.pagado)} <small class="${num(p.diferencia)?'bad':'ok'}">(${mx(p.diferencia)})</small></div></div>
+  <div><span>Total cobrado</span>${mx(p.total_cobrado)}</div><div><span>Comisión del canal</span>${mx(p.comision)}</div><div><span>Esperado</span>${mx(p.esperado)}</div><div><span>Pagado</span>${mx(p.pagado)} <small class="${num(p.diferencia)?'bad':'ok'}">(${mx(p.diferencia)})</small></div>${p.nota?`<div style="grid-column:1/-1"><span>Nota</span>${esc(p.nota)}</div>`:''}</div>
   <h4>Productos</h4>${tabla('d_l',[{t:'SKU',k:'sku'},{t:'Producto',v:f=>D.prod[f.sku]?.nombre||''},{t:'Piezas',k:'cantidad',n:1},{t:'Precio',n:1,k:'precio_unitario',f:f=>mx(f.precio_unitario)},{t:'Importe',n:1,v:f=>num(f.cantidad)*num(f.precio_unitario),f:f=>mx(num(f.cantidad)*num(f.precio_unitario)),sum:1,fmt:mx}],p.items,{total:1})}
   <div class="dl" style="margin-top:8px"><div><span>Envío cobrado</span>${mx(p.envio_cobrado)}</div><div><span>Costo de la guía</span>${mx(p.costo_envio)}</div></div>
   <h4>Pagos</h4>${tabla('d_p',[{t:'Pago',k:'id_pago'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Monto',n:1,k:'monto',f:f=>mx(f.monto)},{t:'Método',k:'metodo'}],pagos)}
   <h4>Factura</h4>${p.requiere_factura=='si'?`<div class="dl"><div><span>RFC</span>${esc(p.rfc)}</div><div><span>Razón social</span>${esc(p.razon_social)}</div><div><span>Régimen / uso</span>${esc(p.regimen_fiscal)} / ${esc(p.uso_cfdi)}</div><div><span>CP fiscal</span>${esc(p.cp_fiscal)}</div></div>
    ${pend?`<p class="warn">Pendiente: ${esc(pend.motivo)}</p>`:''}${tabla('d_f',[{t:'Folio',k:'folio',f:f=>`<a href="${GH}/blob/main/flujo/${esc(f.archivo)}" target="_blank" rel="noopener">${esc(f.folio)}</a>`},{t:'Tipo',v:f=>f.tipo=='I'?'CFDI de ingreso':'Nota de crédito'},{t:'Total',n:1,k:'total',f:f=>mx(f.total)}],fact)}`:'<p class="muted">El cliente no pidió factura.</p>'}
-  <h4>Devoluciones</h4>${tabla('d_d',[{t:'Folio',k:'id_devolucion'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'SKU',k:'sku'},{t:'Piezas',k:'cantidad',n:1},{t:'Motivo',k:'motivo'}],devs)}`);}
+  <h4>Devoluciones</h4>${tabla('d_d',[{t:'Folio',k:'id_devolucion'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'SKU',k:'sku'},{t:'Piezas',k:'cantidad',n:1},{t:'Motivo',k:'motivo'}],devs)}
+  <h4>Acciones</h4><div class="acts">${(()=>{const fi={pedido:p.key,rfc:p.rfc,razon_social:p.razon_social,cp_fiscal:p.cp_fiscal,regimen_fiscal:p.regimen_fiscal,uso_cfdi:p.uso_cfdi,email:p.email},ai=activaI(p.canal,p.id_pedido),d=num(p.diferencia);
+   return (ai?`<button class="sm" onclick="verFactura('${esc(ai.folio)}')">Ver factura ${esc(ai.folio)}</button>`+btnAcc('cancelar_solicitud','Cancelar factura',{folio:ai.folio}):btnAcc('datos_fiscales',p.requiere_factura=='si'?'Corregir datos fiscales':'Crear factura',fi,'sm pri'))
+   +(['diferencia','sin_pago','pendiente_pago'].includes(p.estado)?btnAcc('pago','Registrar pago',{pedido:p.key,monto:(d<0?-d:num(p.esperado)-num(p.pagado)).toFixed(2)})+btnAcc('aceptar_diferencia','Aceptar diferencia',{pedido:p.key}):'')
+   +btnAcc('devolucion','Registrar devolución',{pedido:p.key})})()}</div>`);}
 function detalleProducto(sku){
  const p=D.prod[sku]||{},i=D.inventario.find(x=>x.sku==sku)||{};
  const movs=D.movimientos.filter(m=>m.sku==sku).reverse();
@@ -387,10 +407,128 @@ function detalleProducto(sku){
   <p><button class="sm" onclick="dlg.close();store.set('tm_simsku','${esc(sku)}');ir('simulador')">Simular precio de este producto</button></p>
   <h4>Historial de movimientos</h4>${tabla('d_m',[{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Tipo',k:'tipo'},{t:'Canal',k:'canal'},{t:'Referencia',k:'referencia'},{t:'Cantidad',k:'cantidad',n:1},{t:'Queda',k:'existencia_resultante',n:1}],movs)}`);}
 
+/* ---------- correcciones y facturas ---------- */
+const REGIMEN={'601':'General de Ley Personas Morales','603':'Personas Morales con Fines no Lucrativos','605':'Sueldos y Salarios','606':'Arrendamiento','607':'Enajenación o Adquisición de Bienes','608':'Demás ingresos','610':'Residentes en el Extranjero','611':'Dividendos','612':'Personas Físicas con Actividades Empresariales y Profesionales','614':'Intereses','615':'Obtención de premios','616':'Sin obligaciones fiscales','620':'Sociedades Cooperativas de Producción','621':'Incorporación Fiscal','622':'Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras','623':'Opcional para Grupos de Sociedades','624':'Coordinados','625':'Plataformas Tecnológicas','626':'Régimen Simplificado de Confianza'};
+const USO={G01:'Adquisición de mercancías',G02:'Devoluciones, descuentos o bonificaciones',G03:'Gastos en general',I01:'Construcciones',I02:'Mobiliario y equipo de oficina',I03:'Equipo de transporte',I04:'Equipo de cómputo y accesorios',I05:'Dados, troqueles, moldes',I06:'Comunicaciones telefónicas',I07:'Comunicaciones satelitales',I08:'Otra maquinaria y equipo',D01:'Honorarios médicos y hospitalarios',D02:'Gastos médicos por incapacidad',D03:'Gastos funerales',D04:'Donativos',D05:'Intereses por créditos hipotecarios',D06:'Aportaciones voluntarias al SAR',D07:'Primas de seguros de gastos médicos',D08:'Transportación escolar',D09:'Depósitos para el ahorro',D10:'Colegiaturas',S01:'Sin efectos fiscales',CP01:'Pagos',CN01:'Nómina'};
+const RE_RFC=/^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$/;
+const ACC={
+ datos_fiscales:{t:'Crear factura o corregir datos fiscales',c:'correcciones',d:'El pedido queda marcado como facturable con estos datos. Si ya está conciliado, el flujo genera la solicitud de CFDI en la siguiente corrida.',f:['pedido','rfc','razon_social','cp_fiscal','regimen_fiscal','uso_cfdi','email']},
+ cancelar_solicitud:{t:'Cancelar una factura',c:'correcciones',d:'Cancela la solicitud de CFDI de ingreso. Después crea la nueva con los datos correctos y el flujo la relaciona como sustitución.',f:['folio','motivo']},
+ pago:{t:'Registrar pago',c:'pagos',d:'Agrega un pago (por ejemplo, el complemento de una diferencia). El flujo lo suma a lo que ya se pagó del pedido.',f:['pedido','monto','metodo']},
+ aceptar_diferencia:{t:'Aceptar diferencia o falta de pago',c:'correcciones',d:'Da el pedido por conciliado y deja el motivo a la vista del contador.',f:['pedido','motivo']},
+ reasignar_pago:{t:'Asignar pago a otro pedido',c:'correcciones',d:'Pasa el pago al pedido correcto y se concilia de nuevo.',f:['id_pago','pedido']},
+ descartar_pago:{t:'Descartar pago',c:'correcciones',d:'Saca el pago de la conciliación (depósito ajeno, duplicado o reembolsado). Queda marcado, no se borra.',f:['id_pago','motivo']},
+ devolucion:{t:'Registrar devolución',c:'devoluciones',d:'Regresa piezas al inventario. Si el pedido ya se facturó, el flujo genera la nota de crédito.',f:['pedido','sku','cantidad','motivo']},
+ ajuste:{t:'Ajustar inventario',c:'ajustes',d:'Suma (reabasto) o resta (merma, conteo físico) piezas del inventario único.',f:['sku','cantidad','motivo']}};
+const ICO={datos_fiscales:'🧾',cancelar_solicitud:'✖',pago:'💵',aceptar_diferencia:'✔',reasignar_pago:'↪',descartar_pago:'🗑',devolucion:'↩',ajuste:'📦'};
+let PRE=[];
+const btnAcc=(tipo,txt,pre={},cls='sm')=>`<button class="${cls}" data-acc="${tipo}" data-pre="${PRE.push(pre)-1}">${txt}</button>`;
+const activaI=(c,p)=>D.cfdi.find(x=>x.tipo=='I'&&x.estado!='cancelada'&&x.canal==c&&x.id_pedido==p);
+const ahoraTxt=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const csvCel=v=>/[",\n]/.test(v=String(v??''))?'"'+v.replace(/"/g,'""')+'"':v;
+
+function porResolver(){
+ const r=[];
+ D.ped.filter(p=>p.estado=='diferencia').forEach(p=>{const d=num(p.diferencia);r.push({q:`Pedido ${p.id_pedido} (${p.canal})`,m:d<0?`Faltan ${mx(-d)}: se esperaba ${mx(p.esperado)} y se pagó ${mx(p.pagado)}.`:`Pagaron ${mx(d)} de más.`,
+  b:(d<0?btnAcc('pago','Registrar pago de '+mx(-d),{pedido:p.key,monto:(-d).toFixed(2)},'sm pri'):'')+btnAcc('aceptar_diferencia','Aceptar diferencia',{pedido:p.key})})});
+ D.ped.filter(p=>p.estado=='sin_pago').forEach(p=>r.push({q:`Pedido ${p.id_pedido} (${p.canal})`,m:`Sin pago y ya pasó el plazo del canal. Se esperaban ${mx(p.esperado)}.`,b:btnAcc('pago','Registrar pago',{pedido:p.key,monto:num(p.esperado).toFixed(2)},'sm pri')+btnAcc('aceptar_diferencia','Aceptar sin pago',{pedido:p.key})}));
+ D.huerfanos.forEach(h=>r.push({q:`Pago ${h.id_pago} (${h.canal||'sin canal'})`,m:`${mx(h.monto)} a nombre de "${h.id_pedido}", que no es ningún pedido.`,b:btnAcc('reasignar_pago','Asignar a un pedido',{id_pago:h.id_pago},'sm pri')+btnAcc('descartar_pago','Descartar',{id_pago:h.id_pago})}));
+ D.pendientes.filter(x=>x.motivo.startsWith('datos fiscales')).forEach(x=>{const p=D.ped.find(y=>y.canal==x.canal&&y.id_pedido==x.id_pedido)||{};const canc=x.motivo.includes('cancelada');r.push({q:`Factura del pedido ${x.id_pedido} (${x.canal})`,m:canc?'La factura se canceló; falta capturar los datos de la nueva.':x.motivo.replace('datos fiscales:','Datos fiscales con error:'),
+  b:btnAcc('datos_fiscales',canc?'Crear la nueva factura':'Corregir datos fiscales',{pedido:x.canal+'|'+x.id_pedido,rfc:p.rfc,razon_social:p.razon_social,cp_fiscal:p.cp_fiscal,regimen_fiscal:p.regimen_fiscal,uso_cfdi:p.uso_cfdi,email:p.email},'sm pri')})});
+ return r;}
+
+function campo(n,v,tipo,pre={}){
+ const lab=(t,h,ayuda='')=>`<label class="fl"><span>${t}</span>${h}${ayuda?`<small>${ayuda}</small>`:''}</label>`;
+ const sel=(opts,val)=>`<select name="${n}" required><option value="">Elige…</option>${opts.map(([k,t])=>`<option value="${esc(k)}" ${k==val?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+ const inp=(t,extra='')=>`<input name="${n}" value="${esc(v??'')}" ${extra}>`;
+ switch(n){
+  case 'pedido':{let ps=D.ped;if(tipo=='datos_fiscales')ps=ps.filter(p=>p.key==v||!activaI(p.canal,p.id_pedido));
+   return lab('Pedido',sel(ps.map(p=>[p.key,`${p.id_pedido} · ${p.canal} · ${p.cliente||'sin nombre'} · ${mx(p.total_cobrado)}`]),v));}
+  case 'id_pago':return lab('Pago',sel(D.pagos.filter(x=>x.estado!='descartado').map(x=>[x.id_pago,`${x.id_pago} · ${mx(x.monto)} · a ${x.id_pedido}`]),v));
+  case 'folio':return lab('Factura',sel(D.cfdi.filter(x=>x.tipo=='I'&&x.estado!='cancelada').map(x=>[x.folio,`${x.folio} · pedido ${x.id_pedido} · ${mx(x.total)}`]),v));
+  case 'sku':{const it=tipo=='devolucion'&&pre.pedido?D.ped.find(x=>x.key==pre.pedido)?.items:null;return lab('Producto',sel(it?it.map(i=>[i.sku,`${i.sku} · ${D.prod[i.sku]?.nombre||''} · vendidas ${i.cantidad}`]):D.productos.map(p=>[p.sku,`${p.sku} · ${p.nombre}`]),v));}
+  case 'rfc':return lab('RFC',inp('rfc','required maxlength="13" style="text-transform:uppercase"'),'12 caracteres (empresa) o 13 (persona). Público en general: XAXX010101000');
+  case 'razon_social':return lab('Nombre o razón social',inp('','required style="text-transform:uppercase"'),'Tal como aparece en la constancia de situación fiscal, sin “S.A. de C.V.”');
+  case 'cp_fiscal':return lab('Código postal fiscal',inp('','required inputmode="numeric" maxlength="5" pattern="\\d{5}"'));
+  case 'regimen_fiscal':return lab('Régimen fiscal',sel(Object.entries(REGIMEN).map(([k,t])=>[k,k+' · '+t]),v));
+  case 'uso_cfdi':return lab('Uso del CFDI',sel(Object.entries(USO).map(([k,t])=>[k,k+' · '+t]),v||'G03'));
+  case 'email':return lab('Correo para enviar la factura (opcional)',inp('','type="email"'));
+  case 'monto':return lab('Monto depositado',inp('','required type="number" step="0.01" min="0.01"'));
+  case 'metodo':return lab('Método',sel([['transferencia','Transferencia'],['tarjeta','Tarjeta'],['efectivo','Efectivo']],v||'transferencia'));
+  case 'cantidad':return lab('Piezas',inp('','required type="number" step="1"'),tipo=='ajuste'?'Positivo para sumar, negativo para restar':'');
+  case 'motivo':return lab('Motivo',inp('','required maxlength="120"'));}
+ return '';}
+
+function formCorr(tipo,pre={}){
+ const a=ACC[tipo];
+ abrir(a.t,`<p class="muted" style="margin-top:0">${a.d}</p><form id="fcorr" class="fgrid" novalidate>${a.f.map(n=>campo(n,pre[n],tipo,pre)).join('')}
+  <p id="ferr" class="bad" style="grid-column:1/-1;margin:0"></p>
+  <div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end"><button type="button" onclick="dlg.close()">Cancelar</button><button class="btn pri">Preparar archivo</button></div></form>`);
+ $('#fcorr').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));for(const k in v)v[k]=v[k].trim();
+  const err=validaCorr(tipo,v);$('#ferr').textContent=err;if(!err)listo(tipo,v)};}
+
+function validaCorr(tipo,v){
+ for(const n of ACC[tipo].f)if(n!='email'&&!v[n])return 'Llena todos los campos.';
+ if(tipo=='datos_fiscales'){v.rfc=v.rfc.toUpperCase();v.razon_social=v.razon_social.toUpperCase();
+  if(!RE_RFC.test(v.rfc))return 'El RFC no tiene un formato válido.';if(!/^\d{5}$/.test(v.cp_fiscal))return 'El código postal debe tener 5 dígitos.';
+  if(v.rfc.length==12&&!['601','603','620','622','623','624','626'].includes(v.regimen_fiscal)&&v.rfc!='XAXX010101000')return 'Ese régimen es de persona física; revisa el RFC o el régimen.';}
+ if(tipo=='cancelar_solicitud'||tipo=='descartar_pago'||tipo=='aceptar_diferencia')if(v.motivo.length<4)return 'Escribe un motivo claro.';
+ if(tipo=='ajuste'&&!num(v.cantidad))return 'La cantidad no puede ser 0.';
+ if(tipo=='devolucion'){const p=D.ped.find(x=>x.key==v.pedido),l=p?.items.find(i=>i.sku==v.sku);if(!l)return 'Ese producto no está en el pedido.';if(num(v.cantidad)<1||num(v.cantidad)>num(l.cantidad))return `Puedes devolver de 1 a ${l.cantidad} piezas.`;}
+ return '';}
+
+function listo(tipo,v){
+ const [canal,id_pedido]=(v.pedido||'|').split('|'),f=ahoraTxt(),sello=f.replace(/\D/g,'');
+ let cols,fila;
+ if(ACC[tipo].c=='correcciones'){cols=['tipo','canal','id_pedido','id_pago','folio','rfc','razon_social','cp_fiscal','regimen_fiscal','uso_cfdi','email','motivo'];fila={...v,tipo,canal,id_pedido}}
+ else if(tipo=='pago'){cols=['id_pago','id_pedido','monto','fecha','canal','metodo'];fila={...v,id_pago:'MAN-'+sello,id_pedido,canal,fecha:f}}
+ else if(tipo=='devolucion'){cols=['canal','id_pedido','sku','cantidad','fecha','motivo'];fila={...v,canal,id_pedido,fecha:f}}
+ else{cols=['fecha','sku','cantidad','motivo'];fila={...v,fecha:f}}
+ const csv=cols.join(',')+'\n'+cols.map(c=>csvCel(fila[c])).join(',')+'\n';
+ const nombre=`${tipo}_${sello}.csv`,carpeta=ACC[tipo].c;
+ const url=`${GH}/new/main/flujo/entrada/${carpeta}?filename=${encodeURIComponent(nombre)}&value=${encodeURIComponent(csv)}`;
+ abrir('Archivo listo',`<ol class="pasos"><li><b>Abre GitHub</b> con el botón. El archivo ya va escrito en la carpeta <code>flujo/entrada/${carpeta}/</code>.</li><li>Presiona <b>Commit changes</b> dos veces (en la ventana que aparece también).</li><li>En 1 minuto el flujo lo aplica. Regresa aquí y presiona <b>Actualizar</b>. El resultado queda en la pestaña <b>Correcciones</b>.</li></ol>
+  <pre class="csv">${esc(csv)}</pre>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button id="dcsv">Descargar CSV</button><a class="btn pri" href="${url}" target="_blank" rel="noopener">Abrir GitHub y guardar</a></div>`);
+ $('#dcsv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=nombre;a.click()};}
+
+function vCorrecciones(){
+ const r=porResolver();
+ const res={aplicada:tag('Aplicada','ok'),rechazada:tag('Rechazada','bad')};
+ return `<div class="card"><div class="ch"><h2>Por resolver</h2><span class="sp"></span>${r.length?tag(r.length+' pendiente(s)','warn'):tag('Todo en orden','ok')}</div>
+  ${r.length?`<div class="pend">${r.map(x=>`<div class="pi"><div><b>${esc(x.q)}</b><p>${esc(x.m)}</p></div><div class="pb">${x.b}</div></div>`).join('')}</div>`:'<p class="muted">No hay pagos con diferencia, pagos sin pedido ni facturas detenidas por datos fiscales.</p>'}</div>
+ <div class="card"><div class="ch"><h2>¿Qué quieres hacer?</h2></div><div class="acc">${Object.entries(ACC).map(([k,a])=>`<button data-acc="${k}" data-pre="-1"><i>${ICO[k]}</i><b>${a.t}</b><span>${a.d}</span></button>`).join('')}</div></div>
+ <div class="card"><div class="ch"><h2>Historial de correcciones</h2><span class="sp"></span>${herramientas('cor','correcciones')}</div>
+ ${tabla('cor',[{t:'Folio',k:'id_correccion'},{t:'Fecha',k:'fecha',f:f=>fecha(f.fecha)},{t:'Tipo',k:'tipo',f:f=>esc(f.tipo.replace(/_/g,' '))},{t:'Sobre',v:f=>[f.canal,f.id_pedido,f.id_pago,f.folio].filter(Boolean).join(' ')},{t:'Datos',v:f=>[f.rfc,f.razon_social,f.motivo].filter(Boolean).join(' · ')},{t:'Resultado',k:'resultado',f:f=>res[f.resultado]||esc(f.resultado)},{t:'Detalle',k:'detalle'}],D.correcciones,{sort:[0,-1]})}
+ <p class="muted">Nada se borra: cada corrección queda aquí con su resultado, y los pagos descartados y las facturas canceladas conservan su marca.</p></div>`;}
+
+async function verFactura(folio){
+ const c=D.cfdi.find(x=>x.folio==folio);if(!c)return;
+ abrir('Factura '+folio,'<p class="muted">Cargando…</p>');
+ let d;try{d=await (await fetch(RAW+c.archivo+'?t='+Date.now(),{cache:'no-store'})).json()}catch(e){$('#dlgb').innerHTML='<p class="bad">No se pudo leer la solicitud.</p>';return}
+ const ing=d.tipo_comprobante=='I',r=d.receptor,e=d.emisor;
+ $('#dlgb').innerHTML=`<div class="fac">
+  ${d.estado=='cancelada'?`<div class="sello bad">CANCELADA · ${esc(d.motivo_cancelacion||'')}</div>`:''}
+  <div class="fh"><div><b class="fe">${esc(e.nombre)}</b><br>RFC ${esc(e.rfc)} · Régimen ${esc(e.regimen_fiscal)} ${esc(REGIMEN[e.regimen_fiscal]||'')}<br>Lugar de expedición: ${esc(e.lugar_expedicion)}</div>
+   <div class="fr"><b>${ing?'CFDI de ingreso':'Nota de crédito (egreso)'}</b><br>Solicitud ${esc(d.folio_solicitud)}<br>${fecha(d.fecha_solicitud)}</div></div>
+  <div class="dl"><div><span>Receptor</span>${esc(r.nombre)}</div><div><span>RFC</span>${esc(r.rfc)}</div><div><span>Régimen</span>${esc(r.regimen_fiscal)} ${esc(REGIMEN[r.regimen_fiscal]||'')}</div><div><span>Uso del CFDI</span>${esc(r.uso_cfdi)} ${esc(USO[r.uso_cfdi]||'')}</div><div><span>CP fiscal</span>${esc(r.domicilio_fiscal)}</div><div><span>Pedido</span>${esc(d.pedido.id_pedido)} · ${esc(d.pedido.canal)}</div><div><span>Forma / método de pago</span>${esc(d.forma_pago)} / ${esc(d.metodo_pago)}</div><div><span>Moneda</span>${esc(d.moneda)}</div></div>
+  ${d.cfdi_relacionado?`<p class="muted">CFDI relacionado (${d.cfdi_relacionado.tipo_relacion=='04'?'04 · sustitución':'01 · nota de crédito'}): ${esc(d.cfdi_relacionado.folio_solicitud)}</p>`:''}
+  <div class="scroll"><table><thead><tr><th>Clave SAT</th><th>Descripción</th><th class="n">Cantidad</th><th class="n">Valor unitario</th><th class="n">Importe</th><th class="n">IVA</th></tr></thead><tbody>
+  ${d.conceptos.map(k=>`<tr><td>${esc(k.clave_prod_serv)}</td><td>${esc(k.descripcion)}<br><small class="muted">${esc(k.no_identificacion)} · ${esc(k.clave_unidad)}</small></td><td class="n">${k.cantidad}</td><td class="n">${mx(k.valor_unitario)}</td><td class="n">${mx(k.importe)}</td><td class="n">${mx(k.traslados[0]?.importe)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="tot"><div><span>Subtotal</span>${mx(d.subtotal)}</div><div><span>IVA 16 %</span>${mx(d.total_impuestos_trasladados)}</div><div class="gt"><span>Total</span>${mx(d.total)}</div></div>
+  <p class="muted" style="font-size:12px">${esc(d.nota)} Sin sello digital ni folio fiscal: el contador la timbra con su proveedor de certificación.</p></div>
+  <div class="noimp" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+   ${ing&&d.estado!='cancelada'?btnAcc('cancelar_solicitud','Cancelar factura',{folio}):''}
+   <a class="btn" href="${GH}/blob/main/flujo/${esc(c.archivo)}" target="_blank" rel="noopener">Ver JSON</a>
+   <button class="btn pri" onclick="imprimeDlg()">Imprimir o guardar PDF</button></div>`;}
+function imprimeDlg(){document.body.classList.add('imp-dlg');print();setTimeout(()=>document.body.classList.remove('imp-dlg'),500)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;e.preventDefault();formCorr(b.dataset.acc,PRE[+b.dataset.pre]||{})});
+
 /* ---------- pintar ---------- */
-const vistas={resumen:vResumen,inventario:vInventario,pedidos:vPedidos,facturas:vFacturas,ganancias:vGanancias,simulador:vSimulador,avisos:vAvisos,subir:vSubir};
+const vistas={correcciones:vCorrecciones,resumen:vResumen,inventario:vInventario,pedidos:vPedidos,facturas:vFacturas,ganancias:vGanancias,simulador:vSimulador,avisos:vAvisos,subir:vSubir};
 function pintar(){
- nav();if(!D.inventario)return;
+ nav();if(!D.inventario)return;PRE=[];
  Object.keys(TB).filter(k=>!k.startsWith('d_')).forEach(k=>{if(!['inv','mov','ped','pag','gp','av'].includes(k))delete TB[k]});
  $('#main').innerHTML=`<div class="ph"><h2>${tabs[tab]}</h2><p>${desc[tab]}</p></div>`+vistas[tab]();
  activaHerr();

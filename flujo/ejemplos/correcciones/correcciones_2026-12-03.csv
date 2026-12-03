@@ -1,0 +1,4 @@
+tipo,canal,id_pedido,id_pago,folio,rfc,razon_social,cp_fiscal,regimen_fiscal,uso_cfdi,email,motivo
+aceptar_diferencia,tienda,T-1002,,,,,,,,,Redondeo de la pasarela de pago
+descartar_pago,,,PAS-0099,,,,,,,,Depósito que no corresponde a ninguna venta
+datos_fiscales,tienda,T-1003,,,TOLA900101AB1,Ana Torres Leon,64000,605,G03,ana.torres@example.com,RFC corregido por la clienta

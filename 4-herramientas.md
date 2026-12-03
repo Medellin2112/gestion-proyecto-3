@@ -38,7 +38,7 @@ Precios y límites consultados el **1 de diciembre de 2026** en las ligas indica
 | Entradas | carpetas `flujo/entrada/*` | el docente sube archivos desde la web de GitHub |
 | Salidas | CSV de existencias por canal, JSON de solicitudes CFDI, reportes Markdown | lo que recibe cada canal e interesado |
 | Avisos | GitHub Issues con etiqueta por interesado (`almacen`, `contador`, `dueno`) | GitHub notifica por correo; no hay HTML ni chat |
-| Pruebas | `unittest` en el workflow `Pruebas` | 12 pruebas, incluida la muestra calculada a mano |
+| Pruebas | `unittest` en el workflow `Pruebas` | 18 pruebas, incluida la muestra calculada a mano |
 | Credenciales | `GITHUB_TOKEN` automático del workflow | no hay secretos que administrar |
 
 ## Arquitectura

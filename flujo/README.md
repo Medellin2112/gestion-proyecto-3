@@ -89,8 +89,23 @@ flowchart LR
 | `devoluciones/` | CSV | canal, id_pedido, sku, cantidad, fecha. Opcionales: id_devolucion, motivo |
 | `pagos/` | CSV | id_pago, id_pedido, monto. Opcionales: fecha, canal, metodo |
 | `ajustes/` | CSV (reabasto o merma, cantidad con signo) | fecha, sku, cantidad |
+| `correcciones/` | CSV, una fila por corrección (ver abajo) | tipo y las columnas de ese tipo |
 
 Ver ejemplos reales en [`ejemplos/`](ejemplos/).
+
+## Correcciones
+
+Nada se arregla editando `estado/` a mano. Para corregir algo se sube un CSV a `entrada/correcciones/` (o se usa la pestaña **Correcciones** del [sistema web](../comercial/sistema-web/), que arma el archivo). Lo aplica el proceso 2 en la misma cadena y deja cada fila en `estado/correcciones.csv` con su resultado (aplicada, o rechazada y por qué). Ejemplo: [`ejemplos/correcciones/`](ejemplos/correcciones/).
+
+| tipo | Columnas | Qué hace |
+|---|---|---|
+| `datos_fiscales` (o `facturar`) | canal, id_pedido, rfc, razon_social, cp_fiscal, regimen_fiscal, uso_cfdi, email | Corrige los datos fiscales de un pedido y lo marca como facturable. Si ya está conciliado, sale su solicitud de CFDI en esa corrida. Sirve también para facturar un pedido que no pidió factura al comprar. |
+| `reasignar_pago` | id_pago, id_pedido, canal (opcional) | Pasa un pago al pedido correcto. |
+| `descartar_pago` | id_pago, motivo | Saca de la conciliación un pago que no es de una venta (depósito ajeno, duplicado, reembolso). |
+| `aceptar_diferencia` | canal, id_pedido, motivo | Da por conciliado un pedido con diferencia o sin pago, con el motivo a la vista. Si falta dinero, lo normal es subir el pago complementario a `pagos/`. |
+| `cancelar_solicitud` | folio, motivo | Cancela una solicitud de CFDI de ingreso. La nueva solicitud sale cuando llega después una fila `datos_fiscales` (aunque sea con los mismos datos) y queda relacionada como sustitución (tipo 04). |
+
+Las filas se aplican en orden; si `canal` va vacío se deduce del pedido. El inventario se corrige con `ajustes/` y las devoluciones con `devoluciones/`.
 
 ## Configuración
 
@@ -109,7 +124,7 @@ Agregar un tercer canal = una fila en `canales.csv` y una carpeta de entrada.
 python -m unittest discover -s flujo/pruebas -v
 ```
 
-13 pruebas cubren los tres procesos y el cambio de tercer canal, incluidos los valores calculados a mano (ver `8-cierre.md`). Corren solas en Actions cada vez que cambia el código.
+18 pruebas cubren los tres procesos, el cambio de tercer canal y las correcciones, incluidos los valores calculados a mano (ver `8-cierre.md`). Corren solas en Actions cada vez que cambia el código.
 
 ## Reiniciar los datos para una demostración
 

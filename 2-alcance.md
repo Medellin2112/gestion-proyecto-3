@@ -81,6 +81,6 @@ flowchart TD
 | 3.1–3.4 | `flujo/src/proceso1_inventario.py`, workflow del proceso 1 | pruebas del proceso 1 en verde y corrida en Actions |
 | 4.1–4.3 | `flujo/src/proceso2_pagos_cfdi.py`, workflow del proceso 2 | pruebas del proceso 2 en verde |
 | 5.1–5.2 | `flujo/src/proceso3_rentabilidad.py`, workflow del proceso 3 | 0 diferencias contra la muestra manual |
-| 6.1 | `flujo/pruebas/`, `flujo/ejemplos/` | 12 pruebas en verde en Actions |
+| 6.1 | `flujo/pruebas/`, `flujo/ejemplos/` | 18 pruebas en verde en Actions |
 | 6.2 | `flujo/README.md`, `flujo/VERSIONES.md` | versión anotada por cambio |
 | 6.3 | liga al video en el README | 3 min, muestra la cadena completa |

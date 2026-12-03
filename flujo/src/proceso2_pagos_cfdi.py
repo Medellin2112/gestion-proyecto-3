@@ -12,7 +12,10 @@ proceso 1. Usa los pedidos que dejó el proceso 1 y los pagos que llegan a
    de facturar, la solicitud ya sale por las piezas que se quedó el cliente.
 4. Genera la solicitud de nota de crédito (CFDI de egreso) por cada
    devolución parcial de un pedido que ya tenía solicitud de factura.
-5. Escribe el reporte del día y avisa al contador. El último día del mes
+5. Aplica las correcciones de `flujo/entrada/correcciones/` (ver correcciones.py):
+   reasignar o descartar pagos, aceptar diferencias, corregir datos fiscales,
+   pedir factura de un pedido ya vendido o cancelar una solicitud.
+6. Escribe el reporte del día y avisa al contador. El último día del mes
    le manda la lista de ventas facturables sin solicitud (debe salir vacía).
 """
 from __future__ import annotations
@@ -27,16 +30,18 @@ from collections import defaultdict
 from decimal import Decimal
 
 from avisos import avisar
+import correcciones as corr
 from comun import (ENTRADA, ESTADO, SALIDA, ahora, cargar_canales, cargar_parametros,
                    cargar_productos, dinero, entero, escribir_csv, fmt, hoy, iso, iva_incluido,
                    leer_csv, parse_fecha_hora, sha256, si_no)
 
-COL_PAGOS = ["id_pago", "fecha", "canal", "id_pedido", "monto", "metodo", "archivo"]
+COL_PAGOS = ["id_pago", "fecha", "canal", "id_pedido", "monto", "metodo", "archivo", "estado", "nota"]
 COL_CONCILIACION = ["canal", "id_pedido", "fecha", "importe_productos", "envio_cobrado",
                     "total_cobrado", "comision", "esperado", "pagado", "diferencia", "estado",
-                    "pagos"]
+                    "pagos", "nota"]
 COL_CFDI = ["folio", "tipo", "canal", "id_pedido", "id_devolucion", "fecha_solicitud",
-            "subtotal", "iva", "total", "folio_relacionado", "archivo"]
+            "subtotal", "iva", "total", "folio_relacionado", "archivo", "estado",
+            "devoluciones_incluidas"]
 COL_PENDIENTES = ["canal", "id_pedido", "fecha", "motivo"]
 
 RE_RFC = re.compile(r"^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$")
@@ -46,6 +51,8 @@ USOS = {"G01", "G02", "G03", "I01", "I02", "I03", "I04", "I05", "I06", "I07", "I
         "D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "S01",
         "CP01", "CN01"}
 CLAVE_ENVIO = "78102203"  # Servicios de envío, recogida o entrega de correo
+MOTIVO_PAGO = {"pendiente_pago": "pago aún en plazo", "sin_pago": "sin pago",
+               "diferencia": "pago con diferencia"}
 FORMA_PAGO = {"tarjeta": "04", "transferencia": "03", "efectivo": "01", "": "99"}
 
 
@@ -110,7 +117,9 @@ def registrar_pagos(pagos: list[dict], registro: list[dict], corrida: str) -> in
     return nuevos
 
 
-def conciliar(pedidos, lineas, pagos, canales, parametros, fecha_corte):
+def conciliar(pedidos, lineas, pagos, canales, parametros, fecha_corte, aceptadas=None):
+    aceptadas = aceptadas or {}
+    pagos = [p for p in pagos if p.get("estado") != "descartado"]
     tolerancia = dinero(parametros["tolerancia_conciliacion"])
     por_pedido = defaultdict(list)
     for l in lineas:
@@ -142,11 +151,16 @@ def conciliar(pedidos, lineas, pagos, canales, parametros, fecha_corte):
         else:
             dias = (fecha_corte - parse_fecha_hora(p["fecha"]).date()).days
             estado = "pendiente_pago" if dias <= canal["dias_para_pago"] else "sin_pago"
+        nota = ""
+        acepta = aceptadas.get((p["canal"], p["id_pedido"]))
+        if acepta and estado != "conciliado":
+            nota = f"{estado.replace('_', ' ')} aceptada: {acepta['motivo']} ({acepta['id_correccion']})"
+            estado = "conciliado"
         resultado.append({"canal": p["canal"], "id_pedido": p["id_pedido"], "fecha": p["fecha"],
                           "importe_productos": importe, "envio_cobrado": envio,
                           "total_cobrado": total, "comision": comision, "esperado": esperado,
                           "pagado": pagado, "diferencia": diferencia, "estado": estado,
-                          "pagos": " ".join(x["id_pago"] for x in propios)})
+                          "pagos": " ".join(x["id_pago"] for x in propios), "nota": nota})
     huerfanos = [x for x in pagos if x["id_pago"] not in usados]
     return resultado, huerfanos
 
@@ -201,7 +215,8 @@ def generar_cfdi(pedidos, lineas, devoluciones, conciliacion, productos, paramet
     devs_por = defaultdict(list)
     for d in devoluciones:
         devs_por[(d["canal"], d["id_pedido"])].append(d)
-    ingreso = {(c["canal"], c["id_pedido"]): c for c in cfdis if c["tipo"] == "I"}
+    ingreso = {(c["canal"], c["id_pedido"]): c for c in cfdis
+               if c["tipo"] == "I" and c.get("estado") != "cancelada"}
     nc_hechas = {c["id_devolucion"] for c in cfdis if c["tipo"] == "E"}
     nuevas, pendientes = [], []
 
@@ -217,8 +232,9 @@ def generar_cfdi(pedidos, lineas, devoluciones, conciliacion, productos, paramet
         if not ls:
             continue
         if clave in ingreso:
+            incluidas = set(ingreso[clave].get("devoluciones_incluidas", "").split())
             for d in devs_por.get(clave, []):
-                if d["id_devolucion"] in nc_hechas:
+                if d["id_devolucion"] in nc_hechas or d["id_devolucion"] in incluidas:
                     continue
                 linea = next(l for l in ls if l["sku"] == d["sku"])
                 prod = productos[d["sku"]]
@@ -243,7 +259,11 @@ def generar_cfdi(pedidos, lineas, devoluciones, conciliacion, productos, paramet
 
         if estado.get(clave) != "conciliado":
             pendientes.append({"canal": p["canal"], "id_pedido": p["id_pedido"], "fecha": p["fecha"],
-                               "motivo": f"pago {estado.get(clave, 'sin_pago').replace('_', ' ')}"})
+                               "motivo": MOTIVO_PAGO.get(estado.get(clave), "sin pago")})
+            continue
+        if p.get("_espera_datos"):
+            pendientes.append({"canal": p["canal"], "id_pedido": p["id_pedido"], "fecha": p["fecha"],
+                               "motivo": "datos fiscales: factura cancelada, captura los datos de la nueva"})
             continue
         errores = validar_fiscales(p)
         if errores:
@@ -267,11 +287,16 @@ def generar_cfdi(pedidos, lineas, devoluciones, conciliacion, productos, paramet
             conceptos.append(_concepto("ENVIO", "Servicio de envío", CLAVE_ENVIO, "E48", 1,
                                        dinero(p["envio_cobrado"]), tasa))
         f = folio("I")
-        sub, iva, ruta = _guardar_solicitud("I", f, p, conceptos, parametros, {})
+        previa = next((c["folio"] for c in reversed(cfdis) if c["tipo"] == "I"
+                       and (c["canal"], c["id_pedido"]) == clave), "")
+        extra = {"cfdi_relacionado": {"tipo_relacion": "04", "folio_solicitud": previa}} if previa else {}
+        sub, iva, ruta = _guardar_solicitud("I", f, p, conceptos, parametros, extra)
         fila = {"folio": f, "tipo": "I", "canal": p["canal"], "id_pedido": p["id_pedido"],
                 "id_devolucion": "", "fecha_solicitud": iso(ahora()), "subtotal": sub,
-                "iva": iva, "total": sub + iva, "folio_relacionado": "",
-                "archivo": str(ruta.relative_to(SALIDA.parent))}
+                "iva": iva, "total": sub + iva, "folio_relacionado": previa,
+                "archivo": str(ruta.relative_to(SALIDA.parent)), "estado": "",
+                "devoluciones_incluidas": " ".join(d["id_devolucion"]
+                                                   for d in devs_por.get(clave, []))}
         cfdis.append(fila)
         nuevas.append(fila)
         ingreso[clave] = fila
@@ -292,8 +317,13 @@ def ejecutar() -> dict:
     lineas = leer_csv(ESTADO / "lineas.csv")
     devoluciones = leer_csv(ESTADO / "devoluciones.csv")
     cfdis = leer_csv(ESTADO / "cfdi.csv")
+    correcciones = leer_csv(ESTADO / "correcciones.csv")
+    nuevas_corr = corr.registrar(correcciones, registro, pedidos, pagos, cfdis, validar_fiscales,
+                                 corrida)
+    pedidos = corr.pedidos_corregidos(pedidos, correcciones)
 
-    conciliacion, huerfanos = conciliar(pedidos, lineas, pagos, canales, parametros, fecha_corte)
+    conciliacion, huerfanos = conciliar(pedidos, lineas, pagos, canales, parametros, fecha_corte,
+                                        corr.diferencias_aceptadas(correcciones))
     nuevas, pendientes = generar_cfdi(pedidos, lineas, devoluciones, conciliacion, productos,
                                       parametros, cfdis)
 
@@ -303,9 +333,11 @@ def ejecutar() -> dict:
     escribir_csv(ESTADO / "conciliacion.csv", conciliacion, COL_CONCILIACION)
     escribir_csv(ESTADO / "cfdi.csv", cfdis, COL_CFDI)
     escribir_csv(ESTADO / "cfdi_pendientes.csv", pendientes, COL_PENDIENTES)
+    escribir_csv(ESTADO / "correcciones.csv", correcciones, corr.COL_CORRECCIONES)
 
     fin_de_mes = fecha_corte.day == calendar.monthrange(fecha_corte.year, fecha_corte.month)[1]
-    texto = reporte(fecha_corte, conciliacion, huerfanos, nuevas, pendientes, nuevos_pagos)
+    texto = reporte(fecha_corte, conciliacion, huerfanos, nuevas, pendientes, nuevos_pagos,
+                    nuevas_corr)
     carpeta = SALIDA / "reportes" / "conciliacion"
     carpeta.mkdir(parents=True, exist_ok=True)
     (carpeta / f"{fecha_corte.isoformat()}.md").write_text(texto, encoding="utf-8")
@@ -318,10 +350,11 @@ def ejecutar() -> dict:
                "Ventas que pidieron factura y aún no tienen solicitud de CFDI:\n\n"
                "| Canal | Pedido | Fecha | Motivo |\n|---|---|---|---|\n" + lista)
     return {"conciliacion": conciliacion, "huerfanos": huerfanos, "nuevas": nuevas,
-            "pendientes": pendientes, "nuevos_pagos": nuevos_pagos}
+            "pendientes": pendientes, "nuevos_pagos": nuevos_pagos,
+            "correcciones": nuevas_corr}
 
 
-def reporte(fecha, conciliacion, huerfanos, nuevas, pendientes, nuevos_pagos) -> str:
+def reporte(fecha, conciliacion, huerfanos, nuevas, pendientes, nuevos_pagos, correcciones=()) -> str:
     cuenta = defaultdict(int)
     for c in conciliacion:
         cuenta[c["estado"]] += 1
@@ -341,6 +374,13 @@ def reporte(fecha, conciliacion, huerfanos, nuevas, pendientes, nuevos_pagos) ->
               "| Canal | Pedido | Esperado | Pagado | Diferencia | Estado |", "|---|---|---:|---:|---:|---|"]
         r += [f"| {c['canal']} | {c['id_pedido']} | {fmt(c['esperado'])} | {fmt(c['pagado'])} | "
               f"{fmt(c['diferencia'])} | {c['estado']} |" for c in problemas]
+        r.append("")
+    if correcciones:
+        r += ["## Correcciones recibidas", "", "| Folio | Tipo | Pedido / pago / solicitud | Resultado |",
+              "|---|---|---|---|"]
+        r += [f"| {c['id_correccion']} | {c['tipo'].replace('_', ' ')} | "
+              f"{' '.join(x for x in (c['canal'], c['id_pedido'], c['id_pago'], c['folio']) if x)} | "
+              f"{c['resultado']}{': ' + c['detalle'] if c['detalle'] else ''} |" for c in correcciones]
         r.append("")
     if huerfanos:
         r += ["## Pagos sin pedido", "", "| Pago | Canal | Referencia | Monto |", "|---|---|---|---:|"]
