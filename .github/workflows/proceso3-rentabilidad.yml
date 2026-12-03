@@ -5,7 +5,7 @@ name: "Proceso 3 · Rentabilidad"
 
 on:
   schedule:
-    - cron: "0 14 * * 1"     # lunes 08:00 America/Mexico_City (UTC-6)
+    - cron: "0 14 * * 1"     # lunes 08:00 hora del centro de México (UTC-6)
   workflow_dispatch:
     inputs:
       origen:

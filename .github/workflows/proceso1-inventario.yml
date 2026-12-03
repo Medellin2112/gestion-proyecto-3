@@ -13,7 +13,7 @@ on:
       - "!flujo/entrada/rechazados/**"
       - "flujo/config/**"
   schedule:
-    - cron: "7,37 * * * *"   # cada 30 min (UTC); respaldo por si un push no dispara
+    - cron: "7,37 * * * *"   # cada 30 min (UTC); respaldo por si un push no dispara el proceso
   workflow_dispatch:
 
 permissions:
