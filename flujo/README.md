@@ -95,7 +95,7 @@ Ver ejemplos reales en [`ejemplos/`](ejemplos/).
 
 ## Correcciones
 
-Nada se arregla editando `estado/` a mano. Para corregir algo se sube un CSV a `entrada/correcciones/` (o se usa la pestaña **Correcciones** del [sistema web](../comercial/sistema-web/), que arma el archivo). Lo aplica el proceso 2 en la misma cadena y deja cada fila en `estado/correcciones.csv` con su resultado (aplicada, o rechazada y por qué). Ejemplo: [`ejemplos/correcciones/`](ejemplos/correcciones/).
+Nada se arregla editando `estado/` a mano. Para corregir algo se sube un CSV a `entrada/correcciones/`. Lo aplica el proceso 2 en la misma cadena y deja cada fila en `estado/correcciones.csv` con su resultado (aplicada, o rechazada y por qué). Ejemplo: [`ejemplos/correcciones/`](ejemplos/correcciones/).
 
 | tipo | Columnas | Qué hace |
 |---|---|---|

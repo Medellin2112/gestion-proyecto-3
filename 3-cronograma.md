@@ -27,7 +27,15 @@ Tiempos en horas. TE = (O + 4M + P) / 6. ES/EF = inicio y fin más tempranos; LS
 | 6.3 | Video de 3 minutos | 6.2 | 2 | 3 | 5 | 3.2 | 52.3 | 55.5 | 52.3 | 55.5 | 0.0 **crítica** |
 | 1.6 | Pruebas, indicadores, ROI y acta de aceptación | 6.1, 1.5 | 3 | 4 | 6 | 4.2 | 49.3 | 53.5 | 51.3 | 55.5 | 2.0 |
 
-**Esfuerzo total:** 87.0 h (suma de TE). **Duración de la ruta crítica:** 55.5 h, con desviación estándar de 2.4 h.
+**Esfuerzo total:** 87.0 h (suma de TE; son las mismas horas de la EDT en `2-alcance.md`). **Duración de la ruta crítica:** 55.5 h, con desviación estándar de 2.4 h.
+
+### Paquete agregado por un cambio aprobado
+
+No forma parte de la línea base (87.0 h). Se estimó con el mismo método y se paga con la reserva de contingencia (ver `6-control.md`, CI-01).
+
+| ID | Actividad | Predecesoras | O | M | P | TE | Cuándo |
+|---|---|---|---:|---:|---:|---:|---|
+| 4.4 | P2: correcciones desde `flujo/entrada/correcciones/` (RF-15) | 4.2 | 2 | 3 | 5 | 3.2 | 3 dic |
 
 ## Ruta crítica
 
@@ -37,30 +45,33 @@ Lectura: el producto (procesos 1 y 2) manda en el calendario; los documentos de 
 
 ## Gantt
 
+Es la **línea base** (el plan aprobado el 30 de noviembre). El avance real contra este plan se mide en `6-control.md`.
+
 ```mermaid
 gantt
-    title Proyecto 3 · Comercializadora (30 nov – 7 dic 2026)
+    title Proyecto 3 · Comercializadora Tres Mercados (30 nov – 7 dic 2026)
     dateFormat  YYYY-MM-DD
     axisFormat  %d %b
     section Gestión
-    1.1 Acta e interesados             :done, g1, 2026-11-30, 1d
-    1.2 Requisitos y EDT               :done, g2, 2026-11-30, 1d
-    1.3 PERT, Gantt y presupuestos     :done, g3, 2026-12-01, 1d
+    1.1 Acta e interesados             :g1, 2026-11-30, 1d
+    1.2 Requisitos y EDT               :g2, 2026-11-30, 1d
+    1.3 PERT, Gantt y presupuestos     :g3, 2026-12-01, 1d
     1.4 Riesgos                        :g4, 2026-12-02, 1d
     1.5 Valor ganado y cambio          :g5, 2026-12-04, 1d
     1.6 Cierre y acta de aceptación    :g6, 2026-12-06, 1d
     section Diseño
-    2.1 Herramientas y arquitectura    :done, d1, 2026-12-01, 1d
-    2.2 Modelo de datos                :done, d2, 2026-12-01, 1d
+    2.1 Herramientas y arquitectura    :d1, 2026-12-01, 1d
+    2.2 Modelo de datos                :d2, 2026-12-01, 1d
     section Proceso 1
-    3.1 Lectura y normalización        :crit, done, a1, 2026-12-01, 1d
-    3.2 Inventario único               :crit, done, a2, 2026-12-01, 1d
+    3.1 Lectura y normalización        :crit, a1, 2026-12-01, 1d
+    3.2 Inventario único               :crit, a2, 2026-12-01, 1d
     3.3 Disparador en la nube          :a3, 2026-12-02, 1d
     3.4 Avisos al almacén              :a4, 2026-12-02, 1d
     section Proceso 2
     4.1 Pagos y conciliación           :crit, b1, 2026-12-03, 1d
-    4.2 CFDI y notas de crédito        :crit, b2, 2026-12-03, 2d
+    4.2 CFDI y notas de crédito        :crit, b2, 2026-12-03, 1d
     4.3 Reporte diario y cierre        :crit, b3, 2026-12-04, 1d
+    4.4 Correcciones (cambio CI-01)    :b4, 2026-12-03, 1d
     section Proceso 3
     5.1 Cálculo de rentabilidad        :c1, 2026-12-04, 1d
     5.2 Reporte y alertas              :c2, 2026-12-05, 1d
@@ -94,8 +105,10 @@ gantt
 | Proceso 3 (5.1, 5.2) | 9.4 | $2,350.00 |
 | Calidad y entrega (6.1 a 6.3) | 12.4 | $3,100.00 |
 | **Subtotal (línea base de costo, BAC)** | **87.0** | **$21,750.00** |
-| Reserva de contingencia 10 % (riesgos del top 4) | | $2,175.00 |
+| Reserva de contingencia 10 % (riesgos del top 4 y cambios aprobados) | | $2,175.00 |
 | **Presupuesto de construcción** | | **$23,925.00** |
+
+Uso de la reserva hasta hoy: cambio CI-01, 3.2 h = $800 (`6-control.md`). Quedan **$1,375 (5.5 h)** para el cambio del cliente y el riesgo del docente. El presupuesto total no cambia.
 
 ## Presupuesto de operación
 

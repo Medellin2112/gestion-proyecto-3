@@ -33,7 +33,7 @@ Escala: probabilidad (P) e impacto (I) de 1 a 5. Exposición = P × I. Responsab
 |---|---|---|---|---|
 | **R2 Cambio de formato** (16) | Mitigar | Lectura tolerante: CSV con coma o punto y coma, UTF-8 o Latin-1, y nombres alternos de columnas (`ALIAS` en `proceso1_inventario.py`). Si aun así faltan columnas, el archivo completo se aparta a `entrada/rechazados/` y se avisa; nunca se aplica a medias. | Agregar el nombre nuevo de la columna a `ALIAS` (cambio de una línea) y volver a subir el archivo. | P 2 · I 3 |
 | **R1 Sobreventa** (15) | Mitigar | Disparo por push (1 a 3 min, no 30); colchón de 2 piezas en el marketplace para productos de alta rotación; agotado en los dos canales al llegar a 0; alerta inmediata al almacén con pedido y faltante. | El almacén surte con reabasto o cancela con el cliente; el dueño sube el colchón en `parametros.json`. | P 2 · I 4 |
-| **R4 Devolución doble** (15) | Evitar | Huella SHA-256 por archivo, id de devolución único, y rechazo si se devuelven más piezas que las vendidas. La nota de crédito se genera una sola vez por devolución. | Corregir `estado/devoluciones.csv` con un commit y dejar que la cadena recalcule. | P 1 · I 5 |
+| **R4 Devolución doble** (15) | Evitar | Huella SHA-256 por archivo, id de devolución único, y rechazo si se devuelven más piezas que las vendidas. La nota de crédito se genera una sola vez por devolución. | Si aun así entra una devolución de más: regresar el inventario con un ajuste en `flujo/entrada/ajustes/` y avisar al contador para que no timbre esa nota de crédito. Nunca se edita `estado/` a mano. | P 1 · I 5 |
 | **R11 Cambio en la Revisión 2** (15) | Aceptar activamente | Comisiones, colchón, margen y canales están en `flujo/config/`: un tercer canal es una fila en `canales.csv` y una carpeta. Se usa la reserva de contingencia (10 %) y el formato de solicitud de cambio de `6-control.md`. | Si el cambio no cabe antes del 7 dic, se negocia como fase 2 (MoSCoW: Could). | P 5 · I 2 |
 
 ## Plan si el docente activa un riesgo (entre el 4 y el 7 de diciembre)
@@ -57,4 +57,6 @@ Qué hacer en cada caso, para responder rápido y dejar evidencia. Cuando ocurra
 | Fecha | Riesgo | Qué pasó | Acción |
 |---|---|---|---|
 | 2026-12-01 | R2, R7, R12 | Datos de prueba del lote 1 traen una fila duplicada y un SKU inexistente | Detectados y rechazados por el proceso 1; aviso al almacén |
+| 2026-12-02 | R5, R6 | Lote 1: T-1003 pide factura con RFC inválido, T-1002 paga $3.64 menos y llega el pago PAS-0099 sin pedido | Detectados por el proceso 2 y listados al contador. Para resolverlos sin editar `estado/` se aprobó el cambio CI-01 (correcciones, `6-control.md`) |
+| 3 al 7 dic | **R3 se materializó** | GitHub corrió el cron de 30 min solo 11 veces en 4 días y la corrida de las 07:00 llegó con 8 h o más de retraso ([historial](https://github.com/Medellin2112/gestion-proyecto-3/actions?query=event%3Aschedule)) | Sin impacto en el inventario: el push dispara el proceso 1 en 1 a 3 min y encadena el 2 y el 3. El horario queda como respaldo; si el cliente exige la hora exacta, se agrega un disparador externo (fase 2) |
 | _entre 4 y 7 dic_ | _riesgo que active el docente_ | | |

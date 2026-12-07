@@ -3,13 +3,13 @@
 ![Flujo Claro Consultores](comercial/imagen/logo-flujo-claro.png)
 
 **Consultora:** Flujo Claro Consultores · **Consultor:** Jesus Medellin
-**Cliente:** Comercializadora que vende en su tienda en línea y en un marketplace
+**Cliente:** Comercializadora Tres Mercados (vende en su tienda en línea y en un marketplace)
 
 Automatización en la nube (GitHub Actions + Python) de tres procesos encadenados que corren solos:
 
 1. **Inventario:** cada venta, en cualquier canal, descuenta el inventario único y publica las existencias del otro canal en minutos (máximo 30).
-2. **Pagos y facturas:** cada día a las 07:00 concilia pagos contra pedidos (con la comisión de cada canal) y genera las solicitudes de CFDI y de nota de crédito.
-3. **Rentabilidad:** cada lunes a las 08:00 el dueño recibe la ganancia real por producto y canal, con comisiones, envíos y devoluciones parciales.
+2. **Pagos y facturas:** cada día (programado a las 07:00, y además cada vez que llegan datos) concilia pagos contra pedidos (con la comisión de cada canal) y genera las solicitudes de CFDI y de nota de crédito.
+3. **Rentabilidad:** cada lunes (programado a las 08:00) el dueño recibe la ganancia real por producto y canal, con comisiones, envíos y devoluciones parciales.
 
 **Probarlo:** sube un archivo a `flujo/entrada/marketplace/` (o `tienda/`, `pagos/`, `devoluciones/`, `correcciones/`) desde la web de GitHub y mira la pestaña **Actions** y los **Issues**. Instrucciones en [flujo/README.md](flujo/README.md).
 

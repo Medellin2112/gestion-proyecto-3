@@ -3,7 +3,7 @@
 | Campo | Contenido |
 |---|---|
 | Proyecto | Automatización de inventario, facturación y rentabilidad multicanal |
-| Cliente | Comercializadora (tienda en línea propia + marketplace) |
+| Cliente | Comercializadora Tres Mercados (tienda en línea propia + marketplace) |
 | Consultora | Flujo Claro Consultores |
 | Consultor responsable | Jesus Medellin |
 | Fecha de inicio | 30 de noviembre de 2026 |
@@ -30,7 +30,7 @@ La comercializadora vende el mismo inventario en dos canales. Hoy un canal no se
 - Conexión a cuentas reales del marketplace, banco o tienda (se usan archivos y datos simulados del docente).
 - Páginas web, paneles en HTML o chatbots.
 - Gestión de envíos, paqueterías o compras a proveedores.
-- Más de dos canales de venta (cualquier canal adicional entra por solicitud de cambio).
+- Operar más de dos canales de venta. El flujo queda preparado para agregar uno por configuración (RF-14), pero darlo de alta entra por solicitud de cambio.
 
 ## Supuestos
 - El docente entrega los archivos del marketplace en un formato estable (CSV o similar) y con una ubicación fija.

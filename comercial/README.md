@@ -10,4 +10,3 @@ Cómo Flujo Claro Consultores le vende esta automatización a su cliente, Comerc
 | [04-carta-presentacion.md](04-carta-presentacion.md) | Carta para presentarse con el dueño y pedir la demostración |
 | [05-estrategia-venta.md](05-estrategia-venta.md) | Cómo lo vamos a vender: cliente ideal, precio, canales, proceso, guion de demostración y objeciones |
 | [imagen/](imagen/) | Logos en SVG y PNG |
-| [sistema-web/](sistema-web/) | Sistema web con pantallas de inventario, pagos, facturas y ganancias para la demostración al cliente |

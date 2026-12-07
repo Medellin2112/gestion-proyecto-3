@@ -41,12 +41,15 @@ Paquetes terminados: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, y además adelantados de
 
 ## Corte 2: viernes 4 de diciembre (Revisión 2)
 
+Paquetes terminados según el repositorio: todos menos 1.5 (falta registrar la solicitud SC-01 del cliente) y 1.6 (la aceptación es el 7 dic). El video (6.3) se subió el 2 dic. El paquete 4.4 del cambio CI-01 no suma al EV porque no está en la línea base: se controla contra la reserva.
+
 | Indicador | Valor |
 |---|---:|
 | PV | 67.2 h = $16,800 |
-| EV | [ ] |
-| AC | [ ] |
-| SPI / CPI | [ ] / [ ] |
+| EV | 87.0 − 3.2 − 4.2 = **79.6 h = $19,900** |
+| AC | **[suma de horas reales del tablero]** h |
+| SPI = EV / PV | **1.18** (adelantado) |
+| CPI = EV / AC | **[EV ÷ AC]** |
 
 ## Respuestas preparadas para los cambios más probables
 
@@ -62,7 +65,7 @@ Para que el 4 de diciembre la solicitud de cambio se responda en minutos. Cuando
 | **Conciliación a otra hora** | Cambiar el cron del proceso 2 (hora CDMX + 6 = UTC) | `.github/workflows/proceso2-pagos-cfdi.yml` | 0.5 | $125 | — |
 | **Avisos por correo a una dirección fija** | Suscribir esa cuenta de GitHub al repositorio (Watch → All activity) o agregarla como colaboradora | Configuración del repo | 0.5 | $125 | — |
 
-Todos caben en la reserva de contingencia ($2,175 = 8.7 h). Ninguno cambia el costo de operación ($0).
+Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de estos cambios cabe en ella. Ninguno cambia el costo de operación ($0).
 
 ## Solicitud de cambio
 
@@ -84,9 +87,26 @@ Todos caben en la reserva de contingencia ($2,175 = 8.7 h). Ninguno cambia el co
 | Aprobó | [Dueño] · Fecha: [ ] |
 | Registro | issue `SC-01` en el tablero y versión nueva en `flujo/VERSIONES.md` |
 
+### CI-01: correcciones sin editar el estado (aprobado)
+
+| Campo | Contenido |
+|---|---|
+| Folio | CI-01 (cambio interno, no lo pidió el cliente) |
+| Fecha | 2026-12-03 |
+| Solicitante | Consultor, a partir del riesgo R5 y R6 detectado el 2 dic (`5-riesgos.md`, Seguimiento) |
+| Descripción | Carpeta `flujo/entrada/correcciones/` para corregir datos fiscales, facturar un pedido después de la venta, reasignar o descartar pagos, aceptar diferencias y cancelar y regenerar solicitudes de CFDI |
+| Justificación | Sin esto, un RFC mal escrito o un pago sin pedido solo se arreglaba editando `estado/` a mano, lo que rompe la trazabilidad (RNF-04) |
+| Impacto en alcance | Nuevo RF-15 (Should) y paquete 4.4 en la EDT |
+| Impacto en tiempo | +3.2 h estimadas (PERT 2 / 3 / 5); no mueve la entrega, 4.4 no está en la ruta crítica |
+| Impacto en costo | 3.2 h × $250 = $800 de la reserva de contingencia; quedan $1,375. El precio al cliente no cambia |
+| Impacto en riesgos | Bajan R5 y R6: ya tienen respuesta sin intervención en `estado/` |
+| Impacto en operación | $0 |
+| Decisión | Aprobado por el consultor el 3 dic |
+| Registro | `flujo/VERSIONES.md` versión 1.4, pruebas 14 a 18 |
+
 ## Registro de cambios
 
 | Folio | Fecha | Cambio | Decisión | Horas | Versión del flujo |
 |---|---|---|---|---:|---|
-| CI-01 | 2026-12-03 | Mejora interna: correcciones desde `flujo/entrada/correcciones/` (datos fiscales, facturar después, reasignar o descartar pagos, aceptar diferencias, cancelar y regenerar solicitudes). Nuevo RF-15 y 5 pruebas. | Aprobado por el equipo; no cambia costo para el cliente ni la fecha de entrega | [anota tus horas reales] | 1.4 |
+| CI-01 | 2026-12-03 | Correcciones desde `flujo/entrada/correcciones/` (RF-15, paquete 4.4, pruebas 14 a 18) | Aprobado; $800 de la reserva, sin cambio de precio ni de fecha | 3.2 estimadas · [reales] | 1.4 |
 | SC-01 | 2026-12-04 | [ ] | [ ] | [ ] | [ ] |

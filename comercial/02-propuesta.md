@@ -36,7 +36,7 @@ Una automatización que corre sola en la nube, sin que nadie tenga que presionar
 - Configuración con su catálogo, sus existencias y las comisiones reales de cada canal.
 - Los tres procesos funcionando en la nube, con avisos automáticos a cada responsable.
 - Bitácora de cada movimiento de inventario y de cada solicitud de factura.
-- 12 pruebas automáticas y una prueba de aceptación con datos que su equipo elija.
+- 18 pruebas automáticas y una prueba de aceptación con datos que su equipo elija.
 - Capacitación de 1 hora para el dueño, el almacén y el contador.
 - Manual de uso y documentación técnica.
 - 30 días de garantía después de la aceptación.

@@ -80,7 +80,7 @@ El flujo redondea solo al final (sobre el valor exacto), por eso da 41.06; la di
 | Indicador | Meta (acta) | Cómo se mide | Resultado |
 |---|---|---|---|
 | **Latencia de sincronización** | < 30 min | hora del commit del archivo vs. commit `proceso1:` | [min, de la corrida de aceptación] |
-| **Pagos conciliados** | 100 % revisados cada día a las 07:00 | `salida/reportes/conciliacion/AAAA-MM-DD.md` | 100 % de pedidos revisados; los que no cuadran salen listados con su motivo |
+| **Pagos conciliados** | 100 % revisados cada día (programado 07:00) | `salida/reportes/conciliacion/AAAA-MM-DD.md` | 100 % de pedidos revisados en cada corrida; los que no cuadran salen listados con su motivo. La hora real del cron varió por R3 |
 | **Ventas facturables con solicitud** | 100 % de las que traen datos completos | `estado/cfdi.csv` vs. `estado/cfdi_pendientes.csv` | 100 % en datos de prueba (T-1003 queda pendiente por RFC inválido, como debe) |
 | **Diferencias en rentabilidad** | 0 | prueba 11 | 0 |
 | **Costo mensual de operación** | ≤ $600 MXN | `3-cronograma.md` | $0 |
@@ -115,7 +115,8 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Las comisiones y el colchón quedaron en archivos de configuración | Un cambio del cliente se vuelve configuración y no código | Igual; también movería los alias de columnas a `config/` |
 | Las pruebas automáticas usan valores calculados a mano | Detectan cualquier cambio que rompa una regla de negocio antes de subirlo | Igual; agregaría una prueba por cada riesgo activado |
 | Cada proceso escribe sus propios archivos | Evita choques de commits entre workflows | Igual |
-| El cron de GitHub puede retrasarse | Usar push como disparador principal y cron solo de respaldo | Igual |
+| El cron de GitHub se retrasó horas del 3 al 7 dic (R3) | Usar push como disparador principal y cron solo de respaldo fue lo que mantuvo la latencia bajo 30 min | Distinto: para horarios exactos agregaría un disparador externo desde el inicio |
+| Un RFC mal escrito o un pago sin pedido no tenían forma de corregirse sin editar el estado | Toda corrección debe entrar como dato, igual que las ventas, para no romper la trazabilidad | Distinto: incluir las correcciones (RF-15) en la línea base desde el acta |
 | Los canales quedaron 100 % en configuración antes de la Revisión 2 | El cambio más probable del cliente (tercer canal) se resolvió sin tocar código y con una prueba que ya existía | Igual: anticipar el cambio probable y dejarlo probado |
 | [lección del cambio real que pidió el cliente el 4 dic] | [ ] | [ ] |
 | [lección del riesgo que activó el docente] | [ ] | [ ] |
@@ -125,7 +126,7 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Campo | Contenido |
 |---|---|
 | Proyecto | Automatización de inventario, facturación y rentabilidad multicanal |
-| Cliente | Comercializadora (tienda en línea + marketplace) |
+| Cliente | Comercializadora Tres Mercados (tienda en línea + marketplace) |
 | Consultora | Flujo Claro Consultores |
 | Consultor | Jesus Medellin |
 | Fecha de la prueba | 7 de diciembre de 2026 |
