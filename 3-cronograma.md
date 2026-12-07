@@ -2,40 +2,40 @@
 
 ## PERT
 
-Tiempos en horas. TE = (O + 4M + P) / 6. ES/EF = inicio y fin más tempranos; LS/LF = más tardíos (horas acumuladas de trabajo).
+Tiempos en horas. Esperada = (O + 4M + P) / 6. ES y EF son el inicio y el fin más tempranos; LS y LF, los más tardíos (horas acumuladas). Holgura = LS − ES; los paquetes con holgura 0 forman la ruta crítica.
 
-| ID | Actividad | Predecesoras | O | M | P | TE | ES | EF | LS | LF | Holgura |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1.1 | Acta e interesados | — | 2 | 3 | 5 | 3.2 | 0 | 3.2 | 0.0 | 3.2 | 0.0 **crítica** |
-| 1.2 | Requisitos MoSCoW y EDT | 1.1 | 2 | 3 | 5 | 3.2 | 3.2 | 6.4 | 3.2 | 6.4 | 0.0 **crítica** |
-| 1.3 | PERT, Gantt y presupuestos | 1.2 | 3 | 4 | 6 | 4.2 | 6.4 | 10.6 | 40.9 | 45.1 | 34.5 |
-| 2.1 | Comparación de herramientas y arquitectura | 1.2 | 3 | 4 | 7 | 4.3 | 6.4 | 10.7 | 6.4 | 10.7 | 0.0 **crítica** |
-| 2.2 | Modelo de datos y formatos de entrada | 2.1 | 2 | 3 | 5 | 3.2 | 10.7 | 13.9 | 10.7 | 13.9 | 0.0 **crítica** |
-| 3.1 | P1: lectura y normalización de archivos | 2.2 | 4 | 6 | 9 | 6.2 | 13.9 | 20.1 | 13.9 | 20.1 | 0.0 **crítica** |
-| 3.2 | P1: inventario único, bitácora y publicación | 3.1 | 4 | 6 | 10 | 6.3 | 20.1 | 26.4 | 20.1 | 26.4 | 0.0 **crítica** |
-| 3.3 | P1: disparador en la nube y guardado | 3.2 | 2 | 4 | 8 | 4.3 | 26.4 | 30.7 | 35.6 | 39.9 | 9.2 |
-| 3.4 | P1: avisos al almacén | 3.3 | 2 | 3 | 5 | 3.2 | 30.7 | 33.9 | 39.9 | 43.1 | 9.2 |
-| 1.4 | Registro de riesgos | 1.3 | 2 | 3 | 4 | 3.0 | 10.6 | 13.6 | 45.1 | 48.1 | 34.5 |
-| 4.1 | P2: registro de pagos y conciliación | 3.2 | 4 | 6 | 9 | 6.2 | 26.4 | 32.6 | 26.4 | 32.6 | 0.0 **crítica** |
-| 4.2 | P2: solicitudes de CFDI y notas de crédito | 4.1 | 5 | 7 | 11 | 7.3 | 32.6 | 39.9 | 32.6 | 39.9 | 0.0 **crítica** |
-| 4.3 | P2: reporte diario y cierre de mes | 4.2 | 2 | 3 | 5 | 3.2 | 39.9 | 43.1 | 39.9 | 43.1 | 0.0 **crítica** |
-| 5.1 | P3: cálculo de rentabilidad | 4.1 | 4 | 6 | 9 | 6.2 | 32.6 | 38.8 | 33.7 | 39.9 | 1.1 |
-| 5.2 | P3: reporte semanal y alertas al dueño | 5.1 | 2 | 3 | 5 | 3.2 | 38.8 | 42.0 | 39.9 | 43.1 | 1.1 |
-| 1.5 | Valor ganado y solicitud de cambio | 1.4, 3.4 | 2 | 3 | 5 | 3.2 | 33.9 | 37.1 | 48.1 | 51.3 | 14.2 |
-| 6.1 | Datos de prueba y pruebas automáticas | 3.4, 4.3, 5.2 | 4 | 6 | 9 | 6.2 | 43.1 | 49.3 | 43.1 | 49.3 | 0.0 **crítica** |
-| 6.2 | Documentación del flujo y versiones | 6.1 | 2 | 3 | 4 | 3.0 | 49.3 | 52.3 | 49.3 | 52.3 | 0.0 **crítica** |
-| 6.3 | Video de 3 minutos | 6.2 | 2 | 3 | 5 | 3.2 | 52.3 | 55.5 | 52.3 | 55.5 | 0.0 **crítica** |
-| 1.6 | Pruebas, indicadores, ROI y acta de aceptación | 6.1, 1.5 | 3 | 4 | 6 | 4.2 | 49.3 | 53.5 | 51.3 | 55.5 | 2.0 |
+| Paquete | Actividad | O (h) | M (h) | P (h) | Esperada (h) | Depende de | ES | EF | LS | LF | Holgura | ¿Ruta crítica? |
+|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|
+| 1.1 | Acta e interesados | 2 | 3 | 5 | 3.2 | — | 0 | 3.2 | 0.0 | 3.2 | 0.0 | **Sí** |
+| 1.2 | Requisitos MoSCoW y EDT | 2 | 3 | 5 | 3.2 | 1.1 | 3.2 | 6.4 | 3.2 | 6.4 | 0.0 | **Sí** |
+| 1.3 | PERT, Gantt y presupuestos | 3 | 4 | 6 | 4.2 | 1.2 | 6.4 | 10.6 | 40.9 | 45.1 | 34.5 | No |
+| 2.1 | Comparación de herramientas y arquitectura | 3 | 4 | 7 | 4.3 | 1.2 | 6.4 | 10.7 | 6.4 | 10.7 | 0.0 | **Sí** |
+| 2.2 | Modelo de datos y formatos de entrada | 2 | 3 | 5 | 3.2 | 2.1 | 10.7 | 13.9 | 10.7 | 13.9 | 0.0 | **Sí** |
+| 3.1 | P1: lectura y normalización de archivos | 4 | 6 | 9 | 6.2 | 2.2 | 13.9 | 20.1 | 13.9 | 20.1 | 0.0 | **Sí** |
+| 3.2 | P1: inventario único, bitácora y publicación | 4 | 6 | 10 | 6.3 | 3.1 | 20.1 | 26.4 | 20.1 | 26.4 | 0.0 | **Sí** |
+| 3.3 | P1: disparador en la nube y guardado | 2 | 4 | 8 | 4.3 | 3.2 | 26.4 | 30.7 | 35.6 | 39.9 | 9.2 | No |
+| 3.4 | P1: avisos al almacén | 2 | 3 | 5 | 3.2 | 3.3 | 30.7 | 33.9 | 39.9 | 43.1 | 9.2 | No |
+| 1.4 | Registro de riesgos | 2 | 3 | 4 | 3.0 | 1.3 | 10.6 | 13.6 | 45.1 | 48.1 | 34.5 | No |
+| 4.1 | P2: registro de pagos y conciliación | 4 | 6 | 9 | 6.2 | 3.2 | 26.4 | 32.6 | 26.4 | 32.6 | 0.0 | **Sí** |
+| 4.2 | P2: solicitudes de CFDI y notas de crédito | 5 | 7 | 11 | 7.3 | 4.1 | 32.6 | 39.9 | 32.6 | 39.9 | 0.0 | **Sí** |
+| 4.3 | P2: reporte diario y cierre de mes | 2 | 3 | 5 | 3.2 | 4.2 | 39.9 | 43.1 | 39.9 | 43.1 | 0.0 | **Sí** |
+| 5.1 | P3: cálculo de rentabilidad | 4 | 6 | 9 | 6.2 | 4.1 | 32.6 | 38.8 | 33.7 | 39.9 | 1.1 | No |
+| 5.2 | P3: reporte semanal y alertas al dueño | 2 | 3 | 5 | 3.2 | 5.1 | 38.8 | 42.0 | 39.9 | 43.1 | 1.1 | No |
+| 1.5 | Valor ganado y solicitud de cambio | 2 | 3 | 5 | 3.2 | 1.4, 3.4 | 33.9 | 37.1 | 48.1 | 51.3 | 14.2 | No |
+| 6.1 | Datos de prueba y pruebas automáticas | 4 | 6 | 9 | 6.2 | 3.4, 4.3, 5.2 | 43.1 | 49.3 | 43.1 | 49.3 | 0.0 | **Sí** |
+| 6.2 | Documentación del flujo y versiones | 2 | 3 | 4 | 3.0 | 6.1 | 49.3 | 52.3 | 49.3 | 52.3 | 0.0 | **Sí** |
+| 6.3 | Video de 3 minutos | 2 | 3 | 5 | 3.2 | 6.2 | 52.3 | 55.5 | 52.3 | 55.5 | 0.0 | **Sí** |
+| 1.6 | Pruebas, indicadores, ROI y acta de aceptación | 3 | 4 | 6 | 4.2 | 6.1, 1.5 | 49.3 | 53.5 | 51.3 | 55.5 | 2.0 | No |
 
-**Esfuerzo total:** 87.0 h (suma de TE; son las mismas horas de la EDT en `2-alcance.md`). **Duración de la ruta crítica:** 55.5 h, con desviación estándar de 2.4 h.
+**Esfuerzo total:** 87.0 h (suma de la columna Esperada; son las mismas horas de la EDT en `2-alcance.md`). **Duración de la ruta crítica:** 55.5 h, con desviación estándar de 2.4 h.
 
 ### Paquete agregado por un cambio aprobado
 
 No forma parte de la línea base (87.0 h). Se estimó con el mismo método y se paga con la reserva de contingencia (ver `6-control.md`, CI-01).
 
-| ID | Actividad | Predecesoras | O | M | P | TE | Cuándo |
-|---|---|---|---:|---:|---:|---:|---|
-| 4.4 | P2: correcciones desde `flujo/entrada/correcciones/` (RF-15) | 4.2 | 2 | 3 | 5 | 3.2 | 3 dic |
+| Paquete | Actividad | O (h) | M (h) | P (h) | Esperada (h) | Depende de | ¿Ruta crítica? | Cuándo |
+|---|---|---:|---:|---:|---:|---|---|---|
+| 4.4 | P2: correcciones desde `flujo/entrada/correcciones/` (RF-13) | 2 | 3 | 5 | 3.2 | 4.2 | No (no mueve la entrega) | 3 dic |
 
 ## Ruta crítica
 

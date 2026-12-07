@@ -11,7 +11,45 @@ Tres procesos encadenados que corren solos en **GitHub Actions** con **Python 3.
 
 También corren solos por horario: el proceso 1 cada 30 min, el proceso 2 diario a las 07:00 y el proceso 3 los lunes a las 08:00 (hora del centro de México). En `ejemplos/` hay dos lotes de datos de prueba listos para subir.
 
-## Arquitectura
+## Diagrama del flujo
+
+```mermaid
+flowchart TD
+    subgraph S1["Proceso 1 · Inventario"]
+        T1(["Disparo: archivo nuevo en flujo/entrada/ (push) o cada 30 min"]) --> A1["Leer ventas de cada canal, devoluciones y ajustes"]
+        A1 --> Q1{"¿Archivo ya procesado?"}
+        Q1 -- Sí --> A2["Ignorarlo y anotarlo como duplicado"]
+        Q1 -- No --> Q2{"¿Columnas y SKU válidos?"}
+        Q2 -- No --> A3["Mover a entrada/rechazados/"]
+        A3 --> V1[["Almacén: datos rechazados"]]
+        Q2 -- Sí --> A4["Descontar del inventario único y anotar en la bitácora"]
+        A4 --> Q3{"¿Stock bajo, agotado o vendido de más?"}
+        Q3 -- Sí --> V2[["Almacén: stock bajo, agotado o sobreventa"]]
+        A4 --> A5["Existencias por canal; marketplace con colchón si es de alta rotación"]
+    end
+    A4 -- "pedidos, líneas y devoluciones en estado/" --> T2
+    subgraph S2["Proceso 2 · Pagos y CFDI"]
+        T2(["Disparo: en cadena después del 1 o diario 07:00"]) --> B1["Registrar pagos nuevos y aplicar correcciones"]
+        B1 --> B2["Esperado = total cobrado − comisión del canal"]
+        B2 --> Q4{"¿Lo pagado coincide con lo esperado (± $1)?"}
+        Q4 -- No --> B3["Pedido con diferencia o sin pago"]
+        Q4 -- Sí --> Q5{"¿Pidió factura y sus datos fiscales son válidos?"}
+        Q5 -- No --> B4["Pendiente con su motivo"]
+        Q5 -- Sí --> B5["Solicitud de CFDI 4.0"]
+        B5 --> Q6{"¿Hubo devolución parcial después de facturar?"}
+        Q6 -- Sí --> B6["Solicitud de nota de crédito"]
+        B3 & B4 & B5 & B6 --> V3[["Contador: reporte diario; fin de mes: ventas sin solicitud"]]
+    end
+    B2 -- "conciliación y CFDI en estado/" --> T3
+    subgraph S3["Proceso 3 · Rentabilidad"]
+        T3(["Disparo: en cadena después del 2 o lunes 08:00"]) --> C1["Ganancia = ingreso − comisión + envío neto − costo, por producto y canal"]
+        C1 --> V4[["Dueño: reporte semanal"]]
+        C1 --> Q7{"¿Margen en el marketplace menor a 10 %?"}
+        Q7 -- Sí --> V5[["Dueño: producto que deja de ser rentable"]]
+    end
+```
+
+## Arquitectura (archivos y avisos)
 
 ```mermaid
 flowchart LR

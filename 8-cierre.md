@@ -1,31 +1,29 @@
 # 8. Calidad y cierre
 
-## Pruebas
+## Pruebas por requisito
 
-### Pruebas automáticas
+Cada requisito de `2-alcance.md` se prueba con su criterio «se cumple si…». Las pruebas automáticas están en `flujo/pruebas/test_flujo.py` y corren en el workflow **Pruebas** cada vez que cambia el código. (R) = restricción del proyecto.
 
-Corren en el workflow **Pruebas** cada vez que cambia el código (`python -m unittest discover -s flujo/pruebas -v`). Cada una arma una carpeta limpia, sube archivos y corre los procesos igual que en la nube.
-
-| # | Prueba | Requisito | Resultado esperado | Estado |
-|---|---|---|---|---|
-| 1 | `test_descuenta_ventas_de_los_dos_canales` | RF-01, RF-02, RF-03 | AUD-001 queda en 37 (40 − 2 tienda − 1 marketplace); fila duplicada no cuenta | ✅ |
-| 2 | `test_rechaza_sku_inexistente_y_archivo_mal_formado` | RF-06 | SKU XYZ-999 rechazado; archivo sin columnas va a `rechazados/` | ✅ |
-| 3 | `test_es_idempotente` | RF-05 | el mismo archivo con otro nombre no vuelve a descontar | ✅ |
-| 4 | `test_colchon_solo_en_alta_rotacion_y_alerta_de_sobreventa` | RF-03, RF-04 | CAR-003 (25 ventas en 7 días): tienda 35, marketplace 33; LAM-007 agotado y aviso de sobreventa | ✅ |
-| 5 | `test_devolucion_mayor_a_lo_vendido_se_rechaza` | RF-06, RF-07 | no se aplica; queda en rechazos | ✅ |
-| 6 | `test_concilia_con_comision_de_cada_canal` | RF-08 | T-1001 espera $1,508.26; M-5001 espera $949.95; T-1002 con diferencia | ✅ |
-| 7 | `test_solicitud_cfdi_solo_con_datos_validos` | RF-09 | solicitudes para T-1001 y M-5001; T-1003 pendiente por RFC | ✅ |
-| 8 | `test_nota_de_credito_por_devolucion_parcial_ya_facturada` | RF-10 | notas de $599.00 y $249.00, sin duplicarse al correr otra vez | ✅ |
-| 9 | `test_devolucion_antes_de_facturar_sale_neta` | RF-09, RF-07 | la solicitud sale por 2 cables, total $1,475.00 | ✅ |
-| 10 | `test_cierre_de_mes_avisa_al_contador` | RF-11 | el 30 de noviembre se manda la lista al contador | ✅ |
-| 11 | `test_muestra_calculada_a_mano` | RF-12, RNF-05 | 0 diferencias contra la muestra de abajo | ✅ |
-| 12 | `test_marca_productos_no_rentables_en_marketplace` | RF-13 | CAB-004 vendido a $49 con guía de $80 aparece en la alerta | ✅ |
-| 13 | `test_tercer_canal_solo_con_configuracion` | RF-14 | un canal nuevo en `canales.csv` descuenta inventario, se concilia con su comisión (12 % + $15) y aparece en rentabilidad | ✅ |
-| 14 | `test_reasigna_y_descarta_pagos_y_acepta_diferencia` | RF-15 | T-1002 queda conciliado con su motivo; PAS-0099 descartado; reasignar a un pedido inexistente se rechaza sin tocar nada | ✅ |
-| 15 | `test_corrige_rfc_y_crea_la_factura_pendiente` | RF-15, RF-09 | con el RFC corregido sale la solicitud de T-1003 y no quedan pendientes | ✅ |
-| 16 | `test_factura_de_un_pedido_que_no_la_pidio` | RF-15 | T-1002 obtiene su solicitud; M-5002 espera su pago; un RFC inválido se rechaza | ✅ |
-| 17 | `test_cancela_y_vuelve_a_generar_con_otro_rfc` | RF-15, RF-10 | la solicitud vieja queda cancelada y la nueva la sustituye (relación 04) | ✅ |
-| 18 | `test_cancelar_sola_espera_los_datos_nuevos` | RF-15 | cancelar sin datos nuevos deja el pedido pendiente hasta que llegan | ✅ |
+| Prueba | Requisito | Datos de entrada | Esperado | Obtenido | Pasa | Cómo se prueba |
+|---|---|---|---|---|---|---|
+| P1 | RF-01 | lote 1 (tienda JSON + marketplace CSV) | T-1001 a T-1003 y M-5001 a M-5003 registrados | los 6 pedidos registrados | Sí | `test_descuenta_ventas_de_los_dos_canales` |
+| P2 | RF-02 | lote 1, y el mismo archivo con otro nombre | AUD-001 queda en 37; FUN-005 no descuenta doble; el archivo repetido no cambia nada | 37; sin doble descuento; archivo marcado como duplicado | Sí | `test_descuenta_ventas_…`, `test_es_idempotente` |
+| P3 | RF-03 | 25 ventas de CAR-003 en 7 días | tienda 35, marketplace 33 (colchón de 2) | 35 y 33 | Sí | `test_colchon_solo_en_alta_rotacion_y_alerta_de_sobreventa` |
+| P4 | RF-04 | venta de LAM-007 mayor a la existencia | agotado en los 2 canales y aviso de sobreventa | agotado y aviso creado | Sí | misma prueba que P3 |
+| P5 | RF-05 | SKU XYZ-999, archivo sin columnas y devolución mayor a lo vendido | los 3 rechazados sin tocar el inventario | rechazados; inventario sin cambio | Sí | `test_rechaza_sku_inexistente_y_archivo_mal_formado`, `test_devolucion_mayor_a_lo_vendido_se_rechaza` |
+| P6 | RF-06 (R) | lote 2: devuelve 1 de 2 CAR-003 de M-5001 | 1 pieza regresa al inventario | regresa 1 pieza (CAR-003 de 58 a 59) | Sí | `estado/movimientos.csv`, fila «devolucion» de M-5001 |
+| P7 | RF-07 (R) | lote 1: pedidos y pagos | T-1001 espera $1,508.26; M-5001 $949.95; T-1002 diferencia −$3.64 | $1,508.26; $949.95; −$3.64 | Sí | `test_concilia_con_comision_de_cada_canal` |
+| P8 | RF-08 | lote 1 con datos fiscales | solicitudes de T-1001 ($1,564.00) y M-5001; T-1003 pendiente por RFC | igual | Sí | `test_solicitud_cfdi_solo_con_datos_validos` |
+| P9 | RF-09 (R) | lote 1 y después lote 2; se corre 2 veces | notas de crédito de $599.00 y $249.00, sin repetirse | 2 notas, $599.00 y $249.00 | Sí | `test_nota_de_credito_por_devolucion_parcial_ya_facturada` |
+| P10 | RF-10 | corrida del 30 de noviembre | aviso de cierre de mes al contador | aviso creado | Sí | `test_cierre_de_mes_avisa_al_contador` |
+| P11 | RF-11 (R) | M-5001 con devolución de 1 cargador | ganancia de CAR-003 en marketplace $41.06 (muestra a mano) | $41.06 | Sí | `test_muestra_calculada_a_mano` |
+| P12 | RF-12 | CAB-004 a $49 con guía de $80 | sale en la alerta de no rentables | sale en la alerta | Sí | `test_marca_productos_no_rentables_en_marketplace` |
+| P13 | RF-13 | correcciones para T-1003, T-1002, PAS-0099 y cancelar SOL-I-000001 | sale la solicitud de T-1003, T-1002 conciliado con motivo, PAS-0099 descartado, la solicitud nueva sustituye a la cancelada | igual; 5 pruebas | Sí | pruebas 14 a 18 de `test_flujo.py` |
+| P14 | RF-14 | fila nueva en `canales.csv` con 12 % + $15 | el canal descuenta inventario, se concilia y sale en rentabilidad | igual | Sí | `test_tercer_canal_solo_con_configuracion` |
+| P15 | RNF-01 | lote 1 subido desde la web de GitHub | la cadena 1 → 2 → 3 termina sin corridas manuales | terminó sola ([corrida](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/46909194248)) | Sí | Actions |
+| P16 | RNF-02 | volumen de ~40 pedidos al día | ≤ $600 al mes | $0 | Sí | `3-cronograma.md` |
+| P17 | RNF-03 | `movimientos.csv` y `cfdi.csv` del repo | 100 % con archivo de origen | 13 de 13 y 4 de 4 | Sí | revisión de los CSV |
+| P18 | RNF-04 | 18 pruebas automáticas | todas pasan | 18 de 18 ([corrida](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/47146501718)) | Sí | workflow `Pruebas` |
 
 ### Muestra calculada a mano (rentabilidad)
 
@@ -75,16 +73,18 @@ El flujo redondea solo al final (sobre el valor exacto), por eso da 41.06; la di
 - [ ] Revisar Issues: avisos de almacén, contador y dueño.
 - [ ] Copiar las ligas en la tabla de corridas de arriba y llenar el acta de aceptación.
 
-## Indicadores
+## Indicadores antes y después
 
-| Indicador | Meta (acta) | Cómo se mide | Resultado |
+«Antes» es cómo trabaja hoy el cliente, a mano (supuestos del cliente, datos inventados). «Después» es lo medido con el flujo.
+
+| Indicador | Antes | Después | Cómo se midió |
 |---|---|---|---|
-| **Latencia de sincronización** | < 30 min | hora del commit del archivo vs. commit `proceso1:` | [min, de la corrida de aceptación] |
-| **Pagos conciliados** | 100 % revisados cada día (programado 07:00) | `salida/reportes/conciliacion/AAAA-MM-DD.md` | 100 % de pedidos revisados en cada corrida; los que no cuadran salen listados con su motivo. La hora real del cron varió por R3 |
-| **Ventas facturables con solicitud** | 100 % de las que traen datos completos | `estado/cfdi.csv` vs. `estado/cfdi_pendientes.csv` | 100 % en datos de prueba (T-1003 queda pendiente por RFC inválido, como debe) |
-| **Diferencias en rentabilidad** | 0 | prueba 11 | 0 |
-| **Costo mensual de operación** | ≤ $600 MXN | `3-cronograma.md` | $0 |
-| **Sobreventas en datos de prueba** | 0 | avisos `sobreventa` | 0 en los lotes 1 y 2 |
+| Tiempo por operación: de la venta a las existencias del otro canal | hasta 1 día (el almacén actualiza una vez al día) | 38 s la cadena completa | [corrida del lote 2](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/46912802106) |
+| Errores: pedidos con pago que no cuadra sin detectar | se revisan a mano, sin lista | 0: el 100 % sale en el reporte con su motivo (T-1002, PAS-0099) | `salida/reportes/conciliacion/` |
+| Almacén: sobreventas | sin control (supuesto: varias al mes) | 0 en los lotes 1 y 2; la única venta sin existencia generó aviso | avisos `sobreventa` |
+| Contador: ventas facturables sin solicitud al cierre | se arman a mano, 1.5 h al día | 0 con datos completos; la que falla (T-1003) sale con su motivo | `estado/cfdi_pendientes.csv` |
+| Dueño: horas para saber la ganancia real por producto y canal | 3 h por semana en hoja de cálculo | 0 h: el reporte llega solo | `salida/reportes/rentabilidad/` |
+| Costo mensual de operar | $0 en servicios, pero 76 h de trabajo manual al mes | $0 en servicios | `3-cronograma.md` |
 
 ## Retorno de la inversión (ROI)
 
@@ -109,16 +109,14 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 
 ## Lecciones aprendidas
 
-| Qué pasó | Lección | Qué haría igual o distinto |
+| Qué pasó | Por qué | Qué haría distinto |
 |---|---|---|
-| Se construyó el producto antes que los documentos con holgura | Atacar la ruta crítica primero dejó margen para el cambio del cliente y el riesgo del docente | Igual |
-| Las comisiones y el colchón quedaron en archivos de configuración | Un cambio del cliente se vuelve configuración y no código | Igual; también movería los alias de columnas a `config/` |
-| Las pruebas automáticas usan valores calculados a mano | Detectan cualquier cambio que rompa una regla de negocio antes de subirlo | Igual; agregaría una prueba por cada riesgo activado |
-| Cada proceso escribe sus propios archivos | Evita choques de commits entre workflows | Igual |
-| El cron de GitHub se retrasó horas del 3 al 7 dic (R3) | Usar push como disparador principal y cron solo de respaldo fue lo que mantuvo la latencia bajo 30 min | Distinto: para horarios exactos agregaría un disparador externo desde el inicio |
-| Un RFC mal escrito o un pago sin pedido no tenían forma de corregirse sin editar el estado | Toda corrección debe entrar como dato, igual que las ventas, para no romper la trazabilidad | Distinto: incluir las correcciones (RF-15) en la línea base desde el acta |
-| Los canales quedaron 100 % en configuración antes de la Revisión 2 | El cambio más probable del cliente (tercer canal) se resolvió sin tocar código y con una prueba que ya existía | Igual: anticipar el cambio probable y dejarlo probado |
-| [lección del cambio real que pidió el cliente el 4 dic] | [ ] | [ ] |
+| **Estimé mal:** no planeé cómo corregir datos mal capturados (RFC, pago sin pedido) y hubo que agregar el paquete 4.4 (3.2 h) | en el acta supuse que los datos fiscales siempre llegan bien con el pedido | incluir las correcciones en el alcance desde el principio |
+| **Riesgo que no vi venir con su peso real:** el horario de GitHub se atrasó horas (R3) | le puse probabilidad 3 y pasó todos los días | darle probabilidad 5 y no prometer horas exactas en el acta sin un disparador externo |
+| **Estimé mal:** agregué un sistema web que el acta dejaba fuera y lo tuve que quitar | me salí del alcance sin revisar el acta | revisar cada idea nueva contra «Fuera del alcance» antes de hacerla |
+| Hacer primero la ruta crítica (los 3 procesos) | dio margen para el cambio del cliente y el riesgo del docente | igual |
+| Dejar las comisiones y el colchón en `flujo/config/` | un cambio del cliente es configuración, no código | igual |
+| [lección del cambio que pidió el cliente el 4 dic] | [ ] | [ ] |
 | [lección del riesgo que activó el docente] | [ ] | [ ] |
 
 ## Acta de aceptación
@@ -130,13 +128,16 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Consultora | Flujo Claro Consultores |
 | Consultor | Jesus Medellin |
 | Fecha de la prueba | 7 de diciembre de 2026 |
-| Entregables | Repositorio `gestion-proyecto-3`: documentos 1 a 8, flujo en `/flujo`, tablero y video |
+
+**Lo entregado:** repositorio `gestion-proyecto-3` con los documentos 1 a 8, el flujo en `/flujo` (código, configuración, diagrama y versiones), los 4 workflows en Actions, 18 pruebas automáticas y el video de 3 minutos.
+
+**Lo pendiente:** timbrado del CFDI ante el SAT y conexión a cuentas reales (fuera del alcance desde el acta). [agrega lo que quede pendiente después de la prueba]
 
 | Criterio de aceptación (del acta de constitución) | Cumple | Evidencia |
 |---|---|---|
-| El flujo corre solo en la nube con datos no vistos | [Sí / No] | [liga a la corrida] |
-| Inventario único sin sobreventas y sincronizado < 30 min | [Sí / No] | `salida/canales/` |
-| Conciliación al 100 % y solicitudes de CFDI y nota de crédito | [Sí / No] | `salida/cfdi/` |
+| El flujo corre solo en la nube con datos que no se habían visto | [Sí / No] | [liga a la corrida con los datos del docente] |
+| Inventario único sin sobreventas y sincronizado en menos de 30 min | [Sí / No] | `salida/canales/` y hora de la corrida |
+| Conciliación al 100 % con la comisión de cada canal y solicitudes de CFDI y nota de crédito | [Sí / No] | `salida/cfdi/` |
 | Reporte de rentabilidad con comisión por canal y devoluciones parciales | [Sí / No] | `salida/reportes/rentabilidad/` |
 | Costo de operación ≤ $600 MXN al mes | Sí | `3-cronograma.md` |
 
@@ -146,5 +147,5 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 
 | Firma | Nombre | Fecha |
 |---|---|---|
-| Cliente (dueño) | | |
+| Cliente (docente) | | |
 | Consultor | Jesus Medellin | |

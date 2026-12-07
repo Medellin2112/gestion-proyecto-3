@@ -22,34 +22,21 @@
 - **SPI** = EV / PV (≥ 1: adelantado). **CPI** = EV / AC (≥ 1: bajo presupuesto).
 - **EAC** = BAC / CPI. **ETC** = EAC − AC. **VAC** = BAC − EAC.
 
-## Corte 1: martes 1 de diciembre, fin del día
+## Valor ganado por revisión
 
-Paquetes terminados: 1.1, 1.2, 1.3, 2.1, 2.2, 3.1, 3.2, y además adelantados del plan 3.3, 3.4, 1.4, 4.1, 4.2, 4.3, 5.1, 5.2, 6.1 y 6.2 (los tres procesos y sus pruebas quedaron listos el mismo día).
+VG = horas Esperadas de los paquetes terminados (issue cerrado) × $250. CR = horas reales anotadas en los issues × $250. Los paquetes terminados salen de los issues cerrados y de los commits del repositorio.
 
-| Indicador | Valor |
-|---|---:|
-| PV | 30.6 h = $7,650 |
-| EV | 76.4 h = $19,100 |
-| AC | **[suma de horas reales del tablero]** h |
-| SPI = EV / PV | **2.50** (muy adelantado) |
-| CPI = EV / AC | **[EV ÷ AC]** |
-| EAC = BAC / CPI | **[ ]** |
+| Fecha | VP (valor planeado) | VG (valor ganado) | CR (costo real) | SPI = VG / VP | CPI = VG / CR | Qué hacemos |
+|---|---|---|---|---:|---:|---|
+| Revisión 1 · 2 dic | 41.1 h = $10,275 | 76.4 h = $19,100 | [ ] h | 1.86 | [ ] | Vamos adelantados porque se hizo primero la ruta crítica (los 3 procesos). Usar el tiempo que sobra en la gestión (1.5, 1.6) y en el video (6.3) |
+| Revisión 2 · 4 dic | 67.2 h = $16,800 | 79.6 h = $19,900 | [ ] h | 1.18 | [ ] | Seguimos adelantados. Responder la solicitud del cliente (SC-01) con la reserva; el cambio CI-01 ya gastó $800 de ella |
+| Entrega · 7 dic | 87.0 h = $21,750 | [79.6 h + 3.2 h si se registró SC-01 + 4.2 h tras la aceptación] | [ ] h | [ ] | [ ] | [ ] |
 
-> Para llenar AC: en el tablero suma la columna **Horas reales** de todos los issues al cierre del día. Con ese número completa CPI y EAC. Ejemplo: si AC = 20 h, CPI = 76.4 / 20 = 3.82 y EAC = 87 / 3.82 = 22.8 h.
+Paquetes terminados en cada corte:
+- **Revisión 1:** todos menos 1.5, 1.6 y 6.3 (los 3 procesos y sus pruebas quedaron el 1 de diciembre).
+- **Revisión 2:** se suma 6.3 (video, subido el 2 de diciembre). Faltan 1.5 (solicitud SC-01) y 1.6 (aceptación del 7 de diciembre). El paquete 4.4 del cambio CI-01 no suma al VG porque no está en la línea base: se controla contra la reserva.
 
-**Interpretación:** el proyecto va adelantado porque se priorizó el producto (ruta crítica) antes que los documentos con holgura. Lo que queda (1.5, 1.6, 6.3) no está en riesgo; la reserva de contingencia se guarda para el cambio del cliente de la Revisión 2 y el riesgo que active el docente.
-
-## Corte 2: viernes 4 de diciembre (Revisión 2)
-
-Paquetes terminados según el repositorio: todos menos 1.5 (falta registrar la solicitud SC-01 del cliente) y 1.6 (la aceptación es el 7 dic). El video (6.3) se subió el 2 dic. El paquete 4.4 del cambio CI-01 no suma al EV porque no está en la línea base: se controla contra la reserva.
-
-| Indicador | Valor |
-|---|---:|
-| PV | 67.2 h = $16,800 |
-| EV | 87.0 − 3.2 − 4.2 = **79.6 h = $19,900** |
-| AC | **[suma de horas reales del tablero]** h |
-| SPI = EV / PV | **1.18** (adelantado) |
-| CPI = EV / AC | **[EV ÷ AC]** |
+> Para llenar CR: suma el campo **Horas reales** de los issues cerrados hasta esa fecha. Ejemplo: si en la Revisión 2 llevas 30 h reales, CPI = 79.6 / 30 = 2.65.
 
 ## Respuestas preparadas para los cambios más probables
 
@@ -78,11 +65,13 @@ Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de esto
 | Solicitante | Dueño de la comercializadora |
 | Descripción | [cambio pedido por el cliente; ejemplo: vender también en un segundo marketplace con comisión de 12 % + $15 por pedido] |
 | Justificación | [ejemplo: el dueño quiere probar un canal con menor comisión] |
-| Impacto en alcance | [ejemplo: nueva fila en `config/canales.csv` y carpeta `flujo/entrada/marketplace2/`; RF-14 pasa de Could a Must] |
+| Impacto en alcance | [ejemplo: nueva fila en `config/canales.csv` y carpeta `flujo/entrada/marketplace2/`; RF-14 pasa de Podría a Debe] |
 | Impacto en tiempo | [ejemplo: +2 h (configuración, 1 prueba nueva, documentación)] |
 | Impacto en costo | [ejemplo: +2 h × $250 = $500, se cubre con la reserva de contingencia de $2,175] |
 | Impacto en riesgos | [ejemplo: R2 sube porque llega un formato nuevo] |
-| Impacto en operación | [ejemplo: $0, el volumen sigue en el plan gratuito] |
+| Impacto en costo de operación | [ejemplo: $0, el volumen sigue en el plan gratuito] |
+| Alternativas | [ejemplo: 1) agregarlo ya por configuración; 2) dejarlo para una fase 2; 3) no hacerlo] |
+| Recomendación | [ejemplo: opción 1, porque cuesta 2 h y ya está probado] |
 | Decisión | [Aprobada / Rechazada / Diferida] |
 | Aprobó | [Dueño] · Fecha: [ ] |
 | Registro | issue `SC-01` en el tablero y versión nueva en `flujo/VERSIONES.md` |
@@ -95,18 +84,21 @@ Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de esto
 | Fecha | 2026-12-03 |
 | Solicitante | Consultor, a partir del riesgo R5 y R6 detectado el 2 dic (`5-riesgos.md`, Seguimiento) |
 | Descripción | Carpeta `flujo/entrada/correcciones/` para corregir datos fiscales, facturar un pedido después de la venta, reasignar o descartar pagos, aceptar diferencias y cancelar y regenerar solicitudes de CFDI |
-| Justificación | Sin esto, un RFC mal escrito o un pago sin pedido solo se arreglaba editando `estado/` a mano, lo que rompe la trazabilidad (RNF-04) |
-| Impacto en alcance | Nuevo RF-15 (Should) y paquete 4.4 en la EDT |
+| Justificación | Sin esto, un RFC mal escrito o un pago sin pedido solo se arreglaba editando `estado/` a mano, lo que rompe la trazabilidad (RNF-03) |
+| Impacto en alcance | Nuevo RF-13 (Debería) y paquete 4.4 en la EDT |
 | Impacto en tiempo | +3.2 h estimadas (PERT 2 / 3 / 5); no mueve la entrega, 4.4 no está en la ruta crítica |
 | Impacto en costo | 3.2 h × $250 = $800 de la reserva de contingencia; quedan $1,375. El precio al cliente no cambia |
 | Impacto en riesgos | Bajan R5 y R6: ya tienen respuesta sin intervención en `estado/` |
-| Impacto en operación | $0 |
+| Impacto en costo de operación | $0 |
+| Alternativas | 1) seguir editando `estado/` a mano; 2) pedir al cliente que vuelva a mandar el pedido completo; 3) carpeta de correcciones |
+| Recomendación | Opción 3: es la única que deja registro de cada corrección y no requiere tocar el estado |
 | Decisión | Aprobado por el consultor el 3 dic |
 | Registro | `flujo/VERSIONES.md` versión 1.4, pruebas 14 a 18 |
+| Se actualizó | EDT (paquete 4.4 en `2-alcance.md`), cronograma (`3-cronograma.md`, paquete agregado y Gantt) y presupuesto (reserva de $2,175 a $1,375) |
 
 ## Registro de cambios
 
 | Folio | Fecha | Cambio | Decisión | Horas | Versión del flujo |
 |---|---|---|---|---:|---|
-| CI-01 | 2026-12-03 | Correcciones desde `flujo/entrada/correcciones/` (RF-15, paquete 4.4, pruebas 14 a 18) | Aprobado; $800 de la reserva, sin cambio de precio ni de fecha | 3.2 estimadas · [reales] | 1.4 |
+| CI-01 | 2026-12-03 | Correcciones desde `flujo/entrada/correcciones/` (RF-13, paquete 4.4, pruebas 14 a 18) | Aprobado; $800 de la reserva, sin cambio de precio ni de fecha | 3.2 estimadas · [reales] | 1.4 |
 | SC-01 | 2026-12-04 | [ ] | [ ] | [ ] | [ ] |

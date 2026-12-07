@@ -1,36 +1,38 @@
-# 2. Alcance: requisitos y EDT
+# 2. Alcance
 
-## Requisitos funcionales (MoSCoW)
+## Requisitos funcionales
 
-| ID | Requisito | Proceso | MoSCoW | Cómo se prueba |
+Prioridad MoSCoW: **Debe**, **Debería**, **Podría**, **No esta vez**. Las dos restricciones del proyecto (comisión distinta por canal y devoluciones parciales) son requisitos **Debe** y están marcadas con (R).
+
+Los valores de «se cumple si…» salen de los datos de prueba de `flujo/ejemplos/` (lote 1 y lote 2). Cada uno se comprueba en `8-cierre.md`.
+
+| ID | Requisito | Prioridad | Se cumple si… | Paquete de la EDT |
 |---|---|---|---|---|
-| RF-01 | Leer las ventas de la tienda en línea (JSON o CSV) y del marketplace (CSV) que llegan a `flujo/entrada/`. | 1 | **Must** | `test_descuenta_ventas_de_los_dos_canales` |
-| RF-02 | Mantener un **inventario único**: cada venta de cualquier canal descuenta del mismo inventario y queda en una bitácora de movimientos. | 1 | **Must** | `estado/movimientos.csv` |
-| RF-03 | Generar las existencias a publicar en el otro canal en **menos de 30 min** desde que llega la venta, con colchón en el marketplace para productos de alta rotación. | 1 | **Must** | `test_colchon_solo_en_alta_rotacion...` |
-| RF-04 | Marcar **agotado** en los dos canales cuando la existencia llega a 0 y avisar de stock bajo y sobreventas al almacén. | 1 | **Must** | aviso `sobreventa` en la bitácora |
-| RF-05 | No procesar dos veces el mismo archivo ni la misma línea de pedido (idempotencia). | 1 | **Must** | `test_es_idempotente` |
-| RF-06 | Rechazar y avisar archivos con formato inválido, SKU inexistente o devoluciones mayores a lo vendido, sin aplicarlos a medias. | 1 | **Should** | `test_rechaza_...`, `test_devolucion_mayor...` |
-| RF-07 | Registrar una **devolución parcial** por línea de pedido: regresa la pieza al inventario. | 1 | **Must** | `estado/devoluciones.csv` |
-| RF-08 | Conciliar cada día (programado a las 07:00, y en cadena cada vez que llegan datos) el 100 % de los pagos contra pedidos, considerando la **comisión distinta de cada canal**. | 2 | **Must** | `test_concilia_con_comision_de_cada_canal` |
-| RF-09 | Generar la **solicitud de CFDI 4.0** para cada pedido conciliado que pidió factura y trae datos fiscales válidos; listar los pendientes con su motivo. | 2 | **Must** | `test_solicitud_cfdi_solo_con_datos_validos` |
-| RF-10 | Generar la **solicitud de nota de crédito** por cada devolución parcial de un pedido ya facturado, sin duplicarla. | 2 | **Must** | `test_nota_de_credito_por_devolucion_parcial...` |
-| RF-11 | El último día del mes, enviar al contador la lista de ventas facturables sin solicitud. | 2 | **Should** | `test_cierre_de_mes_avisa_al_contador` |
-| RF-12 | Cada lunes (programado a las 08:00, y en cadena cada vez que llegan datos), calcular la **ganancia real por producto y canal** con comisiones, envíos y devoluciones parciales en la semana en que ocurren. | 3 | **Must** | `test_muestra_calculada_a_mano` |
-| RF-13 | Señalar al dueño los productos que dejan de ser rentables en el marketplace (margen < 10 %) comparados con la tienda. | 3 | **Should** | `test_marca_productos_no_rentables...` |
-| RF-14 | Agregar un canal nuevo solo con configuración (`config/canales.csv`), sin cambiar código. | Todos | **Could** | revisión de código |
-| RF-15 | **Corregir sin tocar el estado a mano:** desde un archivo en `flujo/entrada/correcciones/`, corregir datos fiscales, facturar un pedido después de la venta, reasignar o descartar pagos, aceptar diferencias y cancelar y regenerar solicitudes de CFDI, dejando cada corrección registrada. Entró el 3 dic por el cambio CI-01 (`6-control.md`), paquete 4.4. | 2 | **Should** | pruebas 14 a 18 (`test_reasigna_y_descarta_pagos...`, `test_corrige_rfc...`, `test_cancela_y_vuelve...`) |
-| — | Timbrar el CFDI ante el SAT, conectarse a cuentas reales, páginas o paneles web. | — | **Won't** (esta versión) | fuera del alcance del acta |
+| RF-01 | Leer las ventas de la tienda en línea (JSON o CSV) y del marketplace (CSV) que llegan a `flujo/entrada/`. | Debe | con el lote 1 se registran los pedidos T-1001 a T-1003 de la tienda y M-5001 a M-5003 del marketplace; la línea de M-5004 con un SKU que no existe se rechaza (RF-05) | 3.1 |
+| RF-02 | Mantener un inventario único: cada venta de cualquier canal descuenta del mismo inventario una sola vez y queda en la bitácora. | Debe | AUD-001 baja de 40 a 37 (2 en la tienda y 1 en el marketplace), la fila repetida de FUN-005 no descuenta dos veces y subir el mismo archivo con otro nombre no cambia nada | 3.2 |
+| RF-03 | Publicar las existencias para el otro canal en menos de 30 min, con un colchón de 2 piezas en el marketplace solo para productos de alta rotación. | Debe | el archivo de existencias se actualiza en menos de 30 min desde el commit del archivo de ventas, y CAR-003 (25 ventas en 7 días) queda en 35 para la tienda y 33 para el marketplace | 3.2, 3.3 |
+| RF-04 | Marcar agotado en los dos canales cuando la existencia llega a 0 y avisar al almacén de stock bajo y sobreventas. | Debe | LAM-007 sale agotado en los dos archivos de existencias y se abre el aviso de sobreventa para el almacén | 3.4 |
+| RF-05 | Rechazar archivos con formato inválido, SKU que no existe o devoluciones mayores a lo vendido, sin aplicarlos a medias. | Debería | el SKU XYZ-999 y una devolución mayor a lo vendido quedan en `rechazos.csv`, un archivo sin columnas va a `entrada/rechazados/` y el inventario no cambia | 3.1 |
+| RF-06 | (R) Registrar una devolución parcial por línea de pedido: la pieza regresa al inventario. | Debe | la devolución de 1 de los 2 cargadores CAR-003 del pedido M-5001 regresa 1 pieza al inventario | 3.2 |
+| RF-07 | (R) Conciliar cada día los pagos contra los pedidos con la comisión de cada canal. | Debe | se espera $1,508.26 de T-1001 (tienda: 3.6 % + $3) y $949.95 de M-5001 (marketplace: 15 % + $25), y T-1002 sale con diferencia de −$3.64 | 4.1 |
+| RF-08 | Generar la solicitud de CFDI 4.0 de cada pedido conciliado que pidió factura y tiene datos fiscales válidos; los demás quedan listados con su motivo. | Debe | salen las solicitudes de T-1001 ($1,564.00) y M-5001, y T-1003 queda pendiente por RFC inválido | 4.2 |
+| RF-09 | (R) Generar la solicitud de nota de crédito por cada devolución parcial de un pedido ya facturado, sin repetirla. | Debe | salen notas de crédito de $599.00 (T-1001) y $249.00 (M-5001) y al correr otra vez siguen siendo 2 | 4.2 |
+| RF-10 | El último día del mes, mandar al contador la lista de ventas facturables sin solicitud. | Debería | el 30 de noviembre se abre el aviso de cierre de mes para el contador con la lista | 4.3 |
+| RF-11 | (R) Cada lunes, calcular la ganancia real por producto y canal con comisiones, envíos y devoluciones parciales en la semana en que ocurren. | Debe | CAR-003 en el marketplace da $41.06, igual que el cálculo a mano de `8-cierre.md` | 5.1 |
+| RF-12 | Avisar al dueño qué productos dejan de ser rentables en el marketplace (margen menor a 10 %). | Debería | CAB-004 vendido a $49 con guía de $80 aparece en la alerta del dueño | 5.2 |
+| RF-13 | Corregir datos ya cargados con un archivo en `flujo/entrada/correcciones/` (datos fiscales, pagos, diferencias, cancelar solicitudes), sin editar `estado/` a mano. Entró por el cambio CI-01. | Debería | con el RFC corregido de T-1003 sale su solicitud, el pago PAS-0099 descartado deja de salir como pago sin pedido y cada corrección queda en `correcciones.csv` | 4.4 |
+| RF-14 | Agregar un canal de venta solo con configuración, sin cambiar código. | Podría | con una fila nueva en `canales.csv` (12 % + $15) el canal nuevo descuenta inventario, se concilia y sale en el reporte de rentabilidad | 2.2 |
+
+**No esta vez:** timbrar el CFDI ante el SAT, conectarse a cuentas reales del banco o del marketplace, y cualquier página o panel web (ver «Fuera del alcance» en `1-acta.md`).
 
 ## Requisitos no funcionales
 
-| ID | Requisito | Meta | Cómo se mide |
-|---|---|---|---|
-| RNF-01 | **Autonomía:** corre en la nube sin que nadie escriba ni presione nada. | 0 pasos manuales después de subir el archivo | historial de Actions |
-| RNF-02 | **Costo de operación** | ≤ $600 MXN al mes (meta: $0) | ver `3-cronograma.md` |
-| RNF-03 | **Latencia del proceso 1** | < 30 min de que llega el archivo a que se publican existencias (meta: < 5 min con push) | hora del commit de entrada vs. hora del commit `proceso1:` |
-| RNF-04 | **Trazabilidad:** todo cambio de inventario y toda solicitud se puede rastrear al archivo de origen. | 100 % de movimientos con archivo de origen | `estado/movimientos.csv`, columna `archivo` |
-| RNF-05 | **Exactitud:** 0 diferencias contra el cálculo manual de muestra. | 0 diferencias | pruebas automáticas |
-| RNF-06 | **Sin HTML ni páginas web**; datos 100 % inventados. | cumple | revisión del repo |
+| ID | Requisito | Prioridad | Se cumple si… | Paquete de la EDT |
+|---|---|---|---|---|
+| RNF-01 | Autonomía: los 3 procesos corren en la nube sin que nadie escriba ni presione nada. | Debe | en Actions, desde el commit del archivo hasta el final del proceso 3, no hay ninguna corrida manual | 3.3 |
+| RNF-02 | Costo de operación dentro del presupuesto del cliente. | Debe | el costo mensual calculado en `3-cronograma.md` es menor o igual a $600 MXN | 2.1 |
+| RNF-03 | Trazabilidad: cada movimiento de inventario y cada solicitud de CFDI dice de qué archivo salió. | Debe | el 100 % de las filas de `movimientos.csv` y `cfdi.csv` tienen la columna `archivo` llena | 3.2, 4.2 |
+| RNF-04 | Exactitud: el flujo da lo mismo que el cálculo a mano. | Debe | las pruebas automáticas pasan y la muestra a mano tiene 0 diferencias | 6.1 |
 
 ## EDT (estructura de desglose del trabajo)
 
@@ -73,7 +75,7 @@ flowchart TD
 | Paquete | Entregable | Criterio de terminado |
 |---|---|---|
 | 1.1 | `1-acta.md` | objetivos medibles, matriz de interesados, conflicto resuelto |
-| 1.2 | `2-alcance.md` | 14 RF de la línea base (+ RF-15 por el cambio CI-01), 6 RNF, EDT ≤ 8 h por paquete |
+| 1.2 | `2-alcance.md` | 14 RF y 4 RNF con criterio «se cumple si…», EDT ≤ 8 h por paquete |
 | 1.3 | `3-cronograma.md` | PERT, ruta crítica, Gantt, presupuestos con fuente |
 | 1.4 | `5-riesgos.md` | ≥ 8 riesgos, top 4 con respuesta |
 | 1.5 | `6-control.md` | SPI, CPI y solicitud de cambio |
@@ -82,7 +84,7 @@ flowchart TD
 | 2.2 | `flujo/config/`, `flujo/README.md` | formatos de entrada y salida documentados |
 | 3.1–3.4 | `flujo/src/proceso1_inventario.py`, workflow del proceso 1 | pruebas del proceso 1 en verde y corrida en Actions |
 | 4.1–4.3 | `flujo/src/proceso2_pagos_cfdi.py`, workflow del proceso 2 | pruebas del proceso 2 en verde |
-| 4.4 | `flujo/src/correcciones.py`, carpeta `flujo/entrada/correcciones/` | pruebas 14 a 18 en verde (cambio CI-01) |
+| 4.4 | `flujo/src/correcciones.py`, carpeta `flujo/entrada/correcciones/` | RF-13 pasa sus pruebas (cambio CI-01) |
 | 5.1–5.2 | `flujo/src/proceso3_rentabilidad.py`, workflow del proceso 3 | 0 diferencias contra la muestra manual |
 | 6.1 | `flujo/pruebas/`, `flujo/ejemplos/` | 18 pruebas en verde en Actions |
 | 6.2 | `flujo/README.md`, `flujo/VERSIONES.md` | versión anotada por cambio |
