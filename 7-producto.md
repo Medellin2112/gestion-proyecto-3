@@ -1,4 +1,7 @@
-# 7. Producto
+# Misión 7. Producto
+
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.4 · 7 de diciembre de 2026 · flujo versión 1.4 (`flujo/VERSIONES.md`)
 
 **Entregable:** los 3 procesos corriendo solos en la nube y un video de 3 minutos.
 

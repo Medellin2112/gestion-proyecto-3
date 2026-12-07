@@ -1,6 +1,9 @@
-# 8. Calidad y cierre
+# Misión 8. Calidad y cierre
 
-## Pruebas por requisito
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.2 · 7 de diciembre de 2026
+
+## 1. Pruebas por requisito
 
 Cada requisito de `2-alcance.md` se prueba con su criterio «se cumple si…». Las pruebas automáticas están en `flujo/pruebas/test_flujo.py` y corren en el workflow **Pruebas** cada vez que cambia el código. (R) = restricción del proyecto.
 
@@ -73,7 +76,7 @@ El flujo redondea solo al final (sobre el valor exacto), por eso da 41.06; la di
 - [ ] Revisar Issues: avisos de almacén, contador y dueño.
 - [ ] Copiar las ligas en la tabla de corridas de arriba y llenar el acta de aceptación.
 
-## Indicadores antes y después
+## 2. Indicadores antes y después
 
 «Antes» es cómo trabaja hoy el cliente, a mano (supuestos del cliente, datos inventados). «Después» es lo medido con el flujo.
 
@@ -86,7 +89,7 @@ El flujo redondea solo al final (sobre el valor exacto), por eso da 41.06; la di
 | Dueño: horas para saber la ganancia real por producto y canal | 3 h por semana en hoja de cálculo | 0 h: el reporte llega solo | `salida/reportes/rentabilidad/` |
 | Costo mensual de operar | $0 en servicios, pero 76 h de trabajo manual al mes | $0 en servicios | `3-cronograma.md` |
 
-## Retorno de la inversión (ROI)
+## 3. Retorno de la inversión (ROI)
 
 Horas de trabajo manual que hoy hace la comercializadora (supuestos del cliente, datos inventados) valuadas a $154.39 por hora ([Jooble](https://mx.jooble.org/salary/desarrollador-python), consultado el 1 dic 2026; se usa la misma fuente como referencia de costo por hora administrativo-técnico):
 
@@ -107,7 +110,7 @@ Horas de trabajo manual que hoy hace la comercializadora (supuestos del cliente,
 
 No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el marketplace, que haría el ROI mayor.
 
-## Lecciones aprendidas
+## 4. Lecciones aprendidas
 
 | Qué pasó | Por qué | Qué haría distinto |
 |---|---|---|
@@ -119,7 +122,7 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | [lección del cambio que pidió el cliente el 4 dic] | [ ] | [ ] |
 | [lección del riesgo que activó el docente] | [ ] | [ ] |
 
-## Acta de aceptación
+## 5. Acta de aceptación
 
 | Campo | Contenido |
 |---|---|
@@ -129,9 +132,15 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Consultor | Jesus Medellin |
 | Fecha de la prueba | 7 de diciembre de 2026 |
 
-**Lo entregado:** repositorio `gestion-proyecto-3` con los documentos 1 a 8, el flujo en `/flujo` (código, configuración, diagrama y versiones), los 4 workflows en Actions, 18 pruebas automáticas y el video de 3 minutos.
+### Lo entregado
 
-**Lo pendiente:** timbrado del CFDI ante el SAT y conexión a cuentas reales (fuera del alcance desde el acta). [agrega lo que quede pendiente después de la prueba]
+ repositorio `gestion-proyecto-3` con los documentos 1 a 8, el flujo en `/flujo` (código, configuración, diagrama y versiones), los 4 workflows en Actions, 18 pruebas automáticas y el video de 3 minutos.
+
+### Lo pendiente
+
+ timbrado del CFDI ante el SAT y conexión a cuentas reales (fuera del alcance desde el acta). [agrega lo que quede pendiente después de la prueba]
+
+### Criterios cumplidos
 
 | Criterio de aceptación (del acta de constitución) | Cumple | Evidencia |
 |---|---|---|
@@ -140,6 +149,8 @@ No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el mar
 | Conciliación al 100 % con la comisión de cada canal y solicitudes de CFDI y nota de crédito | [Sí / No] | `salida/cfdi/` |
 | Reporte de rentabilidad con comisión por canal y devoluciones parciales | [Sí / No] | `salida/reportes/rentabilidad/` |
 | Costo de operación ≤ $600 MXN al mes | Sí | `3-cronograma.md` |
+
+### Resultado de la prueba de aceptación
 
 **Decisión:** [Aceptado / Aceptado con observaciones / Rechazado]
 

@@ -1,6 +1,9 @@
-# 2. Alcance
+# Misión 2. Alcance
 
-## Requisitos funcionales
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.1 · 3 de diciembre de 2026 · línea base con el cambio CI-01 (RF-13, paquete 4.4); cualquier otro cambio pasa por una solicitud en `6-control.md`
+
+## 1. Requisitos funcionales (MoSCoW)
 
 Prioridad MoSCoW: **Debe**, **Debería**, **Podría**, **No esta vez**. Las dos restricciones del proyecto (comisión distinta por canal y devoluciones parciales) son requisitos **Debe** y están marcadas con (R).
 
@@ -25,7 +28,7 @@ Los valores de «se cumple si…» salen de los datos de prueba de `flujo/ejempl
 
 **No esta vez:** timbrar el CFDI ante el SAT, conectarse a cuentas reales del banco o del marketplace, y cualquier página o panel web (ver «Fuera del alcance» en `1-acta.md`).
 
-## Requisitos no funcionales
+## 2. Requisitos no funcionales
 
 | ID | Requisito | Prioridad | Se cumple si… | Paquete de la EDT |
 |---|---|---|---|---|
@@ -34,7 +37,7 @@ Los valores de «se cumple si…» salen de los datos de prueba de `flujo/ejempl
 | RNF-03 | Trazabilidad: cada movimiento de inventario y cada solicitud de CFDI dice de qué archivo salió. | Debe | el 100 % de las filas de `movimientos.csv` y `cfdi.csv` tienen la columna `archivo` llena | 3.2, 4.2 |
 | RNF-04 | Exactitud: el flujo da lo mismo que el cálculo a mano. | Debe | las pruebas automáticas pasan y la muestra a mano tiene 0 diferencias | 6.1 |
 
-## EDT (estructura de desglose del trabajo)
+## 3. EDT (estructura de desglose del trabajo)
 
 Ningún paquete pasa de 8 horas. Las horas de cada paquete son el tiempo esperado TE del PERT de `3-cronograma.md`, y suman las **87.0 h** de la línea base. Cada paquete es un issue del tablero con su estimación. El paquete 4.4 entró después por el cambio CI-01 (ver `6-control.md`) y se paga con la reserva de contingencia, por eso no suma a la línea base.
 
@@ -70,7 +73,7 @@ flowchart TD
     Q --> Q3["6.3 Video de 3 min · 3.2 h"]
 ```
 
-## Diccionario de la EDT (entregable de cada paquete)
+### Diccionario de la EDT
 
 | Paquete | Entregable | Criterio de terminado |
 |---|---|---|
@@ -89,3 +92,10 @@ flowchart TD
 | 6.1 | `flujo/pruebas/`, `flujo/ejemplos/` | 18 pruebas en verde en Actions |
 | 6.2 | `flujo/README.md`, `flujo/VERSIONES.md` | versión anotada por cambio |
 | 6.3 | liga al video en el README | 3 min, muestra la cadena completa |
+
+## 4. Cambios aprobados
+
+| Cambio | Fecha | Qué cambió en el alcance | Detalle |
+|---|---|---|---|
+| CI-01 | 3 dic | Nuevo RF-13 y paquete 4.4 (3.2 h, de la reserva) | `6-control.md` |
+| SC-01 | 4 dic | [lo que pidió el cliente] | `6-control.md` |

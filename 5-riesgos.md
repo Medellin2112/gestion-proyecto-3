@@ -1,4 +1,9 @@
-# 5. Registro de riesgos
+# Misión 5. Riesgos
+
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.2 · 7 de diciembre de 2026
+
+## 1. Registro de riesgos
 
 Escala: probabilidad (P) e impacto (I) de 1 a 5. Exposición = P × I.
 
@@ -19,7 +24,7 @@ Ordenados de mayor a menor exposición (P × I). Categorías: técnico, proveedo
 | R9 | Dos procesos guardan al mismo tiempo → choque de commits y una corrida falla | Técnico | 2 | 3 | 6 | job en rojo en Actions | Evitar: cada proceso escribe sus propios archivos y reintenta el guardado | Jesus Medellin |
 | R8 | Se rebasa el plan gratuito de Actions si el repo pasa a privado → costo extra | Proveedor | 2 | 2 | 4 | uso en Settings → Billing | Aceptar: el repo es público y el uso estimado cabe en lo gratuito | Jesus Medellin |
 
-## Matriz de probabilidad e impacto
+### Matriz de probabilidad e impacto
 
 | P \ I | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -29,7 +34,7 @@ Ordenados de mayor a menor exposición (P × I). Categorías: técnico, proveedo
 | **2** | | R8 | R9 | | |
 | **1** | | | | | |
 
-## Top 4 con respuesta
+## 2. Respuesta de los 4 riesgos más altos
 
 | Riesgo | Estrategia | Respuesta (ya implementada en el flujo) | Plan de contingencia | Riesgo residual | Responsable |
 |---|---|---|---|---|
@@ -38,7 +43,7 @@ Ordenados de mayor a menor exposición (P × I). Categorías: técnico, proveedo
 | **R4 Devolución doble** (15) | Evitar | Huella SHA-256 por archivo, id de devolución único, y rechazo si se devuelven más piezas que las vendidas. La nota de crédito se genera una sola vez por devolución. | Si aun así entra una devolución de más: regresar el inventario con un ajuste en `flujo/entrada/ajustes/` y avisar al contador para que no timbre esa nota de crédito. Nunca se edita `estado/` a mano. | P 1 · I 5 | Jesus Medellin |
 | **R11 Cambio en la Revisión 2** (15) | Aceptar activamente | Comisiones, colchón, margen y canales están en `flujo/config/`: un tercer canal es una fila en `canales.csv` y una carpeta. Se usa la reserva de contingencia (10 %) y el formato de solicitud de cambio de `6-control.md`. | Si el cambio no cabe antes del 7 dic, se negocia como fase 2 (prioridad: Podría). | P 5 · I 2 | Jesus Medellin |
 
-## Plan si el docente activa un riesgo (entre el 4 y el 7 de diciembre)
+### Qué hacer si se activa un riesgo
 
 Qué hacer en cada caso, para responder rápido y dejar evidencia. Cuando ocurra, anota la fila en la tabla de **Seguimiento**.
 
@@ -54,7 +59,7 @@ Qué hacer en cada caso, para responder rápido y dejar evidencia. Cuando ocurra
 | **El cron no corrió o GitHub tardó** | No aparece la corrida programada en Actions | Correrlo a mano: Actions → el proceso → **Run workflow**. El push sigue funcionando como disparador principal. | Liga a la corrida manual |
 | **Falla un workflow** (rojo en Actions) | Correo de GitHub y ✗ en Actions | Abrir el log del paso que falló, corregir y presionar **Re-run jobs**. Los procesos son idempotentes: correr de nuevo no duplica nada. | Liga a la corrida corregida |
 
-## Seguimiento
+## 3. Riesgos que ya ocurrieron
 
 | Fecha | Riesgo | Qué pasó | Respuesta aplicada | Costo en horas |
 |---|---|---|---|---:|
@@ -62,7 +67,7 @@ Qué hacer en cada caso, para responder rápido y dejar evidencia. Cuando ocurra
 | 2026-12-02 | R5, R6 | En el lote 1, T-1003 pide factura con RFC inválido, T-1002 paga $3.64 menos y llega el pago PAS-0099 sin pedido | El proceso 2 los detectó y los listó al contador. Para corregirlos sin editar `estado/` se aprobó el cambio CI-01 (`6-control.md`) | 3.2 (estimadas, de la reserva) |
 | 3 al 7 dic | R3 | El horario de GitHub corrió el proceso 1 solo 11 veces en 4 días y la corrida de las 07:00 llegó 8 h o más tarde ([historial](https://github.com/Medellin2112/gestion-proyecto-3/actions?query=event%3Aschedule)) | Ninguna en el flujo: el push dispara el proceso 1 en 1 a 3 min y encadena el 2 y el 3. Se documentó y se ajustó D2 en `4-herramientas.md` | 0.5 (estimada) |
 
-## Riesgo activado por el docente
+## 4. Riesgo activado por el docente
 
 | Campo | Qué pasó |
 |---|---|

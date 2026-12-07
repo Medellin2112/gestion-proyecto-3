@@ -1,6 +1,9 @@
-# 4. Herramientas y arquitectura
+# Misión 4. Herramientas y arquitectura
 
-## Comparación de 4 herramientas
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.1 · 7 de diciembre de 2026 · versiones exactas tomadas del log de Actions
+
+## 1. Comparación de 4 opciones
 
 Precios y límites consultados el **1 de diciembre de 2026** en las ligas indicadas. Las cifras en USD o EUR se dejan en su moneda original; para convertir se usa el [tipo de cambio FIX de Banxico](https://www.banxico.org.mx/tipcamb/tipCamMIAction.do) del día de la compra.
 
@@ -33,7 +36,7 @@ Criterios mínimos que pide el proyecto. Cada calificación sale de la tabla de 
 
 **Elección: GitHub Actions + Python 3.12.**
 
-## Ficha del stack
+## 2. Ficha del stack
 
 Versiones tomadas del log de la corrida del 6 de diciembre ([proceso 2](https://github.com/Medellin2112/gestion-proyecto-3/actions/runs/47701319251)).
 
@@ -49,7 +52,7 @@ Versiones tomadas del log de la corrida del 6 de diciembre ([proceso 2](https://
 | `unittest` | Librería | la de CPython 3.12.16 | 18 pruebas automáticas en el workflow `Pruebas` | pytest: hay que instalarlo |
 | `GITHUB_TOKEN` | Secreto de la herramienta | lo crea GitHub en cada corrida | permiso para guardar commits, abrir issues y disparar workflows; no hay claves en el código | token personal guardado en secretos: caduca y hay que rotarlo |
 
-## Arquitectura
+## 3. Arquitectura
 
 ```mermaid
 flowchart TB
@@ -76,7 +79,7 @@ flowchart TB
 
 El detalle de entradas, salidas y reglas está en [`flujo/README.md`](flujo/README.md).
 
-## Decisiones de diseño
+## 4. Decisiones de diseño
 
 | # | Qué había que decidir | Opciones | Qué elegí | Consecuencia |
 |---|---|---|---|---|

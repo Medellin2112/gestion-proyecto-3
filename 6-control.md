@@ -1,6 +1,13 @@
-# 6. Control: valor ganado y cambios
+# Misión 6. Control y cambios
 
-## Línea base
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.2 · 7 de diciembre de 2026
+
+## 1. Tablero
+
+El trabajo se organiza en GitHub Projects ([liga al tablero]): un issue por paquete de la EDT, con responsable, estimación (horas Esperadas del PERT), hito (Revisión 1, Revisión 2 o Entrega) y el campo **Horas reales**, que se llena al cerrar el paquete.
+
+## 2. Línea base
 
 - **BAC** (presupuesto al terminar): 87.0 h × $250 = **$21,750 MXN** (ver `3-cronograma.md`).
 - Valor planeado acumulado por día (PV), según el Gantt:
@@ -15,19 +22,20 @@
 | 5 dic | + 5.2, 6.1 | 76.6 | $19,150 |
 | 6 dic | + 6.2, 6.3, 1.6 | 87.0 | $21,750 |
 
-## Cómo se calcula
+### Cómo se calcula
 
-- **EV** (valor ganado) = suma de las horas TE de los paquetes **terminados** (issue en “Hecho”) × $250.
-- **AC** (costo real) = suma del campo **Horas reales** de los issues × $250.
-- **SPI** = EV / PV (≥ 1: adelantado). **CPI** = EV / AC (≥ 1: bajo presupuesto).
-- **EAC** = BAC / CPI. **ETC** = EAC − AC. **VAC** = BAC − EAC.
+- **VG** (valor ganado) = horas Esperadas de los paquetes **terminados** (issue cerrado) × $250. Regla 0/100: un paquete no suma nada hasta que se cierra.
+- **CR** (costo real) = suma del campo **Horas reales** de los issues × $250.
+- **SPI** = VG / VP (≥ 1: adelantado). **CPI** = VG / CR (≥ 1: bajo presupuesto).
+- **EAC** = BAC / CPI. **ETC** = EAC − CR. **VAC** = BAC − EAC.
 
-## Valor ganado por revisión
+## 3. Valor ganado por revisión
 
 VG = horas Esperadas de los paquetes terminados (issue cerrado) × $250. CR = horas reales anotadas en los issues × $250. Los paquetes terminados salen de los issues cerrados y de los commits del repositorio.
 
 | Fecha | VP (valor planeado) | VG (valor ganado) | CR (costo real) | SPI = VG / VP | CPI = VG / CR | Qué hacemos |
 |---|---|---|---|---:|---:|---|
+| Revisión 0 · 30 nov | 6.4 h = $1,600 | [6.4 h si el acta y el alcance quedaron ese día] | [ ] h | [ ] | [ ] | [ ] |
 | Revisión 1 · 2 dic | 41.1 h = $10,275 | 76.4 h = $19,100 | [ ] h | 1.86 | [ ] | Vamos adelantados porque se hizo primero la ruta crítica (los 3 procesos). Usar el tiempo que sobra en la gestión (1.5, 1.6) y en el video (6.3) |
 | Revisión 2 · 4 dic | 67.2 h = $16,800 | 79.6 h = $19,900 | [ ] h | 1.18 | [ ] | Seguimos adelantados. Responder la solicitud del cliente (SC-01) con la reserva; el cambio CI-01 ya gastó $800 de ella |
 | Entrega · 7 dic | 87.0 h = $21,750 | [79.6 h + 3.2 h si se registró SC-01 + 4.2 h tras la aceptación] | [ ] h | [ ] | [ ] | [ ] |
@@ -38,7 +46,9 @@ Paquetes terminados en cada corte:
 
 > Para llenar CR: suma el campo **Horas reales** de los issues cerrados hasta esa fecha. Ejemplo: si en la Revisión 2 llevas 30 h reales, CPI = 79.6 / 30 = 2.65.
 
-## Respuestas preparadas para los cambios más probables
+## 4. Solicitudes de cambio
+
+### Respuestas preparadas para los cambios más probables
 
 Para que el 4 de diciembre la solicitud de cambio se responda en minutos. Cuando el cliente pida el cambio, copia la fila que corresponda a la solicitud SC-01 de abajo.
 
@@ -54,7 +64,7 @@ Para que el 4 de diciembre la solicitud de cambio se responda en minutos. Cuando
 
 Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de estos cambios cabe en ella. Ninguno cambia el costo de operación ($0).
 
-## Solicitud de cambio
+### SC-01: cambio pedido por el cliente
 
 > Se llena el 4 de diciembre con el cambio que pida el cliente. Abajo va el formato, ya ejemplificado con el cambio más probable (tercer canal) para mostrar cómo se evalúa.
 
@@ -96,7 +106,7 @@ Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de esto
 | Registro | `flujo/VERSIONES.md` versión 1.4, pruebas 14 a 18 |
 | Se actualizó | EDT (paquete 4.4 en `2-alcance.md`), cronograma (`3-cronograma.md`, paquete agregado y Gantt) y presupuesto (reserva de $2,175 a $1,375) |
 
-## Registro de cambios
+### Registro de cambios
 
 | Folio | Fecha | Cambio | Decisión | Horas | Versión del flujo |
 |---|---|---|---|---:|---|

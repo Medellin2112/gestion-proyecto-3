@@ -1,6 +1,9 @@
-# 3. Cronograma y costos
+# Misión 3. Cronograma y costos
 
-## PERT
+**Proyecto:** gestion-proyecto-3 · Comercializadora Tres Mercados\
+**Versión:** 1.1 · 3 de diciembre de 2026 · línea base de 87.0 h; el paquete 4.4 se paga con la reserva
+
+## 1. Estimación de tres puntos (PERT)
 
 Tiempos en horas. Esperada = (O + 4M + P) / 6. ES y EF son el inicio y el fin más tempranos; LS y LF, los más tardíos (horas acumuladas). Holgura = LS − ES; los paquetes con holgura 0 forman la ruta crítica.
 
@@ -37,13 +40,13 @@ No forma parte de la línea base (87.0 h). Se estimó con el mismo método y se 
 |---|---|---:|---:|---:|---:|---|---|---|
 | 4.4 | P2: correcciones desde `flujo/entrada/correcciones/` (RF-13) | 2 | 3 | 5 | 3.2 | 4.2 | No (no mueve la entrega) | 3 dic |
 
-## Ruta crítica
+## 2. Ruta crítica
 
 `1.1 → 1.2 → 2.1 → 2.2 → 3.1 → 3.2 → 4.1 → 4.2 → 4.3 → 6.1 → 6.2 → 6.3`
 
 Lectura: el producto (procesos 1 y 2) manda en el calendario; los documentos de gestión 1.3, 1.4 y 1.5 tienen holgura. Como el proyecto lo hace **una sola persona**, las actividades no se traslapan de verdad: el calendario real se mide por las 87 h de esfuerzo, y la ruta crítica dice qué paquetes no pueden retrasarse sin mover la entrega.
 
-## Gantt
+## 3. Calendario (Gantt)
 
 Es la **línea base** (el plan aprobado el 30 de noviembre). El avance real contra este plan se mide en `6-control.md`.
 
@@ -85,7 +88,7 @@ gantt
     Entrega 7:00 a.m.                  :milestone, m3, 2026-12-07, 0d
 ```
 
-## Presupuesto de construcción
+## 4. Presupuesto de construcción
 
 **Tarifa por hora.** Sueldo de referencia de un desarrollador Python en México: **$154.39 por hora** ($26,246 al mes), según [Jooble, “Salario de Desarrollador python en México”](https://mx.jooble.org/salary/desarrollador-python), con estadísticas al 18 de noviembre de 2026, consultado el 1 de diciembre de 2026.
 
@@ -110,7 +113,7 @@ gantt
 
 Uso de la reserva hasta hoy: cambio CI-01, 3.2 h = $800 (`6-control.md`). Quedan **$1,375 (5.5 h)** para el cambio del cliente y el riesgo del docente. El presupuesto total no cambia.
 
-## Presupuesto de operación
+## 5. Presupuesto de operación mensual
 
 Supuesto de volumen: ~40 pedidos al día, archivos de pocos KB.
 
@@ -125,3 +128,11 @@ Supuesto de volumen: ~40 pedidos al día, archivos de pocos KB.
 **Cómo se calculan los minutos:** proceso 1 cada 30 min = 1,440 corridas al mes × ≤ 1 min; más ~90 cadenas de procesos 2 y 3 por archivos nuevos, 30 corridas diarias y 4 semanales ≈ 1,700 min. Aun redondeando cada corrida a 1 minuto completo, queda bajo los ~2,000 min incluidos.
 
 **Holgura contra el límite:** si el volumen creciera 10 veces y el repo fuera privado, el excedente sería del orden de 15,000 min × $0.006 = $90 USD; para ese caso la respuesta es hacer público el repo de datos inventados o bajar el cron a cada hora (el push ya cubre la latencia).
+
+## 6. Cambios aprobados y uso de la reserva
+
+| Cambio | Horas | Costo | Reserva restante |
+|---|---:|---:|---:|
+| Inicio | — | — | $2,175 (8.7 h) |
+| CI-01 · correcciones (paquete 4.4) | 3.2 | $800 | $1,375 (5.5 h) |
+| SC-01 · [cambio del cliente] | [ ] | [ ] | [ ] |
