@@ -24,3 +24,4 @@ Corren solos en GitHub Actions. Para probar: sube un archivo de `flujo/ejemplos/
 | 6. Control y cambios | [6-control.md](6-control.md) |
 | 7. Producto | [7-producto.md](7-producto.md) · [flujo/](flujo/) |
 | 8. Calidad y cierre | [8-cierre.md](8-cierre.md) |
+| Cálculos (PERT, valor ganado, ROI) | [herramientas/](herramientas/) |

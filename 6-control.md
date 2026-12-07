@@ -5,7 +5,9 @@
 
 ## 1. Tablero
 
-El trabajo se organiza en GitHub Projects ([liga al tablero]): un issue por paquete de la EDT, con responsable, estimación (horas Esperadas del PERT), hito (Revisión 1, Revisión 2 o Entrega) y el campo **Horas reales**, que se llena al cerrar el paquete.
+El trabajo se organiza en GitHub Projects ([liga al tablero]): un issue por paquete de la EDT ([issues #22 a #42](https://github.com/Medellin2112/gestion-proyecto-3/issues?q=label%3Apaquete-edt), etiqueta `paquete-edt`), con responsable, estimación (horas Esperadas del PERT), hito (Revisión 1, Revisión 2 o Entrega) y el campo **Horas reales**, que se llena al cerrar el paquete.
+
+Los números de esta misión se recalculan con `python herramientas/valor_ganado.py`, que lee `herramientas/paquetes.csv`. Ahí se anotan las horas reales de cada paquete.
 
 ## 2. Línea base
 

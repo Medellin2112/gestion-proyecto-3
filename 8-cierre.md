@@ -108,6 +108,8 @@ Horas de trabajo manual que hoy hace la comercializadora (supuestos del cliente,
 | **ROI del primer año** = (140,803.68 − 23,925) / 23,925 | **488.5 %** |
 | **Recuperación** = 23,925 / 11,733.64 | **2.0 meses** |
 
+Se recalcula con `python herramientas/roi.py`.
+
 No incluye el ahorro por cancelaciones y malas calificaciones evitadas en el marketplace, que haría el ROI mayor.
 
 ## 4. Lecciones aprendidas

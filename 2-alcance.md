@@ -39,7 +39,7 @@ Los valores de «se cumple si…» salen de los datos de prueba de `flujo/ejempl
 
 ## 3. EDT (estructura de desglose del trabajo)
 
-Ningún paquete pasa de 8 horas. Las horas de cada paquete son el tiempo esperado TE del PERT de `3-cronograma.md`, y suman las **87.0 h** de la línea base. Cada paquete es un issue del tablero con su estimación. El paquete 4.4 entró después por el cambio CI-01 (ver `6-control.md`) y se paga con la reserva de contingencia, por eso no suma a la línea base.
+Ningún paquete pasa de 8 horas. Las horas de cada paquete son el tiempo esperado TE del PERT de `3-cronograma.md`, y suman las **87.0 h** de la línea base. Cada paquete es un issue del tablero con su estimación (#22 a #42, etiqueta `paquete-edt`). El paquete 4.4 entró después por el cambio CI-01 (ver `6-control.md`) y se paga con la reserva de contingencia, por eso no suma a la línea base.
 
 ```mermaid
 flowchart TD
