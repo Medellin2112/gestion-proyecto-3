@@ -1,10 +1,32 @@
 """Calcula la tabla PERT, la ruta crítica y la línea base de 3-cronograma.md.
 
+Lee herramientas/horas.csv, la única fuente de horas del proyecto: O, M, P,
+dependencias, fin planeado, día en que se terminó cada paquete, horas reales
+y su issue. valor_ganado.py y roi.py usan las funciones de este archivo.
+
 Uso: python herramientas/pert.py
 """
+import csv
 import math
+from pathlib import Path
 
-from comun import TARIFA, leer
+TARIFA = 250  # MXN por hora, ver 3-cronograma.md sección 4
+ARCHIVO = Path(__file__).with_name("horas.csv")
+
+
+def esperada(p):
+    """Tiempo esperado PERT redondeado a 1 decimal, como en las tablas."""
+    return round((float(p["o"]) + 4 * float(p["m"]) + float(p["p"])) / 6, 1)
+
+
+def leer():
+    with ARCHIVO.open(encoding="utf-8") as f:
+        paquetes = list(csv.DictReader(f))
+    for p in paquetes:
+        p["te"] = esperada(p)
+        p["deps"] = p["depende_de"].split()
+        p["base"] = p["linea_base"] == "si"
+    return paquetes
 
 
 def calcular(paquetes):

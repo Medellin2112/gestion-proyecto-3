@@ -2,7 +2,7 @@
 
 Uso: python herramientas/roi.py
 """
-from comun import TARIFA, leer
+from pert import TARIFA, leer
 
 COSTO_HORA_MANUAL = 154.39  # Jooble, consultado el 1 dic 2026 (ver 3-cronograma.md)
 OPERACION_MENSUAL = 0  # 3-cronograma.md sección 5

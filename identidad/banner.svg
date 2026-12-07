@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Flujo Claro Consultores para Comercializadora Tres Mercados">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#fondo)"/>
+  <g transform="translate(80,90)">
+    <rect width="140" height="140" rx="32" fill="#ffffff"/>
+    <g transform="translate(10,10)">
+      <path d="M22 38 C48 38, 52 60, 78 60 L98 60" stroke="#0f766e" stroke-width="9" fill="none" stroke-linecap="round" transform="translate(0,0) scale(1.0)"/>
+      <path d="M22 60 L98 60" stroke="#14b8a6" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M22 82 C48 82, 52 60, 78 60" stroke="#0f766e" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M88 48 L102 60 L88 72" stroke="#0f766e" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="260" y="140" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="4" fill="#99f6e4">FLUJO CLARO CONSULTORES</text>
+  <text x="258" y="200" font-family="Montserrat, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" fill="#ffffff">Inventario, pagos y rentabilidad</text>
+  <text x="260" y="244" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#e2e8f0">para Comercializadora Tres Mercados · tienda en línea y marketplace</text>
+  <g transform="translate(1100,90)">
+    <circle cx="70" cy="70" r="70" fill="#f59e0b"/>
+    <path d="M40 60 L100 60 L94 98 L46 98 Z" fill="#ffffff"/>
+    <path d="M54 60 C54 40, 86 40, 86 60" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <circle cx="58" cy="78" r="6" fill="#1e3a8a"/>
+    <circle cx="70" cy="78" r="6" fill="#f59e0b"/>
+    <circle cx="82" cy="78" r="6" fill="#1e3a8a"/>
+  </g>
+</svg>

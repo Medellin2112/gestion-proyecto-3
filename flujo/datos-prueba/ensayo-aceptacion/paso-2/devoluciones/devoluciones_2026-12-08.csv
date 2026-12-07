@@ -1,0 +1,2 @@
+id_devolucion,canal,id_pedido,sku,cantidad,fecha,motivo
+DEV-201,marketplace,M-6001,AUD-001,1,2026-12-08 10:00,Llegó con la caja dañada

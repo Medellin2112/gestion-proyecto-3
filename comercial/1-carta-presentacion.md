@@ -1,4 +1,4 @@
-![Flujo Claro Consultores](imagen/logo-flujo-claro.png)
+![Flujo Claro Consultores](../identidad/logo-flujo-claro.png)
 
 Ciudad de México, a 2 de diciembre de 2026
 

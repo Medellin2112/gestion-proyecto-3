@@ -4,7 +4,7 @@ name: "Pruebas"
 on:
   push:
     branches: [main]
-    paths: ["flujo/src/**", "flujo/pruebas/**", "flujo/ejemplos/**"]
+    paths: ["flujo/src/**", "flujo/pruebas/**", "flujo/datos-prueba/**"]
   pull_request:
   workflow_dispatch:
 

@@ -30,7 +30,7 @@ Tiempos en horas. Esperada = (O + 4M + P) / 6. ES y EF son el inicio y el fin m�
 | 6.3 | Video de 3 minutos | 2 | 3 | 5 | 3.2 | 6.2 | 52.3 | 55.5 | 52.3 | 55.5 | 0.0 | **Sí** |
 | 1.6 | Pruebas, indicadores, ROI y acta de aceptación | 3 | 4 | 6 | 4.2 | 6.1, 1.5 | 49.3 | 53.5 | 51.3 | 55.5 | 2.0 | No |
 
-La tabla se genera con `python herramientas/pert.py` a partir de `herramientas/paquetes.csv`.
+La tabla se genera con `python herramientas/pert.py` a partir de `herramientas/horas.csv`.
 
 **Esfuerzo total:** 87.0 h (suma de la columna Esperada; son las mismas horas de la EDT en `2-alcance.md`). **Duración de la ruta crítica:** 55.5 h, con desviación estándar de 2.4 h.
 

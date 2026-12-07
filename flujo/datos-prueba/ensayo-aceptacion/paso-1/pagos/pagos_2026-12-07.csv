@@ -1,0 +1,4 @@
+id_pago,fecha,canal,id_pedido,monto,metodo
+PAS-2001,2026-12-07 09:21,tienda,T-2001,1106.27,tarjeta
+PAS-2002,2026-12-07 10:06,tienda,T-2002,1680.27,tarjeta
+LIQ-0601,2026-12-07 13:30,marketplace,M-6001,1078.30,liquidacion

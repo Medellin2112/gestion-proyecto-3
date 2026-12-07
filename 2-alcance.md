@@ -7,7 +7,7 @@
 
 Prioridad MoSCoW: **Debe**, **Debería**, **Podría**, **No esta vez**. Las dos restricciones del proyecto (comisión distinta por canal y devoluciones parciales) son requisitos **Debe** y están marcadas con (R).
 
-Los valores de «se cumple si…» salen de los datos de prueba de `flujo/ejemplos/` (lote 1 y lote 2). Cada uno se comprueba en `8-cierre.md`.
+Los valores de «se cumple si…» salen de los datos de prueba de `flujo/datos-prueba/` (lote 1 y lote 2). Cada uno se comprueba en `8-cierre.md`.
 
 | ID | Requisito | Prioridad | Se cumple si… | Paquete de la EDT |
 |---|---|---|---|---|
@@ -89,8 +89,8 @@ flowchart TD
 | 4.1–4.3 | `flujo/src/proceso2_pagos_cfdi.py`, workflow del proceso 2 | pruebas del proceso 2 en verde |
 | 4.4 | `flujo/src/correcciones.py`, carpeta `flujo/entrada/correcciones/` | RF-13 pasa sus pruebas (cambio CI-01) |
 | 5.1–5.2 | `flujo/src/proceso3_rentabilidad.py`, workflow del proceso 3 | 0 diferencias contra la muestra manual |
-| 6.1 | `flujo/pruebas/`, `flujo/ejemplos/` | 18 pruebas en verde en Actions |
-| 6.2 | `flujo/README.md`, `flujo/VERSIONES.md` | versión anotada por cambio |
+| 6.1 | `flujo/pruebas/`, `flujo/datos-prueba/` | 18 pruebas en verde en Actions |
+| 6.2 | `flujo/README.md`, `flujo/versiones.md` | versión anotada por cambio |
 | 6.3 | liga al video en el README | 3 min, muestra la cadena completa |
 
 ## 4. Cambios aprobados

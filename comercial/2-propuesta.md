@@ -1,6 +1,6 @@
 # Propuesta comercial
 
-![Flujo Claro Consultores](imagen/logo-flujo-claro.png)
+![Flujo Claro Consultores](../identidad/logo-flujo-claro.png)
 
 **Para:** Ricardo Fuentes Arellano, Director General, Comercializadora Tres Mercados, S.A. de C.V.
 **De:** Jesus Medellin, Flujo Claro Consultores

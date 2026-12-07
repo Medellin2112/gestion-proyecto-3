@@ -36,7 +36,7 @@ class Base(unittest.TestCase):
         shutil.rmtree(self.dir)
 
     def lote(self, nombre):
-        shutil.copytree(FLUJO / "ejemplos" / nombre, self.dir / "entrada", dirs_exist_ok=True)
+        shutil.copytree(FLUJO / "datos-prueba" / nombre, self.dir / "entrada", dirs_exist_ok=True)
 
     def archivo(self, carpeta, nombre, texto):
         (self.dir / "entrada" / carpeta / nombre).write_text(texto, encoding="utf-8")

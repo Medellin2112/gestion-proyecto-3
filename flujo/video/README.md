@@ -28,7 +28,7 @@ Lee el texto de la tercera columna mientras corre el video. Puedes grabar la voz
 ## Si prefieres grabarlo en vivo
 
 1. Abre el repo en el navegador y empieza a grabar la pantalla (Windows: `Win + Alt + R`, o la Xbox Game Bar).
-2. Sube un archivo de `flujo/ejemplos/lote-2/marketplace/` a `flujo/entrada/marketplace/`.
+2. Sube un archivo de `flujo/datos-prueba/lote-2/marketplace/` a `flujo/entrada/marketplace/`.
 3. Muestra la pestaña **Actions** mientras corren los 3 procesos.
 4. Abre `flujo/salida/canales/existencias_marketplace.csv`, el reporte de conciliación del día, una nota de crédito en `flujo/salida/cfdi/notas_credito/` y `flujo/salida/reportes/rentabilidad/ultimo.md`.
 5. Termina en **Issues** y con los números del resultado: menos de 1 minuto, 0 pasos manuales, $0 al mes, ROI de 488 %.

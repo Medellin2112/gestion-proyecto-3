@@ -1,4 +1,6 @@
-# Imagen del negocio: consultora y cliente
+# Identidad visual
+
+![Banner del proyecto](banner.png)
 
 > Documento académico. Las empresas, personas, RFC y cifras son **ficticios**.
 
@@ -6,7 +8,7 @@
 
 ## La consultora: Flujo Claro Consultores
 
-![Logo de Flujo Claro Consultores](imagen/logo-flujo-claro.png)
+![Logo de Flujo Claro Consultores](logo-flujo-claro.png)
 
 | Campo | Contenido |
 |---|---|
@@ -48,7 +50,7 @@
 
 ## El cliente: Comercializadora Tres Mercados
 
-![Logo de Comercializadora Tres Mercados](imagen/logo-tres-mercados.png)
+![Logo de Comercializadora Tres Mercados](logo-tres-mercados.png)
 
 | Campo | Contenido |
 |---|---|
@@ -77,3 +79,15 @@
 **Lo que quiere.** Un inventario único, la conciliación y las solicitudes de factura listas cada mañana, y un reporte cada lunes con la ganancia real por producto y canal, todo sin pagar más de $600 al mes.
 
 **Paleta del cliente:** ámbar `#F59E0B`, azul marino `#1E3A8A`.
+
+---
+
+## Dónde se usan
+
+| Archivo | Dónde aparece |
+|---|---|
+| `banner.svg` / `banner.png` | Encabezado del [README](../README.md) |
+| `logo-flujo-claro.svg` / `.png` | [Carta de presentación](../comercial/1-carta-presentacion.md) y [propuesta](../comercial/2-propuesta.md) |
+| `logo-tres-mercados.svg` / `.png` | Esta página; el nombre del cliente se usa igual en todas las misiones |
+
+Los SVG son los originales; los PNG se generan a partir de ellos para que GitHub los muestre en cualquier visor.

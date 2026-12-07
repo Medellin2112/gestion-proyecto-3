@@ -9,7 +9,7 @@ Uso: python herramientas/valor_ganado.py [AAAA-MM-DD ...]
 """
 import sys
 
-from comun import TARIFA, leer
+from pert import TARIFA, leer
 
 CORTES = {
     "2026-11-30": "Revisión 0",

@@ -1,0 +1,30 @@
+{
+  "pedidos": [
+    {
+      "id_pedido": "T-2001",
+      "fecha": "2026-12-07T09:20:00",
+      "cliente": "Mariana Ríos",
+      "envio_cobrado": 99.00,
+      "costo_envio": 80.00,
+      "forma_pago": "tarjeta",
+      "factura": {"requiere": "si", "rfc": "RIVM910704TQ2", "razon_social": "MARIANA RIOS VEGA",
+                  "cp_fiscal": "72000", "regimen_fiscal": "612", "uso_cfdi": "G03",
+                  "email": "mariana.rios@ejemplo.mx"},
+      "lineas": [
+        {"sku": "TEC-008", "cantidad": 1, "precio_unitario": 749.00},
+        {"sku": "MOU-009", "cantidad": 1, "precio_unitario": 299.00}
+      ]
+    },
+    {
+      "id_pedido": "T-2002",
+      "fecha": "2026-12-07T10:05:00",
+      "cliente": "Héctor Núñez",
+      "envio_cobrado": 0,
+      "costo_envio": 70.00,
+      "forma_pago": "tarjeta",
+      "lineas": [
+        {"sku": "BOC-002", "cantidad": 2, "precio_unitario": 899.00}
+      ]
+    }
+  ]
+}

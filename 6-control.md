@@ -7,7 +7,7 @@
 
 El trabajo se organiza en GitHub Projects ([liga al tablero]): un issue por paquete de la EDT ([issues #22 a #42](https://github.com/Medellin2112/gestion-proyecto-3/issues?q=label%3Apaquete-edt), etiqueta `paquete-edt`), con responsable, estimación (horas Esperadas del PERT), hito (Revisión 1, Revisión 2 o Entrega) y el campo **Horas reales**, que se llena al cerrar el paquete.
 
-Los números de esta misión se recalculan con `python herramientas/valor_ganado.py`, que lee `herramientas/paquetes.csv`. Ahí se anotan las horas reales de cada paquete.
+Los números de esta misión se recalculan con `python herramientas/valor_ganado.py`, que lee `herramientas/horas.csv`. Ahí se anotan las horas reales de cada paquete.
 
 ## 2. Línea base
 
@@ -86,7 +86,7 @@ Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de esto
 | Recomendación | [ejemplo: opción 1, porque cuesta 2 h y ya está probado] |
 | Decisión | [Aprobada / Rechazada / Diferida] |
 | Aprobó | [Dueño] · Fecha: [ ] |
-| Registro | issue `SC-01` en el tablero y versión nueva en `flujo/VERSIONES.md` |
+| Registro | issue `SC-01` en el tablero y versión nueva en `flujo/versiones.md` |
 
 ### CI-01: correcciones sin editar el estado (aprobado)
 
@@ -105,7 +105,7 @@ Después del cambio CI-01 la reserva queda en $1,375 (5.5 h); cualquiera de esto
 | Alternativas | 1) seguir editando `estado/` a mano; 2) pedir al cliente que vuelva a mandar el pedido completo; 3) carpeta de correcciones |
 | Recomendación | Opción 3: es la única que deja registro de cada corrección y no requiere tocar el estado |
 | Decisión | Aprobado por el consultor el 3 dic |
-| Registro | `flujo/VERSIONES.md` versión 1.4, pruebas 14 a 18 |
+| Registro | `flujo/versiones.md` versión 1.4, pruebas 14 a 18 |
 | Se actualizó | EDT (paquete 4.4 en `2-alcance.md`), cronograma (`3-cronograma.md`, paquete agregado y Gantt) y presupuesto (reserva de $2,175 a $1,375) |
 
 ### Registro de cambios
